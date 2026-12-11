@@ -524,12 +524,20 @@
       const outgoing = frontIsA ? heroBgA : heroBgB;
       frontIsA = !frontIsA;
 
+      const commitSlide = () => {
+        incoming.classList.toggle('is-portrait-ui', Boolean(slide.portrait));
+        incoming.classList.remove('is-animating');
+        void incoming.offsetWidth;
+        incoming.classList.add('is-active', 'is-animating');
+        outgoing.classList.remove('is-active');
+      };
+
       incoming.src = slide.src;
-      incoming.classList.toggle('is-portrait-ui', Boolean(slide.portrait));
-      incoming.classList.remove('is-animating');
-      void incoming.offsetWidth;
-      incoming.classList.add('is-active', 'is-animating');
-      outgoing.classList.remove('is-active');
+      if (incoming.decode) {
+        incoming.decode().then(commitSlide).catch(commitSlide);
+      } else {
+        commitSlide();
+      }
 
       syncHeroRail(heroDeckIndex);
 
