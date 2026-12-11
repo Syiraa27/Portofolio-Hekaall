@@ -252,6 +252,16 @@
     });
   });
 
+  document.querySelectorAll('.showcase-card').forEach((card) => {
+    const media = card.querySelector('.card-media');
+    const btn = card.querySelector('.open-showcase');
+    if (media && btn) {
+      media.addEventListener('click', () => {
+        openShowcase(btn.getAttribute('data-showcase'), btn);
+      });
+    }
+  });
+
   if (viewerPrev && viewerNext) {
     viewerPrev.addEventListener('click', () => {
       const len = SHOWCASES[currentKey].items.length;
