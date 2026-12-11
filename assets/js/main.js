@@ -1,6 +1,63 @@
 'use strict';
 
 (function () {
+  const HERO_DECK = [
+    {
+      title: 'Dancow 3D Entrance Gate',
+      sub: '01 · 3D Event & Spatial Design (SketchUp)',
+      src: 'assets/images/projects/dancow-gate-front.jpg',
+      alt: '3D render of Dancow Indonesia Cerdas open-book entrance gate',
+      showcase: 'spatial',
+      index: 0,
+      phone: false
+    },
+    {
+      title: 'Dancow Arena Main Stage',
+      sub: '01 · 3D Event & Spatial Design (6 Cities)',
+      src: 'assets/images/projects/dancow-indoor-stage.jpg',
+      alt: 'Cutaway aerial 3D render of indoor sports hall main stage',
+      showcase: 'spatial',
+      index: 2,
+      phone: false
+    },
+    {
+      title: 'Pevita Workspace Dashboard',
+      sub: '02 · Consumer Mobile App (57+ Features)',
+      src: 'assets/images/pevita-workspace/02-main-menu.jpg',
+      alt: 'Pevita Workspace main menu dashboard UI',
+      showcase: 'workspace',
+      index: 1,
+      phone: true
+    },
+    {
+      title: 'Pevita Hub Admin Console',
+      sub: '03 · License Keys & Cloudflare Telemetry',
+      src: 'assets/images/pevita-hub/01-licenses.jpg',
+      alt: 'Pevita Hub license management console UI',
+      showcase: 'hub',
+      index: 0,
+      phone: true
+    },
+    {
+      title: 'Pilihan Nikmat Display Stand',
+      sub: '01 · 3-Tier POSM Render & cm Spec',
+      src: 'assets/images/projects/display-stand-render.jpg',
+      alt: '3D interior render of 3-tier Pilihan Nikmat stepped display stand',
+      showcase: 'spatial',
+      index: 10,
+      phone: false
+    },
+    {
+      title: 'Festival 76 FOH Stage Surabaya',
+      sub: '04 · Live Field Production (6 Cities)',
+      src: 'assets/images/field/djarum76-foh-poster.jpg',
+      alt: 'Festival 76 Surabaya FOH desk and live stage',
+      showcase: 'reels',
+      index: 0,
+      phone: true
+    }
+  ];
+
   const SHOWCASES = {
     spatial: {
       kicker: '01 · 3D Event & Spatial Design (13 Visuals)',
@@ -94,6 +151,7 @@
   };
 
   const cardSelectedIndex = { spatial: 0, workspace: 1, hub: 0, reels: 0 };
+  let heroDeckIndex = 0;
   let activeTrigger = null;
   let historyPushed = false;
 
@@ -157,20 +215,57 @@
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Interactive Pointer Tilt on Hero Portrait Frame */
-  const tiltFrame = document.getElementById('hero-tilt-frame');
-  if (tiltFrame && window.matchMedia('(pointer: fine)').matches) {
-    tiltFrame.addEventListener('mousemove', (e) => {
-      const rect = tiltFrame.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      tiltFrame.style.setProperty('--tilt-y', (px * 6).toFixed(2) + 'deg');
-      tiltFrame.style.setProperty('--tilt-x', (-py * 6).toFixed(2) + 'deg');
+  /* Hero Interactive Project Preview Deck */
+  const heroDeckImg = document.getElementById('hero-deck-img');
+  const heroDeckViewport = document.getElementById('hero-deck-viewport');
+  const heroDeckTitle = document.getElementById('hero-deck-title');
+  const heroDeckSub = document.getElementById('hero-deck-sub');
+  const heroDeckCounter = document.getElementById('hero-deck-counter');
+  const heroDeckOpen = document.getElementById('hero-deck-open');
+
+  const renderHeroDeck = (idx) => {
+    const slide = HERO_DECK[idx];
+    if (!slide || !heroDeckImg) return;
+    heroDeckIndex = idx;
+
+    heroDeckImg.style.opacity = '0.35';
+    heroDeckImg.src = slide.src;
+    heroDeckImg.alt = slide.alt;
+    requestAnimationFrame(() => {
+      heroDeckImg.style.opacity = '1';
     });
-    tiltFrame.addEventListener('mouseleave', () => {
-      tiltFrame.style.setProperty('--tilt-y', '0deg');
-      tiltFrame.style.setProperty('--tilt-x', '0deg');
+
+    if (heroDeckViewport) {
+      heroDeckViewport.classList.toggle('is-phone-preview', Boolean(slide.phone));
+    }
+    if (heroDeckTitle) heroDeckTitle.textContent = slide.title;
+    if (heroDeckSub) heroDeckSub.textContent = slide.sub;
+    if (heroDeckCounter) heroDeckCounter.textContent = (idx + 1) + ' / ' + HERO_DECK.length;
+
+    document.querySelectorAll('.hero-tab[data-hero-index]').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.getAttribute('data-hero-index')) === idx);
     });
+  };
+
+  document.querySelectorAll('.hero-tab[data-hero-index]').forEach((tab) => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderHeroDeck(Number(tab.getAttribute('data-hero-index') || 0));
+    });
+  });
+
+  const openSelectedHeroProject = (triggerEl) => {
+    const slide = HERO_DECK[heroDeckIndex];
+    if (!slide) return;
+    cardSelectedIndex[slide.showcase] = slide.index;
+    openShowcase(slide.showcase, triggerEl);
+  };
+
+  if (heroDeckViewport) {
+    heroDeckViewport.addEventListener('click', () => openSelectedHeroProject(heroDeckViewport));
+  }
+  if (heroDeckOpen) {
+    heroDeckOpen.addEventListener('click', () => openSelectedHeroProject(heroDeckOpen));
   }
 
   /* Inline Multi-Tap Image Switchers on Showcases 01, 02, 03 */
@@ -271,10 +366,13 @@
     });
   }
 
-  /* Mobile Nav Sheet & Pop-Up History Back-Button Integration */
+  /* Pop-Up Modals: Mobile Nav Sheet, ATS CV Pop-Up, Showcase Viewer + Back Button Support */
   const navSheet = document.getElementById('nav-sheet');
   const openNavBtn = document.getElementById('open-nav-sheet');
   const closeNavBtn = document.getElementById('close-nav-sheet');
+  const cvModal = document.getElementById('cv-modal');
+  const cvPanel = document.getElementById('cv-panel');
+  const closeCvBtn = document.getElementById('close-cv-modal');
   const showcaseModal = document.getElementById('showcase-modal');
   const showcasePanel = document.getElementById('showcase-panel');
   const closeShowcaseBtn = document.getElementById('close-showcase');
@@ -297,6 +395,13 @@
 
   let currentKey = 'spatial';
   let currentIndex = 0;
+
+  const isAnyPopupOpen = () =>
+    Boolean(
+      (showcaseModal && !showcaseModal.hidden) ||
+        (cvModal && !cvModal.hidden) ||
+        (navSheet && !navSheet.hidden)
+    );
 
   const pushModalHistory = () => {
     if (!historyPushed && window.history && window.history.pushState) {
@@ -322,6 +427,10 @@
         openNavBtn.focus();
       }
     }
+    if (cvModal && !cvModal.hidden) {
+      cvModal.hidden = true;
+      if (activeTrigger) activeTrigger.focus();
+    }
     if (showcaseModal && !showcaseModal.hidden) {
       if (viewerVideo) {
         viewerVideo.pause();
@@ -340,7 +449,7 @@
   };
 
   window.addEventListener('popstate', () => {
-    if ((showcaseModal && !showcaseModal.hidden) || (navSheet && !navSheet.hidden)) {
+    if (isAnyPopupOpen()) {
       hideAllPopups(true);
     }
   });
@@ -359,6 +468,52 @@
     });
     navSheet.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => hideAllPopups(false));
+    });
+  }
+
+  /* Open Updated ATS CV Pop-Up */
+  const openCvModal = (triggerEl) => {
+    if (!cvModal) return;
+    if (navSheet && !navSheet.hidden) {
+      navSheet.hidden = true;
+      if (openNavBtn) openNavBtn.setAttribute('aria-expanded', 'false');
+    }
+    activeTrigger = triggerEl;
+    if (cvPanel) cvPanel.scrollTop = 0;
+    cvModal.hidden = false;
+    lockBody(true);
+    pushModalHistory();
+    if (closeCvBtn) closeCvBtn.focus({ preventScroll: true });
+  };
+
+  document.querySelectorAll('.open-cv-modal').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCvModal(btn);
+    });
+  });
+
+  if (closeCvBtn && cvModal) {
+    closeCvBtn.addEventListener('click', () => hideAllPopups(false));
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) hideAllPopups(false);
+    });
+  }
+
+  const copyCvBtn = document.getElementById('copy-cv-text-btn');
+  const cvCopyStatus = document.getElementById('cv-copy-status');
+  const cvPaper = document.getElementById('cv-ats-document');
+  if (copyCvBtn && cvPaper && cvCopyStatus) {
+    copyCvBtn.addEventListener('click', async () => {
+      const plain = cvPaper.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(plain);
+        cvCopyStatus.textContent = 'ATS CV copied to clipboard.';
+      } catch (_e) {
+        cvCopyStatus.textContent = 'Select text in box to copy.';
+      }
+      setTimeout(() => { cvCopyStatus.textContent = ''; }, 3000);
     });
   }
 
@@ -398,7 +553,7 @@
     });
   }
 
-  /* Showcase Pop-Up Renderer (Horizontal-Only Thumb Scroll, Autoplay Video, Zero Jump) */
+  /* Showcase Pop-Up Renderer */
   const renderShowcaseItem = () => {
     const group = SHOWCASES[currentKey];
     if (!group || !group.items.length) return;
@@ -451,7 +606,7 @@
     });
   };
 
-  const openShowcase = (key, triggerEl) => {
+  function openShowcase(key, triggerEl) {
     const group = SHOWCASES[key];
     if (!group || !showcaseModal) return;
 
@@ -497,7 +652,7 @@
     lockBody(true);
     pushModalHistory();
     closeShowcaseBtn.focus({ preventScroll: true });
-  };
+  }
 
   document.querySelectorAll('.open-showcase').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -523,7 +678,7 @@
     });
   }
 
-  /* Touch Swipe Left/Right on Image Stage (Leaves Video Controls Untouched) */
+  /* Touch Swipe Left/Right on Image Stage */
   if (viewerStage) {
     let touchStartX = 0;
     let touchStartY = 0;
@@ -632,10 +787,10 @@
     });
   }
 
-  /* Keyboard Shortcuts for Modals */
+  /* Keyboard Shortcuts for All Modals */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if ((showcaseModal && !showcaseModal.hidden) || (navSheet && !navSheet.hidden)) {
+      if (isAnyPopupOpen()) {
         hideAllPopups(false);
       }
     } else if (showcaseModal && !showcaseModal.hidden) {
