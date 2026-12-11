@@ -11,15 +11,44 @@
   <meta property="og:url" content="https://hekaall.my.id/" />
   <meta property="og:title" content="M. Haeqal Haesyi (Hekaall) | Portfolio" />
   <meta property="og:description" content="3D Event Layout Designer, Field Production Logistics, and Digital Product Builder." />
-  <meta property="og:image" content="https://hekaall.my.id/assets/images/projects/dancow-gate-front.jpg" />
+  <meta property="og:image" content="https://hekaall.my.id/assets/images/og-hekaall.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="M. Haeqal Haesyi (Hekaall) | Portfolio" />
+  <meta name="twitter:description" content="3D Event Spatial Design, Multi-City Field Logistics, and Digital Product Builder (Pevita Workspace &amp; Pevita Hub)." />
+  <meta name="twitter:image" content="https://hekaall.my.id/assets/images/og-hekaall.jpg" />
   <meta name="theme-color" content="#09090B" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "M. Haeqal Haesyi",
+    "alternateName": "Hekaall",
+    "url": "https://hekaall.my.id/",
+    "image": "https://hekaall.my.id/assets/images/hekaall-portrait.webp",
+    "jobTitle": "3D Event Layout Designer & Digital Product Builder",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mojokerto",
+      "addressRegion": "East Java",
+      "addressCountry": "ID"
+    },
+    "alumniOf": "UIN SATU Tulungagung",
+    "sameAs": [
+      "https://instagram.com/hekaall__",
+      "https://github.com/Syiraa27"
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B' stroke='%2327272A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAFAFA' font-family='sans-serif' font-weight='700' font-size='31'%3EH%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211t" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211u" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -34,16 +63,26 @@
         <a class="brand-link" href="#top" aria-label="Hekaall home">
           <strong>Hekaall</strong>
           <span class="brand-sep" aria-hidden="true">/</span>
-          <small>3D &amp; Digital Product</small>
+          <small data-i18n="nav.brandSub">3D &amp; Digital Product</small>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#showcase">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="#showcase" data-i18n="nav.work">Work</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="lang-toggle-btn"
+            aria-label="Switch language to Indonesian"
+            title="Switch language (EN / ID)"
+          >
+            ID
+          </button>
+
           <button
             type="button"
             id="theme-toggle"
@@ -60,7 +99,7 @@
             </svg>
           </button>
 
-          <button type="button" class="nav-action-link open-cv-modal">
+          <button type="button" class="nav-action-link open-cv-modal" data-i18n="nav.resume">
             Resume
           </button>
 
@@ -124,7 +163,7 @@
           </h1>
 
           <div class="hero-role-reel seq-in" style="--seq-delay: 220ms;">
-            <span class="role-prefix">Focus</span>
+            <span class="role-prefix" data-i18n="hero.focus">Focus</span>
             <span class="role-viewport">
               <span id="typed-role" class="role-track">3D Event &amp; Spatial Designer</span>
             </span>
@@ -135,8 +174,8 @@
           </p>
 
           <div class="btn-row seq-in" style="--seq-delay: 300ms;">
-            <a class="btn btn-primary" href="#showcase">Explore Work</a>
-            <button type="button" id="hero-open-cv" class="btn btn-secondary open-cv-modal">
+            <a class="btn btn-primary" href="#showcase" data-i18n="hero.exploreWork">Explore Work</a>
+            <button type="button" id="hero-open-cv" class="btn btn-secondary open-cv-modal" data-i18n="hero.readResume">
               Read Resume
             </button>
           </div>
@@ -148,27 +187,27 @@
     <section id="about" class="section-block">
       <div class="wrap">
         <div class="section-head-split reveal-block">
-          <span class="section-index">01 / Profile</span>
-          <h2>Spatial stagecraft meets shipped mobile software.</h2>
+          <span class="section-index" data-i18n="about.index">01 / Profile</span>
+          <h2 data-i18n="about.heading">Spatial stagecraft meets shipped mobile software.</h2>
         </div>
 
         <div class="about-grid reveal-block">
           <div class="about-photo-box">
             <img
-              src="assets/images/hekaall-footer.jpg"
-              alt="M. Haeqal Haesyi during outdoor event field production"
-              width="449"
-              height="499"
+              src="assets/images/hekaall-portrait.webp"
+              alt="Portrait of M. Haeqal Haesyi (Hekaall)"
+              width="580"
+              height="786"
               loading="lazy"
             />
           </div>
 
           <div class="about-content">
-            <p class="about-lead">
+            <p class="about-lead" data-i18n="about.lead">
               Based in Mojokerto, East Java, I design 3D event environments, coordinate multi-city
               festival logistics, and ship independent mobile utility software.
             </p>
-            <p class="about-text">
+            <p class="about-text" data-i18n="about.text">
               A UIN SATU Tulungagung graduate combining SketchUp venue architecture and centimeter
               POSM shop drawings (Dancow Indonesia Cerdas, Pilihan Nikmat) with 6-city field
               operations (Festival 76, Samsung Quest) and commercial mobile products (Pevita
@@ -178,26 +217,26 @@
             <div class="metrics-ledger">
               <a href="#showcase" class="metric-item">
                 <strong>04</strong>
-                <span>Project Suites</span>
-                <small>3D, apps &amp; live reels</small>
+                <span data-i18n="about.m1Label">Project Suites</span>
+                <small data-i18n="about.m1Sub">3D, apps &amp; live reels</small>
               </a>
               <a href="#showcase" class="metric-item">
                 <strong>06</strong>
-                <span>Roadshow Cities</span>
-                <small>Dancow, 76 &amp; Samsung</small>
+                <span data-i18n="about.m2Label">Roadshow Cities</span>
+                <small data-i18n="about.m2Sub">Dancow, 76 &amp; Samsung</small>
               </a>
               <a href="#showcase" class="metric-item">
                 <strong>57+</strong>
-                <span>Shipped Modules</span>
-                <small>ID &amp; overseas buyers</small>
+                <span data-i18n="about.m3Label">Shipped Modules</span>
+                <small data-i18n="about.m3Sub">ID &amp; overseas buyers</small>
               </a>
             </div>
 
             <div class="btn-row">
-              <button type="button" class="btn btn-primary open-cv-modal">
+              <button type="button" class="btn btn-primary open-cv-modal" data-i18n="about.readResume">
                 Read Resume
               </button>
-              <a class="btn btn-secondary" href="#showcase" id="jump-to-skills">
+              <a class="btn btn-secondary" href="#showcase" id="jump-to-skills" data-i18n="about.capabilities">
                 Capabilities
               </a>
             </div>
@@ -211,18 +250,18 @@
       <div class="wrap">
         <div class="section-head-bar reveal-block">
           <div>
-            <span class="section-index">02 / Archive</span>
-            <h2>Selected Work &amp; Background</h2>
+            <span class="section-index" data-i18n="archive.index">02 / Archive</span>
+            <h2 data-i18n="archive.heading">Selected Work &amp; Background</h2>
           </div>
 
           <div class="showcase-tabbar" role="tablist" aria-label="Portfolio Categories">
-            <button type="button" role="tab" id="tab-btn-projects" aria-selected="true" aria-controls="panel-projects" class="showcase-tab is-active">
+            <button type="button" role="tab" id="tab-btn-projects" aria-selected="true" aria-controls="panel-projects" class="showcase-tab is-active" data-i18n="archive.tabWork">
               Work (4)
             </button>
-            <button type="button" role="tab" id="tab-btn-skills" aria-selected="false" aria-controls="panel-skills" class="showcase-tab">
+            <button type="button" role="tab" id="tab-btn-skills" aria-selected="false" aria-controls="panel-skills" class="showcase-tab" data-i18n="archive.tabSkills">
               Capabilities (12)
             </button>
-            <button type="button" role="tab" id="tab-btn-exp" aria-selected="false" aria-controls="panel-exp" class="showcase-tab">
+            <button type="button" role="tab" id="tab-btn-exp" aria-selected="false" aria-controls="panel-exp" class="showcase-tab" data-i18n="archive.tabTimeline">
               Timeline (6)
             </button>
           </div>
@@ -250,8 +289,8 @@
                   <span class="meta-cat">01 / Spatial &amp; POSM</span>
                   <span class="meta-count">13 visuals</span>
                 </div>
-                <h3>3D Event &amp; Spatial Design</h3>
-                <p>
+                <h3 data-i18n="p1.title">3D Event &amp; Spatial Design</h3>
+                <p data-i18n="p1.desc">
                   Dancow Indonesia Cerdas (6 cities) entrance gates, indoor arena stages, booth
                   zoning, merch mockups, and Pilihan Nikmat centimeter elevation specs.
                 </p>
@@ -267,7 +306,7 @@
 
                 <div class="card-footer-btns">
                   <button type="button" class="btn btn-card-action open-showcase" data-showcase="spatial">
-                    <span>Inspect 13 Renders</span>
+                    <span data-i18n="p1.cta">Inspect 13 Renders</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -298,7 +337,7 @@
                   <span class="meta-count">9 screens</span>
                 </div>
                 <h3>Pevita Workspace</h3>
-                <p>
+                <p data-i18n="p2.desc">
                   Game utility &amp; boost app sold across Indonesia and abroad: 57+ modular
                   features, 309+ skin library, local database, HTML invoicing, and bilingual care.
                 </p>
@@ -314,7 +353,7 @@
 
                 <div class="card-footer-btns">
                   <button type="button" class="btn btn-card-action open-showcase" data-showcase="workspace">
-                    <span>Inspect 9 App Screens</span>
+                    <span data-i18n="p2.cta">Inspect 9 App Screens</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -345,7 +384,7 @@
                   <span class="meta-count">5 screens</span>
                 </div>
                 <h3>Pevita Hub (Explicator Hub)</h3>
-                <p>
+                <p data-i18n="p3.desc">
                   Companion operator console for buyer license &amp; EXID registration, raw config
                   sync, remote maintenance broadcast toggles, and Cloudflare/GitHub latency checks.
                 </p>
@@ -360,7 +399,7 @@
 
                 <div class="card-footer-btns">
                   <button type="button" class="btn btn-card-action open-showcase" data-showcase="hub">
-                    <span>Inspect 5 Admin Screens</span>
+                    <span data-i18n="p3.cta">Inspect 5 Admin Screens</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -376,15 +415,14 @@
                   id="dashboard-reel-video"
                   src="assets/videos/djarum76-foh.mp4"
                   poster="assets/images/field/djarum76-foh-poster.jpg"
-                  autoplay
                   muted
                   loop
                   playsinline
-                  preload="auto"
+                  preload="metadata"
                   aria-label="Festival 76 Surabaya FOH desk and live stage reel"
                 ></video>
-                <button type="button" id="dashboard-reel-toggle" class="reel-play-pill" aria-label="Pause reel preview">
-                  Pause
+                <button type="button" id="dashboard-reel-toggle" class="reel-play-pill" aria-label="Play or pause reel preview">
+                  Play
                 </button>
                 <span class="stage-pill" id="card-label-reels">76 FOH Desk · 1 / 10</span>
               </div>
@@ -394,8 +432,8 @@
                   <span class="meta-cat">04 / Field Production</span>
                   <span class="meta-count">9 reels + still</span>
                 </div>
-                <h3>Field Production &amp; Roadshows</h3>
-                <p>
+                <h3 data-i18n="p4.title">Field Production &amp; Roadshows</h3>
+                <p data-i18n="p4.desc">
                   FOH control &amp; field logistics across Djarum 76 Festival IAK (6 cities),
                   Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Gala.
                 </p>
@@ -412,7 +450,7 @@
 
                 <div class="card-footer-btns">
                   <button type="button" class="btn btn-card-action open-showcase" data-showcase="reels">
-                    <span>Watch 9 Field Reels</span>
+                    <span data-i18n="p4.cta">Watch 9 Field Reels</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -560,7 +598,7 @@
           </div>
 
           <div class="exp-cv-cta">
-            <button type="button" class="btn btn-secondary open-cv-modal">
+            <button type="button" class="btn btn-secondary open-cv-modal" data-i18n="timeline.cvCta">
               Read Full ATS Resume (2026)
             </button>
           </div>
@@ -572,14 +610,14 @@
     <section id="contact" class="section-block">
       <div class="wrap">
         <div class="section-head-split reveal-block">
-          <span class="section-index">03 / Contact</span>
-          <h2>Start a conversation.</h2>
+          <span class="section-index" data-i18n="contact.index">03 / Contact</span>
+          <h2 data-i18n="contact.heading">Start a conversation.</h2>
         </div>
 
         <div class="contact-shell reveal-block">
           <div class="contact-info">
-            <h3>Direct Channels</h3>
-            <p class="contact-sub">
+            <h3 data-i18n="contact.directTitle">Direct Channels</h3>
+            <p class="contact-sub" data-i18n="contact.directSub">
               Available for 3D event spatial planning, multi-city production logistics, responsive
               HTML/CSS builds, or utility product collaborations.
             </p>
@@ -595,7 +633,7 @@
               </div>
 
               <div class="contact-row">
-                <span class="contact-k">Profiles &amp; Messaging</span>
+                <span class="contact-k" data-i18n="contact.profilesLabel">Profiles &amp; Messaging</span>
                 <div class="social-pills">
                   <a class="mini-tab link-pill" href="https://wa.me/6287751651123" target="_blank" rel="noopener">WhatsApp</a>
                   <a class="mini-tab link-pill" href="https://instagram.com/hekaall__" target="_blank" rel="noopener">Instagram @hekaall__</a>
@@ -604,7 +642,7 @@
               </div>
 
               <div class="contact-row">
-                <span class="contact-k">Base</span>
+                <span class="contact-k" data-i18n="contact.baseLabel">Base</span>
                 <span>Mojoanyar, Mojokerto, East Java, Indonesia</span>
               </div>
             </div>
@@ -613,24 +651,27 @@
           <form id="contact-form" class="contact-form" novalidate>
             <div class="field-row-2">
               <div class="field-group">
-                <label for="sender-name">Name</label>
+                <label for="sender-name" data-i18n="contact.nameLabel">Name</label>
                 <input id="sender-name" name="name" type="text" placeholder="Your name" required />
                 <span class="field-error" id="err-name" aria-live="polite"></span>
               </div>
               <div class="field-group">
-                <label for="sender-email">Email</label>
+                <label for="sender-email" data-i18n="contact.emailLabel">Email</label>
                 <input id="sender-email" name="email" type="email" placeholder="name@company.com" required />
                 <span class="field-error" id="err-email" aria-live="polite"></span>
               </div>
             </div>
 
             <div class="field-group">
-              <label for="sender-message">Brief or Inquiry</label>
+              <label for="sender-message" data-i18n="contact.msgLabel">Brief or Inquiry</label>
               <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your event layout, roadshow, or project..." required></textarea>
               <span class="field-error" id="err-message" aria-live="polite"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary" data-i18n="contact.sendWa">Send via WhatsApp</button>
+              <button type="button" id="send-email-btn" class="btn btn-secondary" data-i18n="contact.sendEmail">Email Draft</button>
+            </div>
             <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -641,7 +682,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <span>&copy; 2026 M. Haeqal Haesyi (Hekaall) · hekaall.my.id</span>
-      <a href="#top" class="footer-top-link">Back to top</a>
+      <a href="#top" class="footer-top-link" data-i18n="footer.top">Back to top</a>
     </div>
   </footer>
 
@@ -661,13 +702,13 @@
         </button>
       </div>
       <nav class="sheet-nav-links" aria-label="Mobile menu">
-        <a href="#top">Home</a>
-        <a href="#about">Profile</a>
-        <a href="#showcase">Work, Capabilities &amp; Timeline</a>
-        <a href="#contact">Contact</a>
+        <a href="#top" data-i18n="nav.home">Home</a>
+        <a href="#about" data-i18n="nav.profile">Profile</a>
+        <a href="#showcase" data-i18n="nav.archiveLink">Work, Capabilities &amp; Timeline</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="sheet-extra-action">
-        <button type="button" id="nav-open-cv" class="btn btn-primary btn-full open-cv-modal">
+        <button type="button" id="nav-open-cv" class="btn btn-primary btn-full open-cv-modal" data-i18n="nav.readResume2026">
           Read Resume (2026)
         </button>
       </div>
@@ -888,7 +929,7 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <span class="lightbox-hint">Tap image or press Zoom to inspect details</span>
+      <span class="lightbox-hint" data-i18n="modal.lightboxHint">Tap image or press Zoom to inspect details</span>
       <button type="button" id="lightbox-next" class="viewer-stepper-btn" aria-label="Next image">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -897,6 +938,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211t"></script>
+  <script src="assets/js/main.js?v=20261211u"></script>
 </body>
 </html>

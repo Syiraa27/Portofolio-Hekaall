@@ -1,12 +1,189 @@
 'use strict';
 
 (function () {
-  const ROLES = [
-    '3D Event & Spatial Designer',
-    'Digital Product Builder (Pevita)',
-    'Multi-City Field Logistics PIC',
-    'Domain & Cloudflare Operations'
+  const ROLES_BY_LANG = {
+    en: [
+      '3D Event & Spatial Designer',
+      'Digital Product Builder (Pevita)',
+      'Multi-City Field Logistics PIC',
+      'Domain & Cloudflare Operations'
+    ],
+    id: [
+      'Desainer 3D Event & Tata Ruang',
+      'Builder Produk Digital (Pevita)',
+      'PIC Logistik Event Multi-Kota',
+      'Operasional Domain & Cloudflare'
+    ]
+  };
+
+  const HERO_DESC_ID = [
+    'Gerbang masuk 3D berbentuk buku terbuka & plaza kedatangan untuk roadshow 6 kota Nestle Dancow.',
+    'Aplikasi utilitas & boost game yang dipasarkan ke pembeli di Indonesia dan luar negeri.',
+    'Konsol admin khusus untuk manajemen lisensi EXID, konfigurasi raw, dan kontrol server jarak jauh.',
+    'Visualisasi 3D potongan arena indoor untuk alur penonton, panggung utama, dan penataan booth.',
+    'Katalog 57+ fitur modular, 309+ skin unlock, backup database kota, dan sistem invoice HTML kustom.',
+    'Monitor endpoint langsung untuk mengecek latensi gateway Cloudflare, DNS kustom, dan alert login.',
+    'Stand display merchandise 3 tingkat yang dimodelkan di SketchUp lengkap dengan gambar kerja ukuran cm.'
   ];
+
+  const SHOWCASE_ID = {
+    spatial: {
+      title: 'Layout 3D, Panggung & Gambar Kerja',
+      desc: 'Seluruh 12 render tata ruang dan lembar ukuran SketchUp dari portofolio 3D saya, beserta jadwal resmi roadshow 6 kota Dancow.',
+      highlights: [
+        'Dancow Indonesia Cerdas: gerbang masuk buku terbuka, panggung arena indoor & booth eksterior',
+        'Denah lokasi bird-eye, alur sirkulasi, dan peta zoning booth partner beranotasi',
+        'Render display stand 3 tingkat Pilihan Nikmat + spesifikasi gambar kerja ukuran sentimeter',
+        'Mockup 3D merchandise resmi (kotak alat tulis, tumbler insulated, dan tote bag kanvas)'
+      ]
+    },
+    workspace: {
+      title: 'Pevita Workspace',
+      desc: 'Produk utilitas mobile yang dibangun dengan alur kerja berbantuan AI dan terjual ke pelanggan Indonesia maupun luar negeri. Saya menangani UI/UX, domain & endpoint, rilis update, invoice, serta dukungan dwibahasa.',
+      highlights: [
+        'Katalog 57+ fitur modular utilitas dan boost akun yang dapat dicari cepat',
+        'Pustaka 309+ unlock skin, preset perks/buff, dan alur Top Up By ID',
+        'Database kota lokal & arsip save pelanggan lengkap dengan invoice HTML kustom',
+        'Konfigurasi endpoint multi-cloud serta layanan pelanggan ID/EN untuk pembeli global'
+      ]
+    },
+    hub: {
+      title: 'Pevita Hub (Explicator Hub)',
+      desc: 'Aplikasi konsol admin terpisah untuk mengelola lisensi pembeli, mengedit konfigurasi key langsung, mengirim broadcast maintenance jarak jauh, serta memantau latensi Cloudflare dan alert login.',
+      highlights: [
+        'Pendaftaran lisensi VIP & trial yang terhubung langsung ke EXID pembeli',
+        'Editor konfigurasi raw yang langsung tersinkronisasi ke repositori server',
+        'Tombol mode maintenance jarak jauh dan broadcast pengumuman pop-up',
+        'Monitor latensi langsung (GitHub API, Cloudflare Gateway, Telegram) & alert login'
+      ]
+    },
+    reels: {
+      title: 'Produksi Lapangan & Roadshow',
+      desc: 'Seluruh 9 video dokumentasi lapangan berformat Baseline H.264 30fps beserta foto produksi dari Djarum 76 Festival IAK (6 kota), Dancow Indonesia Cerdas (6 kota), Samsung Quest (#GalaxyS25), dan Himbara Gala Dinner.',
+      highlights: [
+        'Djarum 76 Festival IAK: meja kontrol FOH, tata lampu panggung malam, dan keramaian Surabaya',
+        'Dancow Indonesia Cerdas: GOR Cipulir Jakarta, UPN Yogyakarta & parade arena',
+        'Samsung Quest (#GalaxyS25): dokumentasi produksi komersial di 2 kota',
+        'Himbara Gala Dinner: dukungan panggung korporat BRI, Bank Mandiri, dan BNI'
+      ]
+    }
+  };
+
+  const I18N = {
+    en: {
+      'nav.brandSub': '3D & Digital Product',
+      'nav.work': 'Work',
+      'nav.about': 'About',
+      'nav.contact': 'Contact',
+      'nav.resume': 'Resume',
+      'nav.home': 'Home',
+      'nav.profile': 'Profile',
+      'nav.archiveLink': 'Work, Capabilities & Timeline',
+      'nav.readResume2026': 'Read Resume (2026)',
+      'hero.focus': 'Focus',
+      'hero.exploreWork': 'Explore Work',
+      'hero.readResume': 'Read Resume',
+      'about.index': '01 / Profile',
+      'about.heading': 'Spatial stagecraft meets shipped mobile software.',
+      'about.lead': 'Based in Mojokerto, East Java, I design 3D event environments, coordinate multi-city festival logistics, and ship independent mobile utility software.',
+      'about.text': 'A UIN SATU Tulungagung graduate combining SketchUp venue architecture and centimeter POSM shop drawings (Dancow Indonesia Cerdas, Pilihan Nikmat) with 6-city field operations (Festival 76, Samsung Quest) and commercial mobile products (Pevita Workspace & Pevita Hub) serving buyers in Indonesia and abroad.',
+      'about.m1Label': 'Project Suites',
+      'about.m1Sub': '3D, apps & live reels',
+      'about.m2Label': 'Roadshow Cities',
+      'about.m2Sub': 'Dancow, 76 & Samsung',
+      'about.m3Label': 'Shipped Modules',
+      'about.m3Sub': 'ID & overseas buyers',
+      'about.readResume': 'Read Resume',
+      'about.capabilities': 'Capabilities',
+      'archive.index': '02 / Archive',
+      'archive.heading': 'Selected Work & Background',
+      'archive.tabWork': 'Work (4)',
+      'archive.tabSkills': 'Capabilities (12)',
+      'archive.tabTimeline': 'Timeline (6)',
+      'p1.title': '3D Event & Spatial Design',
+      'p1.desc': 'Dancow Indonesia Cerdas (6 cities) entrance gates, indoor arena stages, booth zoning, merch mockups, and Pilihan Nikmat centimeter elevation specs.',
+      'p1.cta': 'Inspect 13 Renders',
+      'p2.desc': 'Game utility & boost app sold across Indonesia and abroad: 57+ modular features, 309+ skin library, local database, HTML invoicing, and bilingual care.',
+      'p2.cta': 'Inspect 9 App Screens',
+      'p3.desc': 'Companion operator console for buyer license & EXID registration, raw config sync, remote maintenance broadcast toggles, and Cloudflare/GitHub latency checks.',
+      'p3.cta': 'Inspect 5 Admin Screens',
+      'p4.title': 'Field Production & Roadshows',
+      'p4.desc': 'FOH control & field logistics across Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Gala.',
+      'p4.cta': 'Watch 9 Field Reels',
+      'timeline.cvCta': 'Read Full ATS Resume (2026)',
+      'contact.index': '03 / Contact',
+      'contact.heading': 'Start a conversation.',
+      'contact.directTitle': 'Direct Channels',
+      'contact.directSub': 'Available for 3D event spatial planning, multi-city production logistics, responsive HTML/CSS builds, or utility product collaborations.',
+      'contact.profilesLabel': 'Profiles & Messaging',
+      'contact.baseLabel': 'Base',
+      'contact.nameLabel': 'Name',
+      'contact.emailLabel': 'Email',
+      'contact.msgLabel': 'Brief or Inquiry',
+      'contact.sendWa': 'Send via WhatsApp',
+      'contact.sendEmail': 'Email Draft',
+      'footer.top': 'Back to top',
+      'modal.lightboxHint': 'Tap image or press Zoom to inspect details'
+    },
+    id: {
+      'nav.brandSub': '3D & Produk Digital',
+      'nav.work': 'Karya',
+      'nav.about': 'Profil',
+      'nav.contact': 'Kontak',
+      'nav.resume': 'CV / Resume',
+      'nav.home': 'Beranda',
+      'nav.profile': 'Profil',
+      'nav.archiveLink': 'Karya, Keahlian & Pengalaman',
+      'nav.readResume2026': 'Lihat CV ATS (2026)',
+      'hero.focus': 'Fokus',
+      'hero.exploreWork': 'Lihat Karya',
+      'hero.readResume': 'Buka CV ATS',
+      'about.index': '01 / Profil',
+      'about.heading': 'Desain ruang 3D berpadu dengan produk mobile siap pakai.',
+      'about.lead': 'Berdomisili di Mojokerto, Jawa Timur, saya merancang tata ruang event 3D, mengoordinasikan logistik festival multi-kota, dan merilis aplikasi utilitas mobile mandiri.',
+      'about.text': 'Lulusan UIN SATU Tulungagung yang menggabungkan perencanaan venue SketchUp dan gambar kerja POSM sentimeter (Dancow Indonesia Cerdas, Pilihan Nikmat), operasional lapangan 6 kota (Festival 76, Samsung Quest), serta produk digital komersial (Pevita Workspace & Pevita Hub) untuk pelanggan Indonesia maupun luar negeri.',
+      'about.m1Label': 'Arsip Proyek',
+      'about.m1Sub': '3D, aplikasi & reel',
+      'about.m2Label': 'Kota Roadshow',
+      'about.m2Sub': 'Dancow, 76 & Samsung',
+      'about.m3Label': 'Modul Dirilis',
+      'about.m3Sub': 'Klien ID & mancanegara',
+      'about.readResume': 'Buka CV ATS',
+      'about.capabilities': 'Keahlian',
+      'archive.index': '02 / Arsip',
+      'archive.heading': 'Karya Pilihan & Pengalaman',
+      'archive.tabWork': 'Karya (4)',
+      'archive.tabSkills': 'Keahlian (12)',
+      'archive.tabTimeline': 'Pengalaman (6)',
+      'p1.title': 'Desain 3D Event & Tata Ruang',
+      'p1.desc': 'Gerbang masuk Dancow Indonesia Cerdas (6 kota), panggung arena indoor, zoning booth, mockup merch, serta gambar kerja sentimeter Pilihan Nikmat.',
+      'p1.cta': 'Lihat 13 Render 3D',
+      'p2.desc': 'Aplikasi utilitas & boost game terjual di Indonesia dan luar negeri: 57+ fitur modular, 309+ pustaka skin, database lokal, invoice HTML, dan layanan dwibahasa.',
+      'p2.cta': 'Lihat 9 Layar Aplikasi',
+      'p3.desc': 'Konsol operator terpisah untuk registrasi lisensi & EXID pembeli, sinkronisasi config raw, tombol maintenance broadcast, serta cek latensi Cloudflare/GitHub.',
+      'p3.cta': 'Lihat 5 Layar Admin',
+      'p4.title': 'Produksi Lapangan & Roadshow',
+      'p4.desc': 'Kontrol FOH & logistik lapangan di Djarum 76 Festival IAK (6 kota), Dancow Indonesia Cerdas (6 kota), Samsung Quest (#GalaxyS25), dan Himbara Gala.',
+      'p4.cta': 'Tonton 9 Reel Lapangan',
+      'timeline.cvCta': 'Buka CV ATS Lengkap (2026)',
+      'contact.index': '03 / Kontak',
+      'contact.heading': 'Mari berdiskusi.',
+      'contact.directTitle': 'Kontak Langsung',
+      'contact.directSub': 'Tersedia untuk proyek layout event 3D, logistik produksi multi-kota, pembuatan web HTML/CSS responsif, atau kolaborasi produk utilitas digital.',
+      'contact.profilesLabel': 'Profil & Pesan Cepat',
+      'contact.baseLabel': 'Domisili',
+      'contact.nameLabel': 'Nama',
+      'contact.emailLabel': 'Email',
+      'contact.msgLabel': 'Detail Proyek / Pesan',
+      'contact.sendWa': 'Kirim via WhatsApp',
+      'contact.sendEmail': 'Draft Email',
+      'footer.top': 'Kembali ke atas',
+      'modal.lightboxHint': 'Tap gambar atau tombol Zoom untuk melihat detail'
+    }
+  };
+
+  let currentLang = 'en';
+  const getActiveRoles = () => ROLES_BY_LANG[currentLang] || ROLES_BY_LANG.en;
 
   const HERO_DECK = [
     {
@@ -184,20 +361,60 @@
     });
   }
 
+  const langBtn = document.getElementById('lang-toggle');
+  const applyLang = (lang) => {
+    currentLang = lang === 'id' ? 'id' : 'en';
+    document.documentElement.setAttribute('lang', currentLang);
+    const dict = I18N[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict && dict[key]) el.textContent = dict[key];
+    });
+    if (langBtn) {
+      langBtn.textContent = currentLang === 'en' ? 'ID' : 'EN';
+      langBtn.setAttribute(
+        'aria-label',
+        currentLang === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris'
+      );
+    }
+    const roles = getActiveRoles();
+    if (typedEl) typedEl.textContent = roles[roleIdx % roles.length];
+    if (heroDescEl && HERO_DECK[heroDeckIndex]) {
+      heroDescEl.textContent =
+        currentLang === 'id' && HERO_DESC_ID[heroDeckIndex]
+          ? HERO_DESC_ID[heroDeckIndex]
+          : HERO_DECK[heroDeckIndex].desc;
+    }
+  };
+
   /* Slot-Reel Role Rotator: fixed line height, zero empty text gaps */
   const typedEl = document.getElementById('typed-role');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let roleIdx = 0;
   if (typedEl && !prefersReduced) {
-    let roleIdx = 0;
     setInterval(() => {
       if (document.hidden) return;
-      roleIdx = (roleIdx + 1) % ROLES.length;
+      const roles = getActiveRoles();
+      roleIdx = (roleIdx + 1) % roles.length;
       typedEl.classList.add('is-switching');
       setTimeout(() => {
-        typedEl.textContent = ROLES[roleIdx];
+        typedEl.textContent = getActiveRoles()[roleIdx % getActiveRoles().length];
         typedEl.classList.remove('is-switching');
       }, 210);
     }, 3400);
+  }
+
+  try {
+    const savedLang = localStorage.getItem('hekaall_lang');
+    if (savedLang === 'id' || savedLang === 'en') currentLang = savedLang;
+  } catch (_e) {}
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'en' ? 'id' : 'en';
+      applyLang(nextLang);
+      try { localStorage.setItem('hekaall_lang', nextLang); } catch (_e) {}
+    });
   }
 
   const progressBar = document.getElementById('scroll-progress-bar');
@@ -321,7 +538,10 @@
         heroDescEl.classList.add('is-fading');
         setTimeout(() => {
           heroKickerEl.textContent = slide.kicker;
-          heroDescEl.textContent = slide.desc;
+          heroDescEl.textContent =
+            currentLang === 'id' && HERO_DESC_ID[heroDeckIndex]
+              ? HERO_DESC_ID[heroDeckIndex]
+              : slide.desc;
           heroKickerEl.classList.remove('is-fading');
           heroDescEl.classList.remove('is-fading');
         }, 180);
@@ -337,6 +557,7 @@
     };
 
     syncHeroRail(0);
+    applyLang(currentLang);
     scheduleHeroCycle();
 
     heroSection.addEventListener('click', (e) => {
@@ -434,15 +655,34 @@
   };
 
   if (dashVideo && dashPlayToggle) {
-    tryPlayVideo(dashVideo, (playing) => {
-      dashPlayToggle.textContent = playing ? 'Pause' : 'Play';
-    });
+    let userPausedReel = false;
+
+    if ('IntersectionObserver' in window && !prefersReduced) {
+      const reelObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !userPausedReel) {
+              tryPlayVideo(dashVideo, (playing) => {
+                dashPlayToggle.textContent = playing ? 'Pause' : 'Play';
+              });
+            } else if (!entry.isIntersecting && !dashVideo.paused) {
+              dashVideo.pause();
+              dashPlayToggle.textContent = 'Play';
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      reelObs.observe(dashVideo);
+    }
 
     dashPlayToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       if (dashVideo.paused) {
+        userPausedReel = false;
         tryPlayVideo(dashVideo, (ok) => { dashPlayToggle.textContent = ok ? 'Pause' : 'Play'; });
       } else {
+        userPausedReel = true;
         dashVideo.pause();
         dashPlayToggle.textContent = 'Play';
       }
@@ -834,12 +1074,13 @@
     currentIndex = cardSelectedIndex[key] || 0;
     activeTrigger = triggerEl;
 
+    const localized = currentLang === 'id' && SHOWCASE_ID[key] ? SHOWCASE_ID[key] : group;
     showcaseKicker.textContent = group.kicker;
-    showcaseTitle.textContent = group.title;
-    showcaseDesc.textContent = group.desc;
+    showcaseTitle.textContent = localized.title;
+    showcaseDesc.textContent = localized.desc;
 
     showcaseHighlights.innerHTML = '';
-    group.highlights.forEach((point) => {
+    localized.highlights.forEach((point) => {
       const li = document.createElement('li');
       li.textContent = point;
       showcaseHighlights.appendChild(li);
@@ -1009,8 +1250,9 @@
     });
   }
 
-  /* Contact Form Validation & Mailto Handoff */
+  /* Contact Form Validation with Direct WhatsApp & Email Draft Handoff */
   const contactForm = document.getElementById('contact-form');
+  const sendEmailBtn = document.getElementById('send-email-btn');
   if (contactForm) {
     const nameInput = document.getElementById('sender-name');
     const emailInput = document.getElementById('sender-email');
@@ -1020,8 +1262,7 @@
     const errMsg = document.getElementById('err-message');
     const feedback = document.getElementById('form-feedback');
 
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    const validateForm = () => {
       errName.textContent = '';
       errEmail.textContent = '';
       errMsg.textContent = '';
@@ -1033,24 +1274,53 @@
       let valid = true;
 
       if (nameVal.length < 2) {
-        errName.textContent = 'Please enter your name.';
+        errName.textContent = currentLang === 'id' ? 'Mohon isi nama Anda.' : 'Please enter your name.';
         valid = false;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-        errEmail.textContent = 'Please enter a valid email address.';
+        errEmail.textContent = currentLang === 'id' ? 'Mohon isi alamat email yang valid.' : 'Please enter a valid email address.';
         valid = false;
       }
       if (msgVal.length < 10) {
-        errMsg.textContent = 'Please add at least a brief sentence (10+ characters).';
+        errMsg.textContent = currentLang === 'id' ? 'Mohon tuliskan pesan singkat minimal 10 karakter.' : 'Please add at least a brief sentence (10+ characters).';
         valid = false;
       }
-      if (!valid) return;
+      return valid ? { nameVal, emailVal, msgVal } : null;
+    };
 
-      const subject = encodeURIComponent('Portfolio Inquiry from ' + nameVal);
-      const body = encodeURIComponent('Name: ' + nameVal + '\nEmail: ' + emailVal + '\n\n' + msgVal);
-      feedback.textContent = 'Opening email draft to cemenkoi27@gmail.com...';
-      window.location.href = 'mailto:cemenkoi27@gmail.com?subject=' + subject + '&body=' + body;
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = validateForm();
+      if (!data) return;
+
+      const waText =
+        'Halo Hekaall, saya ' +
+        data.nameVal +
+        ' (' +
+        data.emailVal +
+        ').\n\n' +
+        data.msgVal;
+      feedback.textContent =
+        currentLang === 'id'
+          ? 'Membuka chat WhatsApp dengan pesan yang sudah terisi...'
+          : 'Opening WhatsApp chat with your pre-filled brief...';
+      window.open('https://wa.me/6287751651123?text=' + encodeURIComponent(waText), '_blank', 'noopener');
     });
+
+    if (sendEmailBtn) {
+      sendEmailBtn.addEventListener('click', () => {
+        const data = validateForm();
+        if (!data) return;
+
+        const subject = encodeURIComponent('Portfolio Inquiry from ' + data.nameVal);
+        const body = encodeURIComponent('Name: ' + data.nameVal + '\nEmail: ' + data.emailVal + '\n\n' + data.msgVal);
+        feedback.textContent =
+          currentLang === 'id'
+            ? 'Membuka draft email ke cemenkoi27@gmail.com...'
+            : 'Opening email draft to cemenkoi27@gmail.com...';
+        window.location.href = 'mailto:cemenkoi27@gmail.com?subject=' + subject + '&body=' + body;
+      });
+    }
   }
 
   /* Keyboard Shortcuts for All Modals */

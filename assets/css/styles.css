@@ -288,6 +288,36 @@ html[data-theme="light"] .site-header.is-scrolled .site-nav a:hover {
   gap: 0.35rem;
 }
 
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 38px;
+  padding: 0 0.6rem;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 9, 11, 0.38);
+  color: #FAFAFA;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.lang-toggle-btn:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="light"] .site-header.is-scrolled .lang-toggle-btn {
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+}
+
 .icon-ghost-btn,
 .mobile-burger-btn {
   display: inline-flex;
@@ -809,14 +839,23 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   border-radius: var(--r-lg);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  background: var(--bg-card);
+  background: radial-gradient(circle at 50% 28%, #23232B 0%, #111114 75%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.25rem 1rem 0;
+}
+
+html[data-theme="light"] .about-photo-box {
+  background: radial-gradient(circle at 50% 28%, #F4F4F5 0%, #E4E4E7 82%);
 }
 
 .about-photo-box img {
   width: 100%;
-  aspect-ratio: 4 / 4.3;
-  object-fit: cover;
-  object-position: center top;
+  max-width: 310px;
+  aspect-ratio: 580 / 700;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .about-lead {
@@ -1342,6 +1381,18 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   min-height: 1em;
   font-size: 0.78rem;
   color: var(--signal);
+}
+
+.form-submit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 520px) {
+  .form-submit-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .form-feedback {
