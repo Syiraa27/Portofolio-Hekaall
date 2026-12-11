@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hekaall (M. Haeqal Haesyi) | Portfolio</title>
-  <meta name="description" content="Official portfolio of M. Haeqal Haesyi (Hekaall): 3D event spatial design, 6-city festival production, and mobile utility products (Pevita Workspace &amp; Pevita Hub)." />
+  <title>M. Haeqal Haesyi (Hekaall) | 3D Spatial &amp; Digital Product Portfolio</title>
+  <meta name="description" content="Portfolio of M. Haeqal Haesyi (Hekaall): 3D event spatial design, 6-city festival production logistics, and mobile utility software (Pevita Workspace &amp; Pevita Hub)." />
   <link rel="canonical" href="https://hekaall.my.id/" />
 
   <meta property="og:type" content="website" />
@@ -12,14 +12,14 @@
   <meta property="og:title" content="M. Haeqal Haesyi (Hekaall) | Portfolio" />
   <meta property="og:description" content="3D Event Layout Designer, Field Production Logistics, and Digital Product Builder." />
   <meta property="og:image" content="https://hekaall.my.id/assets/images/projects/dancow-gate-front.jpg" />
-  <meta name="theme-color" content="#050510" />
+  <meta name="theme-color" content="#09090B" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D1E' stroke='%2322D3EE' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2322D3EE' font-family='sans-serif' font-weight='800' font-size='32'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B' stroke='%2327272A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAFAFA' font-family='sans-serif' font-weight='700' font-size='31'%3EH%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211s" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211t" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -28,22 +28,18 @@
     <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Transparent overlay header stays clear over Hero, then frosts once scrolled -->
   <header id="site-header" class="site-header">
     <div class="wrap">
       <div class="nav-bar">
         <a class="brand-link" href="#top" aria-label="Hekaall home">
-          <span class="brand-live-dot" aria-hidden="true"></span>
-          <span class="brand-wordmark">
-            <strong>HEKAALL</strong>
-            <small>STUDIO · 3D &amp; TECH</small>
-          </span>
+          <strong>Hekaall</strong>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <small>3D &amp; Digital Product</small>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#top">Home</a>
+          <a href="#showcase">Work</a>
           <a href="#about">About</a>
-          <a href="#showcase">Portfolio</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -53,7 +49,7 @@
             id="theme-toggle"
             class="icon-ghost-btn"
             aria-label="Switch to light mode"
-            aria-pressed="false"
+            aria-pressed="true"
           >
             <svg class="theme-ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
               <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
@@ -65,7 +61,7 @@
           </button>
 
           <button type="button" class="nav-action-link open-cv-modal">
-            ATS CV
+            Resume
           </button>
 
           <button
@@ -86,7 +82,7 @@
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero-section hero-cinema" aria-label="Introduction and tap-to-switch project backdrop">
+    <section id="top" class="hero-section hero-cinema" aria-label="Introduction and tap-to-switch project showcase">
       <div class="hero-bg-stage" aria-hidden="true">
         <img
           id="hero-bg-a"
@@ -97,7 +93,7 @@
         />
         <img
           id="hero-bg-b"
-          class="hero-bg-layer"
+          class="hero-bg-layer is-portrait-ui"
           src="assets/images/pevita-workspace/02-main-menu.jpg"
           alt=""
         />
@@ -106,52 +102,61 @@
 
       <div class="wrap hero-cinema-inner">
         <div class="hero-copy">
-          <p id="hero-slide-kicker" class="hero-meta-line slide-copy">01 / 07 · DANCOW 3D ENTRANCE GATE</p>
+          <div id="hero-progress-rail" class="hero-progress-rail" aria-hidden="true">
+            <span class="hero-rail-seg is-active"></span>
+            <span class="hero-rail-seg"></span>
+            <span class="hero-rail-seg"></span>
+            <span class="hero-rail-seg"></span>
+            <span class="hero-rail-seg"></span>
+            <span class="hero-rail-seg"></span>
+            <span class="hero-rail-seg"></span>
+          </div>
+
+          <p id="hero-slide-kicker" class="hero-meta-line slide-copy">01 / 07 · Dancow 3D Entrance Gate</p>
 
           <h1 id="hero-name-title" class="hero-title hero-title-display" aria-label="M. Haeqal Haesyi">
             <span class="name-line" aria-hidden="true">
-              <span class="char-mask"><span class="char-glyph" style="--ci:0">M</span></span><span class="char-mask"><span class="char-glyph" style="--ci:1">.</span></span><span class="char-space">&nbsp;</span><span class="char-mask"><span class="char-glyph" style="--ci:2">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:3">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:4">E</span></span><span class="char-mask"><span class="char-glyph" style="--ci:5">Q</span></span><span class="char-mask"><span class="char-glyph" style="--ci:6">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:7">L</span></span>
+              <span class="char-mask"><span class="char-glyph" style="--ci:0">M</span></span><span class="char-mask"><span class="char-glyph" style="--ci:1">.</span></span><span class="char-space">&nbsp;</span><span class="char-mask"><span class="char-glyph" style="--ci:2">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:3">a</span></span><span class="char-mask"><span class="char-glyph" style="--ci:4">e</span></span><span class="char-mask"><span class="char-glyph" style="--ci:5">q</span></span><span class="char-mask"><span class="char-glyph" style="--ci:6">a</span></span><span class="char-mask"><span class="char-glyph" style="--ci:7">l</span></span>
             </span>
             <span class="name-line" aria-hidden="true">
-              <span class="char-mask"><span class="char-glyph" style="--ci:8">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:9">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:10">E</span></span><span class="char-mask"><span class="char-glyph" style="--ci:11">S</span></span><span class="char-mask"><span class="char-glyph" style="--ci:12">Y</span></span><span class="char-mask"><span class="char-glyph" style="--ci:13">I</span></span>
+              <span class="char-mask"><span class="char-glyph" style="--ci:8">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:9">a</span></span><span class="char-mask"><span class="char-glyph" style="--ci:10">e</span></span><span class="char-mask"><span class="char-glyph" style="--ci:11">s</span></span><span class="char-mask"><span class="char-glyph" style="--ci:12">y</span></span><span class="char-mask"><span class="char-glyph" style="--ci:13">i</span></span>
             </span>
           </h1>
-          <div class="hero-accent-rule" aria-hidden="true"></div>
 
-          <p class="hero-role-line seq-in" style="--seq-delay: 260ms;">
-            <span id="typed-role">3D Event Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
-          </p>
+          <div class="hero-role-reel seq-in" style="--seq-delay: 220ms;">
+            <span class="role-prefix">Focus</span>
+            <span class="role-viewport">
+              <span id="typed-role" class="role-track">3D Event &amp; Spatial Designer</span>
+            </span>
+          </div>
 
           <p id="hero-slide-desc" class="hero-lead hero-lead-cinema slide-copy">
-            Open-book SketchUp entrance archway &amp; arrival plaza engineered for the 6-city Nestle Dancow roadshow.
+            Open-book SketchUp entrance archway and arrival plaza engineered for the 6-city Nestle Dancow roadshow.
           </p>
 
-          <div class="btn-row seq-in" style="--seq-delay: 340ms;">
-            <a class="btn btn-frame" href="#showcase">
-              <span>VIEW PROJECTS</span>
-              <span aria-hidden="true">&#8594;</span>
-            </a>
-            <button type="button" id="hero-open-cv" class="btn btn-frame-subtle open-cv-modal">
-              ATS CV 2026
+          <div class="btn-row seq-in" style="--seq-delay: 300ms;">
+            <a class="btn btn-primary" href="#showcase">Explore Work</a>
+            <button type="button" id="hero-open-cv" class="btn btn-secondary open-cv-modal">
+              Read Resume
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section + Key Metrics -->
+    <!-- 01 / Profile -->
     <section id="about" class="section-block">
       <div class="wrap">
-        <div class="section-center-head reveal-block">
-          <p class="eyebrow">About Me</p>
-          <h2>Bridging Physical Stagecraft &amp; Digital Utility</h2>
+        <div class="section-head-split reveal-block">
+          <span class="section-index">01 / Profile</span>
+          <h2>Spatial stagecraft meets shipped mobile software.</h2>
         </div>
 
         <div class="about-grid reveal-block">
           <div class="about-photo-box">
             <img
               src="assets/images/hekaall-footer.jpg"
-              alt="Hekaall on location during outdoor event field production"
+              alt="M. Haeqal Haesyi during outdoor event field production"
               width="449"
               height="499"
               loading="lazy"
@@ -159,37 +164,41 @@
           </div>
 
           <div class="about-content">
+            <p class="about-lead">
+              Based in Mojokerto, East Java, I design 3D event environments, coordinate multi-city
+              festival logistics, and ship independent mobile utility software.
+            </p>
             <p class="about-text">
-              I'm <strong>M. Haeqal Haesyi (Hekaall)</strong>, a UIN SATU Tulungagung graduate based
-              in Mojokerto, East Java. I combine SketchUp 3D venue planning and multi-city brand
-              activation logistics with shipping real mobile utility apps (<em>Pevita Workspace</em>
-              &amp; <em>Pevita Hub</em>), custom domain/Cloudflare endpoints, and bilingual client care.
+              A UIN SATU Tulungagung graduate combining SketchUp venue architecture and centimeter
+              POSM shop drawings (Dancow Indonesia Cerdas, Pilihan Nikmat) with 6-city field
+              operations (Festival 76, Samsung Quest) and commercial mobile products (Pevita
+              Workspace &amp; Pevita Hub) serving buyers in Indonesia and abroad.
             </p>
 
-            <div class="btn-row">
-              <button type="button" class="btn btn-cyan open-cv-modal">
-                Open ATS CV (Pop-Up)
-              </button>
-              <a class="btn btn-outline" href="#showcase" id="jump-to-skills">
-                View Skills &amp; Work
+            <div class="metrics-ledger">
+              <a href="#showcase" class="metric-item">
+                <strong>04</strong>
+                <span>Project Suites</span>
+                <small>3D, apps &amp; live reels</small>
+              </a>
+              <a href="#showcase" class="metric-item">
+                <strong>06</strong>
+                <span>Roadshow Cities</span>
+                <small>Dancow, 76 &amp; Samsung</small>
+              </a>
+              <a href="#showcase" class="metric-item">
+                <strong>57+</strong>
+                <span>Shipped Modules</span>
+                <small>ID &amp; overseas buyers</small>
               </a>
             </div>
 
-            <div class="stat-cards-3">
-              <a href="#showcase" class="stat-card">
-                <strong>4</strong>
-                <span>Project Archives</span>
-                <small>3D, Workspace, Hub &amp; Reels</small>
-              </a>
-              <a href="#showcase" class="stat-card">
-                <strong>12+</strong>
-                <span>Technical &amp; Field Skills</span>
-                <small>Spatial, Web, DNS &amp; Ops</small>
-              </a>
-              <a href="#showcase" class="stat-card">
-                <strong>6 Cities</strong>
-                <span>National Activations</span>
-                <small>Dancow, Djarum 76 &amp; Samsung</small>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary open-cv-modal">
+                Read Resume
+              </button>
+              <a class="btn btn-secondary" href="#showcase" id="jump-to-skills">
+                Capabilities
               </a>
             </div>
           </div>
@@ -197,32 +206,29 @@
       </div>
     </section>
 
-    <!-- Main Portfolio Showcase Hub: Tabbed Interface (Projects | Skills & Tech | Experience) -->
+    <!-- 02 / Archive -->
     <section id="showcase" class="section-block">
       <div class="wrap">
-        <div class="section-center-head reveal-block">
-          <p class="eyebrow">Portfolio Showcase</p>
-          <h2>Projects, Skills &amp; Experience</h2>
-          <p class="section-sub">
-            Switch tabs below to inspect project previews with tap-tap controls, highlighted skills
-            and tools, or updated 2024-2026 career milestones.
-          </p>
+        <div class="section-head-bar reveal-block">
+          <div>
+            <span class="section-index">02 / Archive</span>
+            <h2>Selected Work &amp; Background</h2>
+          </div>
+
+          <div class="showcase-tabbar" role="tablist" aria-label="Portfolio Categories">
+            <button type="button" role="tab" id="tab-btn-projects" aria-selected="true" aria-controls="panel-projects" class="showcase-tab is-active">
+              Work (4)
+            </button>
+            <button type="button" role="tab" id="tab-btn-skills" aria-selected="false" aria-controls="panel-skills" class="showcase-tab">
+              Capabilities (12)
+            </button>
+            <button type="button" role="tab" id="tab-btn-exp" aria-selected="false" aria-controls="panel-exp" class="showcase-tab">
+              Timeline (6)
+            </button>
+          </div>
         </div>
 
-        <!-- 3-Tab Switcher Bar -->
-        <div class="showcase-tabbar reveal-block" role="tablist" aria-label="Portfolio Showcase Categories">
-          <button type="button" role="tab" id="tab-btn-projects" aria-selected="true" aria-controls="panel-projects" class="showcase-tab is-active">
-            Projects (4)
-          </button>
-          <button type="button" role="tab" id="tab-btn-skills" aria-selected="false" aria-controls="panel-skills" class="showcase-tab">
-            Skills &amp; Tech Stack (12)
-          </button>
-          <button type="button" role="tab" id="tab-btn-exp" aria-selected="false" aria-controls="panel-exp" class="showcase-tab">
-            Experience (6)
-          </button>
-        </div>
-
-        <!-- TAB 1: PROJECTS (All 4 Separated Showcases + Tap-Tap Previews + Live MP4 Theater) -->
+        <!-- TAB 1: WORK -->
         <div id="panel-projects" role="tabpanel" aria-labelledby="tab-btn-projects" class="tab-panel reveal-block">
           <div class="projects-grid">
             <!-- Project 01: 3D Design -->
@@ -241,8 +247,8 @@
 
               <div class="project-body">
                 <div class="meta-top">
-                  <span class="chip-accent">3D Spatial &amp; POSM</span>
-                  <span class="chip-count">13 Visuals</span>
+                  <span class="meta-cat">01 / Spatial &amp; POSM</span>
+                  <span class="meta-count">13 visuals</span>
                 </div>
                 <h3>3D Event &amp; Spatial Design</h3>
                 <p>
@@ -260,9 +266,11 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="spatial">
-                    <span>Inspect All 13 Renders</span>
-                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+                  <button type="button" class="btn btn-card-action open-showcase" data-showcase="spatial">
+                    <span>Inspect 13 Renders</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -286,12 +294,12 @@
 
               <div class="project-body">
                 <div class="meta-top">
-                  <span class="chip-accent">Consumer Mobile App</span>
-                  <span class="chip-count">9 Screens</span>
+                  <span class="meta-cat">02 / Consumer Mobile App</span>
+                  <span class="meta-count">9 screens</span>
                 </div>
                 <h3>Pevita Workspace</h3>
                 <p>
-                  Game utility &amp; boost app sold across Indonesia &amp; abroad: 57+ modular
+                  Game utility &amp; boost app sold across Indonesia and abroad: 57+ modular
                   features, 309+ skin library, local database, HTML invoicing, and bilingual care.
                 </p>
 
@@ -305,9 +313,11 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="workspace">
-                    <span>Open 9 App Screens</span>
-                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+                  <button type="button" class="btn btn-card-action open-showcase" data-showcase="workspace">
+                    <span>Inspect 9 App Screens</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -331,12 +341,12 @@
 
               <div class="project-body">
                 <div class="meta-top">
-                  <span class="chip-accent">Admin &amp; Server Console</span>
-                  <span class="chip-count">5 Screens</span>
+                  <span class="meta-cat">03 / Admin Console</span>
+                  <span class="meta-count">5 screens</span>
                 </div>
                 <h3>Pevita Hub (Explicator Hub)</h3>
                 <p>
-                  Separate companion console for buyer license &amp; EXID management, raw config
+                  Companion operator console for buyer license &amp; EXID registration, raw config
                   sync, remote maintenance broadcast toggles, and Cloudflare/GitHub latency checks.
                 </p>
 
@@ -349,9 +359,11 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="hub">
-                    <span>Open 5 Admin Screens</span>
-                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+                  <button type="button" class="btn btn-card-action open-showcase" data-showcase="hub">
+                    <span>Inspect 5 Admin Screens</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -379,8 +391,8 @@
 
               <div class="project-body">
                 <div class="meta-top">
-                  <span class="chip-accent">Live Event Reels</span>
-                  <span class="chip-count">9 Videos + Still</span>
+                  <span class="meta-cat">04 / Field Production</span>
+                  <span class="meta-count">9 reels + still</span>
                 </div>
                 <h3>Field Production &amp; Roadshows</h3>
                 <p>
@@ -399,9 +411,11 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="reels">
+                  <button type="button" class="btn btn-card-action open-showcase" data-showcase="reels">
                     <span>Watch 9 Field Reels</span>
-                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                   </button>
                 </div>
               </div>
@@ -409,135 +423,165 @@
           </div>
         </div>
 
-        <!-- TAB 2: SKILLS & TECH STACK (12 Grounded Capabilities) -->
+        <!-- TAB 2: CAPABILITIES -->
         <div id="panel-skills" role="tabpanel" aria-labelledby="tab-btn-skills" class="tab-panel" hidden>
           <div class="tech-grid">
             <div class="tech-tile">
-              <span class="tech-badge">3D CAD</span>
+              <div class="tech-meta"><span>01</span><span>Spatial</span></div>
               <strong>SketchUp 3D Layout</strong>
-              <small>Gates, arena stages &amp; tents</small>
+              <small>Entrance gates, arena stages &amp; tent zoning</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">POSM</span>
+              <div class="tech-meta"><span>02</span><span>POSM</span></div>
               <strong>Technical Specs (cm)</strong>
-              <small>Orthographic fabrication sheets</small>
+              <small>Orthographic elevation &amp; fabrication sheets</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">2D / 3D</span>
-              <strong>Visual &amp; Merch Mockups</strong>
-              <small>Branding &amp; display renders</small>
+              <div class="tech-meta"><span>03</span><span>Visual</span></div>
+              <strong>2D &amp; 3D Merch Mockups</strong>
+              <small>Branded booth &amp; product display renders</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">WEB</span>
+              <div class="tech-meta"><span>04</span><span>Frontend</span></div>
               <strong>HTML5 &amp; CSS3</strong>
-              <small>Responsive interfaces &amp; themes</small>
+              <small>Responsive interfaces, themes &amp; layouts</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">APP</span>
-              <strong>AI-Assisted Building</strong>
-              <small>Mobile utilities &amp; workflows</small>
+              <div class="tech-meta"><span>05</span><span>Product</span></div>
+              <strong>AI-Assisted Shipping</strong>
+              <small>Mobile utility workflows &amp; rapid updates</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">EDGE</span>
-              <strong>Cloudflare Workers</strong>
-              <small>Endpoints &amp; latency checks</small>
+              <div class="tech-meta"><span>06</span><span>Edge</span></div>
+              <strong>Cloudflare Endpoints</strong>
+              <small>Gateway routing &amp; live latency monitoring</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">DNS</span>
+              <div class="tech-meta"><span>07</span><span>Infra</span></div>
               <strong>Custom Domain &amp; SSL</strong>
-              <small>GitHub Pages &amp; Exabytes routing</small>
+              <small>Exabytes DNS &amp; GitHub Pages deployment</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">BIZ</span>
-              <strong>HTML Invoicing</strong>
-              <small>License keys &amp; buyer billing</small>
+              <div class="tech-meta"><span>08</span><span>Commerce</span></div>
+              <strong>HTML Invoicing &amp; Keys</strong>
+              <small>Buyer billing, EXID mapping &amp; licensing</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">FIELD</span>
+              <div class="tech-meta"><span>09</span><span>Field</span></div>
               <strong>Event Logistics PIC</strong>
-              <small>6-city national manpower ops</small>
+              <small>6-city roadshow manpower &amp; load-in ops</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">STAGE</span>
+              <div class="tech-meta"><span>10</span><span>Stage</span></div>
               <strong>FOH &amp; Show Support</strong>
-              <small>Festival 76, Dancow &amp; Gala</small>
+              <small>Festival 76, Dancow arena &amp; corporate galas</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">CARE</span>
-              <strong>Bilingual ID / EN</strong>
-              <small>Domestic &amp; overseas support</small>
+              <div class="tech-meta"><span>11</span><span>Support</span></div>
+              <strong>Bilingual Care (ID / EN)</strong>
+              <small>Domestic &amp; international buyer onboarding</small>
             </div>
             <div class="tech-tile">
-              <span class="tech-badge">SOFT</span>
-              <strong>Leadership &amp; Speaking</strong>
-              <small>Team briefing &amp; Ms. Word</small>
+              <div class="tech-meta"><span>12</span><span>Team</span></div>
+              <strong>Briefing &amp; Documentation</strong>
+              <small>Crew coordination, public speaking &amp; Ms. Word</small>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: EXPERIENCE & MILESTONES (Updated 2019 - 2026) -->
+        <!-- TAB 3: TIMELINE -->
         <div id="panel-exp" role="tabpanel" aria-labelledby="tab-btn-exp" class="tab-panel" hidden>
-          <div class="exp-grid">
-            <article class="exp-card">
-              <span class="chip-accent">2025 - 2026</span>
-              <h3>Digital Product Builder &amp; Ops</h3>
-              <p class="exp-org">Pevita Workspace &amp; Pevita Hub</p>
-              <p>Built &amp; sold utility app globally; managed domains (hekaall.my.id), Cloudflare endpoints, updates, invoicing &amp; ID/EN support.</p>
+          <div class="timeline-list">
+            <article class="timeline-row">
+              <span class="timeline-year">2025 - 2026</span>
+              <div class="timeline-main">
+                <h3>Digital Product Builder &amp; Ops</h3>
+                <p class="timeline-org">Pevita Workspace &amp; Pevita Hub</p>
+              </div>
+              <p class="timeline-desc">
+                Built and sold mobile utility suite to Indonesian and international customers; managed domains (hekaall.my.id), Cloudflare endpoints, release updates, HTML invoicing, and bilingual ID/EN support.
+              </p>
             </article>
-            <article class="exp-card">
-              <span class="chip-accent">2024 - 2025</span>
-              <h3>Design Layout 3D &amp; Graphic Artist</h3>
-              <p class="exp-org">Hartaka Indonesia</p>
-              <p>3D event venue concepts for Dancow Indonesia Cerdas (6 cities), arena stage zoning, and Pilihan Nikmat POSM display specs.</p>
+
+            <article class="timeline-row">
+              <span class="timeline-year">2024 - 2025</span>
+              <div class="timeline-main">
+                <h3>Design Layout 3D &amp; Graphic Artist</h3>
+                <p class="timeline-org">Hartaka Indonesia</p>
+              </div>
+              <p class="timeline-desc">
+                Created 3D venue architectures for Dancow Indonesia Cerdas across 6 cities, arena stage &amp; booth zoning plans, and Pilihan Nikmat centimeter POSM display drawings.
+              </p>
             </article>
-            <article class="exp-card">
-              <span class="chip-accent">2024 - 2025</span>
-              <h3>PIC Logistic · Festival 76 IAK</h3>
-              <p class="exp-org">Hartaka Indonesia (6 Cities)</p>
-              <p>Logistics &amp; manpower PIC supporting main stage rigs, FOH show control, and festival production across 6 cities.</p>
+
+            <article class="timeline-row">
+              <span class="timeline-year">2024 - 2025</span>
+              <div class="timeline-main">
+                <h3>PIC Logistic · Festival 76 IAK</h3>
+                <p class="timeline-org">Hartaka Indonesia (6 Cities)</p>
+              </div>
+              <p class="timeline-desc">
+                Coordinated field logistics and crew manpower supporting main stage rigs, FOH show control, and live festival operations across 6 Indonesian cities.
+              </p>
             </article>
-            <article class="exp-card">
-              <span class="chip-accent">2024 - 2025</span>
-              <h3>PIC Logistic · Dancow &amp; Samsung</h3>
-              <p class="exp-org">Hartaka Indonesia</p>
-              <p>Managed manpower &amp; venue logistics across 6 cities for Dancow Indonesia Cerdas and 2 cities for Samsung Quest (#GalaxyS25).</p>
+
+            <article class="timeline-row">
+              <span class="timeline-year">2024 - 2025</span>
+              <div class="timeline-main">
+                <h3>PIC Logistic · Dancow &amp; Samsung</h3>
+                <p class="timeline-org">Hartaka Indonesia</p>
+              </div>
+              <p class="timeline-desc">
+                Directed venue logistics and manpower across 6 cities for Dancow Indonesia Cerdas and 2 cities for Samsung Quest (#GalaxyS25) commercial shoots.
+              </p>
             </article>
-            <article class="exp-card">
-              <span class="chip-accent">2024 - 2025</span>
-              <h3>EO Manpower &amp; Gala Support</h3>
-              <p class="exp-org">Surabaya EO &amp; Himbara Gala</p>
-              <p>Supported Himbara Back to 80s Gala Dinner and regional/out-of-town brand activations in Surabaya and East Java.</p>
+
+            <article class="timeline-row">
+              <span class="timeline-year">2024 - 2025</span>
+              <div class="timeline-main">
+                <h3>EO Manpower &amp; Gala Support</h3>
+                <p class="timeline-org">Surabaya EO &amp; Himbara Gala</p>
+              </div>
+              <p class="timeline-desc">
+                Supported Himbara Back to 80s Gala Dinner stage execution alongside regional brand activations in Surabaya and East Java.
+              </p>
             </article>
-            <article class="exp-card">
-              <span class="chip-accent">2019 - 2024</span>
-              <h3>UIN SATU Tulungagung</h3>
-              <p class="exp-org">Bimbingan Konseling Islam</p>
-              <p>Previously MAN 1 Jombang (2016-2019) &amp; MTsN Tambakberas (2013-2016). Ref: @Hartaka_Indonesia &amp; @jalanjalanheppiii76.</p>
+
+            <article class="timeline-row">
+              <span class="timeline-year">2019 - 2024</span>
+              <div class="timeline-main">
+                <h3>S1 Bimbingan Konseling Islam</h3>
+                <p class="timeline-org">UIN SATU Tulungagung</p>
+              </div>
+              <p class="timeline-desc">
+                Prior education at MAN 1 Jombang (2016 - 2019) and MTsN Tambakberas (2013 - 2016). Portfolio references: @Hartaka_Indonesia &amp; @jalanjalanheppiii76.
+              </p>
             </article>
           </div>
+
           <div class="exp-cv-cta">
-            <button type="button" class="btn btn-outline open-cv-modal">
-              View Full Formatted ATS CV 2026 (Pop-Up)
+            <button type="button" class="btn btn-secondary open-cv-modal">
+              Read Full ATS Resume (2026)
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- 03 / Contact -->
     <section id="contact" class="section-block">
       <div class="wrap">
-        <div class="section-center-head reveal-block">
-          <p class="eyebrow">Contact Me</p>
-          <h2>Let's Build or Collaborate</h2>
+        <div class="section-head-split reveal-block">
+          <span class="section-index">03 / Contact</span>
+          <h2>Start a conversation.</h2>
         </div>
 
         <div class="contact-shell reveal-block">
           <div class="contact-info">
-            <h3>Get in Touch</h3>
+            <h3>Direct Channels</h3>
             <p class="contact-sub">
-              Available for 3D event layout design, multi-city production logistics, HTML/CSS web
-              builds, or digital utility product collaborations.
+              Available for 3D event spatial planning, multi-city production logistics, responsive
+              HTML/CSS builds, or utility product collaborations.
             </p>
 
             <div class="contact-items">
@@ -551,42 +595,42 @@
               </div>
 
               <div class="contact-row">
-                <span class="contact-k">Connect With Me</span>
+                <span class="contact-k">Profiles &amp; Messaging</span>
                 <div class="social-pills">
+                  <a class="mini-tab link-pill" href="https://wa.me/6287751651123" target="_blank" rel="noopener">WhatsApp</a>
                   <a class="mini-tab link-pill" href="https://instagram.com/hekaall__" target="_blank" rel="noopener">Instagram @hekaall__</a>
                   <a class="mini-tab link-pill" href="https://github.com/Syiraa27" target="_blank" rel="noopener">GitHub @Syiraa27</a>
-                  <a class="mini-tab link-pill" href="https://wa.me/6287751651123" target="_blank" rel="noopener">WhatsApp</a>
                 </div>
               </div>
 
               <div class="contact-row">
-                <span class="contact-k">Location</span>
-                <span>Kepuhanyar, Mojoanyar, Mojokerto, East Java, Indonesia</span>
+                <span class="contact-k">Base</span>
+                <span>Mojoanyar, Mojokerto, East Java, Indonesia</span>
               </div>
             </div>
           </div>
 
-          <form id="contact-form" class="contact-form-card" novalidate>
+          <form id="contact-form" class="contact-form" novalidate>
             <div class="field-row-2">
               <div class="field-group">
-                <label for="sender-name">Your Name</label>
-                <input id="sender-name" name="name" type="text" placeholder="Your Name" required />
+                <label for="sender-name">Name</label>
+                <input id="sender-name" name="name" type="text" placeholder="Your name" required />
                 <span class="field-error" id="err-name" aria-live="polite"></span>
               </div>
               <div class="field-group">
-                <label for="sender-email">Email Address</label>
-                <input id="sender-email" name="email" type="email" placeholder="email@example.com" required />
+                <label for="sender-email">Email</label>
+                <input id="sender-email" name="email" type="email" placeholder="name@company.com" required />
                 <span class="field-error" id="err-email" aria-live="polite"></span>
               </div>
             </div>
 
             <div class="field-group">
-              <label for="sender-message">Message</label>
-              <textarea id="sender-message" name="message" rows="4" placeholder="Write your event brief, 3D request, or inquiry..." required></textarea>
+              <label for="sender-message">Brief or Inquiry</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your event layout, roadshow, or project..." required></textarea>
               <span class="field-error" id="err-message" aria-live="polite"></span>
             </div>
 
-            <button type="submit" class="btn btn-cyan btn-full">Send Message</button>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
             <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -605,21 +649,26 @@
   <div id="nav-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="nav-sheet-title" hidden>
     <div class="sheet-panel sheet-panel-nav">
       <div class="sheet-sticky-head">
-        <div>
+        <div class="sheet-title-wrap">
           <span class="eyebrow">Navigation</span>
           <h2 id="nav-sheet-title">Menu</h2>
         </div>
-        <button type="button" id="close-nav-sheet" class="btn btn-outline btn-sm">Close</button>
+        <button type="button" id="close-nav-sheet" class="btn-icon-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
       <nav class="sheet-nav-links" aria-label="Mobile menu">
         <a href="#top">Home</a>
-        <a href="#about">About Me</a>
-        <a href="#showcase">Portfolio, Skills &amp; Experience</a>
+        <a href="#about">Profile</a>
+        <a href="#showcase">Work, Capabilities &amp; Timeline</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="sheet-extra-action">
-        <button type="button" id="nav-open-cv" class="btn btn-cyan btn-full open-cv-modal">
-          Open Updated ATS CV (Pop-Up)
+        <button type="button" id="nav-open-cv" class="btn btn-primary btn-full open-cv-modal">
+          Read Resume (2026)
         </button>
       </div>
     </div>
@@ -631,20 +680,25 @@
       <div class="sheet-sticky-head">
         <div class="sheet-title-wrap">
           <span class="eyebrow">ATS Resume · Updated 2026</span>
-          <h2 id="cv-modal-title">Curriculum Vitae: M. Haeqal Haesyi</h2>
+          <h2 id="cv-modal-title">M. Haeqal Haesyi</h2>
         </div>
-        <button type="button" id="close-cv-modal" class="btn btn-outline btn-sm">Close</button>
+        <button type="button" id="close-cv-modal" class="btn-icon-close" aria-label="Close resume">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
       <div class="cv-toolbar">
         <a
-          class="btn btn-cyan btn-sm"
+          class="btn btn-primary btn-sm"
           href="assets/docs/CV-Hekaall-ATS-2026.pdf"
           download="CV-M-Haeqal-Haesyi-ATS-2026.pdf"
         >
-          Download ATS PDF (2026)
+          Download PDF
         </a>
-        <button type="button" id="copy-cv-text-btn" class="btn btn-outline btn-sm">
+        <button type="button" id="copy-cv-text-btn" class="btn btn-secondary btn-sm">
           Copy Plain Text
         </button>
         <span id="cv-copy-status" class="copy-status" role="status" aria-live="polite"></span>
@@ -843,6 +897,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211s"></script>
+  <script src="assets/js/main.js?v=20261211t"></script>
 </body>
 </html>

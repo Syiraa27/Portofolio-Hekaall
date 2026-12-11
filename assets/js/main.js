@@ -2,53 +2,53 @@
 
 (function () {
   const ROLES = [
-    '3D Event Designer',
-    'Pevita Workspace App',
-    'Pevita Hub & Server Ops',
-    'Event Logistics PIC'
+    '3D Event & Spatial Designer',
+    'Digital Product Builder (Pevita)',
+    'Multi-City Field Logistics PIC',
+    'Domain & Cloudflare Operations'
   ];
 
   const HERO_DECK = [
     {
       src: 'assets/images/projects/dancow-gate-front.jpg',
       portrait: false,
-      kicker: '01 / 07 · DANCOW 3D ENTRANCE GATE',
-      desc: 'Open-book SketchUp entrance archway & arrival plaza engineered for the 6-city Nestle Dancow roadshow.'
+      kicker: '01 / 07 · Dancow 3D Entrance Gate',
+      desc: 'Open-book SketchUp entrance archway and arrival plaza engineered for the 6-city Nestle Dancow roadshow.'
     },
     {
       src: 'assets/images/pevita-workspace/02-main-menu.jpg',
       portrait: true,
-      kicker: '02 / 07 · PEVITA WORKSPACE MOBILE APP',
-      desc: 'Game utility & boost workspace shipped via AI-assisted workflows to buyers in Indonesia and abroad.'
+      kicker: '02 / 07 · Pevita Workspace App',
+      desc: 'Game utility and boost workspace shipped via AI-assisted workflows to buyers in Indonesia and abroad.'
     },
     {
       src: 'assets/images/pevita-hub/01-licenses.jpg',
       portrait: true,
-      kicker: '03 / 07 · PEVITA HUB ADMIN CONSOLE',
+      kicker: '03 / 07 · Pevita Hub Console',
       desc: 'Dedicated license console for registering buyer EXIDs, raw key configs, and remote server controls.'
     },
     {
       src: 'assets/images/projects/dancow-indoor-stage.jpg',
       portrait: false,
-      kicker: '04 / 07 · INDOOR ARENA MAIN STAGE',
+      kicker: '04 / 07 · Indoor Arena Main Stage',
       desc: 'Cutaway aerial 3D visualization planning spectator flow, stage lighting, and interior hall booths.'
     },
     {
       src: 'assets/images/pevita-workspace/03-catalog.jpg',
       portrait: true,
-      kicker: '05 / 07 · 57+ MODULAR FEATURE CATALOG',
+      kicker: '05 / 07 · 57+ Modular Feature Suite',
       desc: 'Searchable utility suite with 309+ skin unlocks, city save backups, and custom HTML invoicing.'
     },
     {
       src: 'assets/images/pevita-hub/04-traffic.jpg',
       portrait: true,
-      kicker: '06 / 07 · CLOUDFLARE & GITHUB TELEMETRY',
+      kicker: '06 / 07 · Cloudflare & GitHub Telemetry',
       desc: 'Live endpoint monitor tracking gateway latency, custom DNS routing, and remote login alerts.'
     },
     {
       src: 'assets/images/projects/display-stand-render.jpg',
       portrait: false,
-      kicker: '07 / 07 · PILIHAN NIKMAT POSM 3D',
+      kicker: '07 / 07 · Pilihan Nikmat POSM 3D',
       desc: '3-tier exhibition merchandise display stand modeled in SketchUp with centimeter shop specs.'
     }
   ];
@@ -159,7 +159,7 @@
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#050510' : '#F4F7FB');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#09090B' : '#FAFAFA');
     }
     if (themeBtn && moonIco && sunIco) {
       const isDark = theme === 'dark';
@@ -184,38 +184,20 @@
     });
   }
 
-  /* Subtle Typewriter Role Rotator (Honors Reduced Motion) */
+  /* Slot-Reel Role Rotator: fixed line height, zero empty text gaps */
   const typedEl = document.getElementById('typed-role');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typedEl && !prefersReduced) {
     let roleIdx = 0;
-    let charIdx = ROLES[0].length;
-    let deleting = true;
-
-    const tickTypewriter = () => {
-      const word = ROLES[roleIdx];
-      if (deleting) {
-        charIdx = Math.max(0, charIdx - 1);
-        typedEl.textContent = word.slice(0, charIdx);
-        if (charIdx === 0) {
-          deleting = false;
-          roleIdx = (roleIdx + 1) % ROLES.length;
-          setTimeout(tickTypewriter, 260);
-          return;
-        }
-        setTimeout(tickTypewriter, 32);
-      } else {
-        charIdx = Math.min(word.length, charIdx + 1);
-        typedEl.textContent = word.slice(0, charIdx);
-        if (charIdx === word.length) {
-          deleting = true;
-          setTimeout(tickTypewriter, 2200);
-          return;
-        }
-        setTimeout(tickTypewriter, 56);
-      }
-    };
-    setTimeout(tickTypewriter, 2200);
+    setInterval(() => {
+      if (document.hidden) return;
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      typedEl.classList.add('is-switching');
+      setTimeout(() => {
+        typedEl.textContent = ROLES[roleIdx];
+        typedEl.classList.remove('is-switching');
+      }, 210);
+    }, 3400);
   }
 
   const progressBar = document.getElementById('scroll-progress-bar');
@@ -244,7 +226,7 @@
 
   // Assign staggered reveal indices across individual feature cards for choreographed scroll entrances.
   const staggerTargets = document.querySelectorAll(
-    '.about-photo-box, .about-content, .stat-card, .project-card, .tech-tile, .exp-card, .contact-shell'
+    '.about-photo-box, .about-content, .metric-item, .project-card, .tech-tile, .timeline-row, .contact-shell'
   );
   staggerTargets.forEach((el, idx) => {
     el.classList.add('reveal-stagger');
@@ -270,13 +252,25 @@
     revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Dual backdrop layers prevent flicker during crossfade; pause GPU Ken Burns & wave when Hero scrolls offscreen. */
+  /* Dual backdrop layers prevent flicker during crossfade; pause GPU Ken Burns & rail when Hero scrolls offscreen. */
   const heroSection = document.getElementById('top');
   const heroBgA = document.getElementById('hero-bg-a');
   const heroBgB = document.getElementById('hero-bg-b');
   const heroKickerEl = document.getElementById('hero-slide-kicker');
   const heroDescEl = document.getElementById('hero-slide-desc');
   const heroNameTitle = document.getElementById('hero-name-title');
+  const heroRailSegs = document.querySelectorAll('#hero-progress-rail .hero-rail-seg');
+
+  const syncHeroRail = (activeIdx) => {
+    heroRailSegs.forEach((seg, idx) => {
+      seg.classList.remove('is-active');
+      seg.classList.toggle('is-passed', idx < activeIdx);
+      if (idx === activeIdx) {
+        void seg.offsetWidth;
+        seg.classList.add('is-active');
+      }
+    });
+  };
 
   if (heroSection && 'IntersectionObserver' in window) {
     const heroVisObs = new IntersectionObserver(
@@ -296,10 +290,6 @@
     void heroNameTitle.offsetWidth;
     heroNameTitle.classList.add('is-waving');
   };
-
-  if (heroNameTitle && !prefersReduced) {
-    setTimeout(triggerNameWave, 1100);
-  }
 
   if (heroSection && heroBgA && heroBgB && HERO_DECK.length > 1) {
     let frontIsA = true;
@@ -324,6 +314,8 @@
       incoming.classList.add('is-active', 'is-animating');
       outgoing.classList.remove('is-active');
 
+      syncHeroRail(heroDeckIndex);
+
       if (heroKickerEl && heroDescEl) {
         heroKickerEl.classList.add('is-fading');
         heroDescEl.classList.add('is-fading');
@@ -344,6 +336,7 @@
       autoTimer = setInterval(showNextHeroBg, 5800);
     };
 
+    syncHeroRail(0);
     scheduleHeroCycle();
 
     heroSection.addEventListener('click', (e) => {
@@ -862,15 +855,14 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'viewer-thumb-btn';
+      btn.setAttribute('aria-label', item.label + ' (' + (idx + 1) + ' of ' + group.items.length + ')');
       btn.setAttribute('aria-pressed', String(idx === currentIndex));
 
       const img = document.createElement('img');
       img.src = item.type === 'video' ? (item.poster || '') : item.src;
       img.alt = '';
-      const label = document.createElement('span');
-      label.textContent = item.label;
 
-      btn.append(img, label);
+      btn.appendChild(img);
       btn.addEventListener('click', () => {
         currentIndex = idx;
         renderShowcaseItem();
