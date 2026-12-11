@@ -152,12 +152,15 @@
 
   const lockBody = (locked) => document.body.classList.toggle('modal-open', locked);
 
-  /* Theme Toggle (Dark Midnight Default + Full Light Parity) */
   const themeBtn = document.getElementById('theme-toggle');
   const moonIco = document.querySelector('.theme-ico-moon');
   const sunIco = document.querySelector('.theme-ico-sun');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#050510' : '#F4F7FB');
+    }
     if (themeBtn && moonIco && sunIco) {
       const isDark = theme === 'dark';
       themeBtn.setAttribute('aria-pressed', String(isDark));
@@ -167,8 +170,9 @@
     }
   };
 
+  applyTheme('dark');
   try {
-    const savedTheme = localStorage.getItem('hekaall_theme');
+    const savedTheme = localStorage.getItem('hekaall_theme_v2');
     if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
   } catch (_e) {}
 
@@ -176,7 +180,7 @@
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      try { localStorage.setItem('hekaall_theme', next); } catch (_e) {}
+      try { localStorage.setItem('hekaall_theme_v2', next); } catch (_e) {}
     });
   }
 
@@ -534,8 +538,23 @@
     navSheet.addEventListener('click', (e) => {
       if (e.target === navSheet) hideAllPopups(false);
     });
-    navSheet.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => hideAllPopups(false));
+    navSheet.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetHash = link.getAttribute('href');
+        navSheet.hidden = true;
+        if (openNavBtn) openNavBtn.setAttribute('aria-expanded', 'false');
+        lockBody(false);
+        // Replace modal state instead of history.back() so hash scroll is never canceled.
+        if (historyPushed && window.history && window.history.replaceState) {
+          historyPushed = false;
+          window.history.replaceState(null, '', targetHash);
+        }
+        const targetEl = targetHash ? document.querySelector(targetHash) : null;
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+      });
     });
   }
 
