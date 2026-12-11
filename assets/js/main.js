@@ -1,264 +1,43 @@
 'use strict';
 
 (function () {
-  const PROJECTS = {
-    'dancow-gate': {
-      category: '3D EVENT LAYOUT & FIELD PROOF · 6 CITIES',
-      title: 'Dancow Indonesia Cerdas: 3D Design to Live Venue',
-      desc: 'Full 3D entrance archway, indoor arena main stage, and exterior booths designed for the 6-city Dancow Indonesia Cerdas national roadshow (Jakarta, Bandung, Yogyakarta, Surabaya, Manado, Medan), paired with live execution proof.',
-      highlights: [
-        '6-city roadshow: GOR Cipulir, Arcamanik, UPN Yogya, UNESA, Manado, Medan',
-        'Open-book 3D entrance gate & interactive photo/games booths',
-        'Indoor basketball arena stage conversion & crowd zoning'
-      ],
-      views: [
-        {
-          label: '3D Gate Front',
-          type: 'image',
-          src: 'assets/images/projects/dancow-gate-front.jpg',
-          alt: 'Front 3/4 perspective of the Dancow Indonesia Cerdas open-book entrance archway'
-        },
-        {
-          label: '3D Plaza Approach',
-          type: 'image',
-          src: 'assets/images/projects/dancow-gate-plaza.jpg',
-          alt: 'Exterior plaza perspective looking through the Dancow entrance gate toward event tents'
-        },
-        {
-          label: '3D Arena Stage',
-          type: 'image',
-          src: 'assets/images/projects/dancow-indoor-stage.jpg',
-          alt: 'Cutaway aerial 3D render of the indoor sports hall stage and tiered yellow seating'
-        },
-        {
-          label: '3D Facade Booths',
-          type: 'image',
-          src: 'assets/images/projects/dancow-facade-booths.jpg',
-          alt: 'Eye-level 3D render of arena exterior facade panels with interactive Dancow booths'
-        },
-        {
-          label: '6-City Poster',
-          type: 'image',
-          src: 'assets/images/field/dancow-roadshow-poster.jpg',
-          alt: 'Official 6-city roadshow schedule poster for Nestle Dancow Indonesia Cerdas 2025'
-        },
-        {
-          label: 'Live Clip (Yogya)',
-          type: 'video',
-          src: 'assets/videos/dancow-yogya-highlight.mp4',
-          poster: 'assets/images/field/dancow-yogya-stage.jpg',
-          alt: 'Muted highlight clip from Auditorium UPN Yogyakarta event'
-        }
-      ]
-    },
-    'pevita-suite': {
-      category: 'DIGITAL PRODUCT & OPS · DOMESTIC & GLOBAL',
-      title: 'Pevita Workspace & Explicator Hub',
-      desc: 'Game boost & account utility application built via AI-assisted workflows and sold to users in Indonesia and abroad. Managed end-to-end from app UI concepts, custom domain & server endpoints, release maintenance, to bilingual customer support.',
-      highlights: [
-        '57+ modular game boost & account utility catalog (resources, perks, skins)',
-        'Customer save manager, Top Up By ID workflow & automated HTML invoice',
-        'Explicator Hub admin: license keys, remote updates & live server telemetry',
-        'Custom domain, Cloudflare/GitHub endpoint ops & bilingual ID/EN support'
-      ],
-      views: [
-        {
-          label: 'Main Dashboard',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-main-menu.jpg',
-          alt: 'Pevita Workspace main menu dashboard showing account status and quick actions'
-        },
-        {
-          label: '57+ Feature Catalog',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-catalog.jpg',
-          alt: 'Pevita Workspace searchable catalog displaying 57 modular utility features'
-        },
-        {
-          label: 'Perks & Buffs',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-perks.jpg',
-          alt: 'Perks and event token presets screen with VIP and Auto options'
-        },
-        {
-          label: 'Hub: Licenses',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-hub-licenses.jpg',
-          alt: 'Explicator Hub license workspace showing active counts and license registration form'
-        },
-        {
-          label: 'Hub: Live Traffic',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-hub-traffic.jpg',
-          alt: 'Server latency monitor and Cloudflare live telemetry panel'
-        },
-        {
-          label: 'Multi-Cloud Infra',
-          type: 'image',
-          src: 'assets/images/pevita/pevita-multi-cloud.jpg',
-          alt: 'Multi-cloud infrastructure overview listing Cloudflare, Vercel, Exabytes, Node.js, and GitHub'
-        }
-      ]
-    },
-    'djarum-field': {
-      category: 'EVENT PRODUCTION & LOGISTICS · 6 CITIES',
-      title: 'Festival 76 Indonesia Adalah Kita',
-      desc: 'PIC Logistics and field production across 6 cities for Djarum 76 Festival Indonesia Adalah Kita, covering daytime stage rigging, BMX/skate ramp prep, FOH show control, and live crowd operations at Lap. Bumi Marinir Karang Pilang, Surabaya.',
-      highlights: [
-        'FOH show control desk & multi-camera stage production support',
-        'Daytime truss stage, LED screens, PA audio & custom ramp load-in',
-        '6-city national festival logistics & manpower coordination'
-      ],
-      views: [
-        {
-          label: 'FOH & Live Stage',
-          type: 'image',
-          src: 'assets/images/field/djarum76-foh-desk.jpg',
-          alt: 'FOH production booth with show control laptops, camera operator, and live stage'
-        },
-        {
-          label: 'Crowd & Lighting',
-          type: 'image',
-          src: 'assets/images/field/djarum76-crowd-stage.jpg',
-          alt: 'Nighttime outdoor festival crowd and beam lights at Karang Pilang Surabaya'
-        },
-        {
-          label: 'Daytime Load-In',
-          type: 'image',
-          src: 'assets/images/field/djarum76-loadin.jpg',
-          alt: 'Daytime outdoor stage rigging and custom wooden BMX/skate deck preparation'
-        },
-        {
-          label: 'Live Crowd Clip',
-          type: 'video',
-          src: 'assets/videos/djarum76-highlight.mp4',
-          poster: 'assets/images/field/djarum76-crowd-stage.jpg',
-          alt: 'Muted live stage and crowd highlight clip from Surabaya'
-        }
-      ]
-    },
-    'display-stand': {
-      category: 'POSM 3D · TECHNICAL SPEC',
-      title: 'Pilihan Nikmat 3-Tier Display Stand',
-      desc: '3D interior render paired with a SketchUp orthographic elevation drawing measured in centimeters (140.60 cm base footprint, stepped 3-tier shelves, and custom acrylic top header).',
-      highlights: [
-        'Exact fabrication specs in centimeters (140.60 cm base, custom acrylic header)',
-        '3D interior lighting mockup for client approval prior to production'
-      ],
-      views: [
-        {
-          label: '3D Interior Render',
-          type: 'image',
-          src: 'assets/images/projects/display-stand-render.jpg',
-          alt: '3D interior render of the 3-tier red Pilihan Nikmat stepped display stand'
-        },
-        {
-          label: 'SketchUp Dimension Spec',
-          type: 'image',
-          src: 'assets/images/projects/display-stand-spec.jpg',
-          alt: 'Technical orthographic elevation showing centimeter dimensions and custom acrylic callout'
-        }
-      ]
-    },
-    'dancow-zoning': {
-      category: 'VENUE MASTERPLAN · SKETCHUP',
-      title: 'GOR Venue Site Plan & Event Zoning',
-      desc: 'Bird-eye site layout and annotated SketchUp zoning diagram coordinating Main Stage, Games 2 Lab Warna, Games 4 Testimony Wall, Photobooth, Giant Maps, Dancow, Alfagift, Alfamart & Bean Spot, and Booth Bazaar.',
-      highlights: [
-        'Complete indoor-to-outdoor spatial mapping for partner and bazaar tents',
-        'Roadside crowd circulation, parking, and directional signage planning'
-      ],
-      views: [
-        {
-          label: 'Annotated Zoning',
-          type: 'image',
-          src: 'assets/images/projects/dancow-zoning-plan.jpg',
-          alt: 'Annotated SketchUp zoning diagram with labeled event activations and partner tents'
-        },
-        {
-          label: 'Clean 3D Overview',
-          type: 'image',
-          src: 'assets/images/projects/dancow-overview.jpg',
-          alt: 'Clean isometric 3D render of the full Dancow Indonesia Cerdas event grounds'
-        },
-        {
-          label: 'Street Aerial View',
-          type: 'image',
-          src: 'assets/images/projects/dancow-venue-aerial.jpg',
-          alt: 'Elevated aerial 3D render of sports arena, roadside palm trees, and outdoor canopies'
-        },
-        {
-          label: 'Top-Down Site Plan',
-          type: 'image',
-          src: 'assets/images/projects/dancow-site-plan.jpg',
-          alt: 'Orthographic bird-eye site layout showing arena roof, tents, parking, and gate'
-        }
-      ]
-    },
-    'dancow-merch': {
-      category: 'BRANDING · 3D MOCKUPS',
-      title: 'Event Merchandise & Tumbler Mockups',
-      desc: 'Interior 3D product scenes visualizing event merchandise: Dancow Indonesia Cerdas stationery boxes, branded insulated tumblers, and canvas tote bags.',
-      highlights: [
-        '3D product staging in natural interior lighting',
-        'Consistent brand identity across stationery, tumblers, and tote bags'
-      ],
-      views: [
-        {
-          label: 'Stationery & Tumblers',
-          type: 'image',
-          src: 'assets/images/projects/dancow-merch-desk.jpg',
-          alt: '3D living-room table mockup displaying Dancow yellow stationery boxes and blue tumblers'
-        },
-        {
-          label: 'Canvas Tote Bag',
-          type: 'image',
-          src: 'assets/images/projects/dancow-merch-tote.jpg',
-          alt: '3D interior mockup of a white canvas tote bag hanging on a stand with Dancow logo'
-        }
-      ]
-    },
-    'samsung-quest': {
-      category: 'COMMERCIAL PRODUCTION · 2 CITIES',
-      title: 'Samsung Quest (#GalaxyS25) BTS',
-      desc: 'PIC Logistics and production manpower supporting commercial campaign filming for Samsung Galaxy S25 Quest across 2 cities, covering outdoor heritage street shoots and indoor Samsung Experience Store locations.',
-      highlights: [
-        'On-set production logistics for outdoor street & indoor mall shoots',
-        'Coordinated equipment movement and crew support across 2 cities'
-      ],
-      views: [
-        {
-          label: 'Storefront Shoot',
-          type: 'image',
-          src: 'assets/images/field/samsung-quest-bts.jpg',
-          alt: 'Behind-the-scenes commercial filming outside Samsung Experience Store'
-        },
-        {
-          label: 'BTS Reel Clip (6s)',
-          type: 'video',
-          src: 'assets/videos/samsung-quest-bts.mp4',
-          poster: 'assets/images/field/samsung-quest-bts.jpg',
-          alt: 'Muted behind-the-scenes production clip for Samsung Quest'
-        }
-      ]
-    },
-    'himbara-gala': {
-      category: 'CORPORATE GALA · FIELD OPS',
-      title: 'Himbara Back to 80s Gala Dinner',
-      desc: 'Event execution support for the Himbara corporate Gala Dinner (BRI, Bank Mandiri, BNI), featuring a themed Back to 80s stage backdrop, live band production, and ceremonial award sessions.',
-      highlights: [
-        'Corporate gala stage featuring BRI, Bank Mandiri, and BNI branding',
-        'Live entertainment, stage cue support, and ceremonial flow'
-      ],
-      views: [
-        {
-          label: 'Gala Stage View',
-          type: 'image',
-          src: 'assets/images/field/himbara-gala.jpg',
-          alt: 'Corporate Gala Dinner stage showing BRI, Mandiri, and BNI branding'
-        }
-      ]
-    }
+  const GALLERIES = {
+    spatial: [
+      { title: 'Dancow Gate (Front 3/4)', src: 'assets/images/projects/dancow-gate-front.jpg', alt: '3D render of the Dancow Indonesia Cerdas open-book entrance archway' },
+      { title: 'Gate Plaza Approach', src: 'assets/images/projects/dancow-gate-plaza.jpg', alt: 'Exterior plaza perspective looking through the Dancow entrance gate' },
+      { title: 'Indoor Arena Main Stage', src: 'assets/images/projects/dancow-indoor-stage.jpg', alt: 'Cutaway aerial 3D render of indoor sports hall stage and seating' },
+      { title: 'Exterior Facade & Booths', src: 'assets/images/projects/dancow-facade-booths.jpg', alt: 'Eye-level 3D render of arena exterior facade panels and Dancow booths' },
+      { title: 'Venue Aerial Overview', src: 'assets/images/projects/dancow-venue-aerial.jpg', alt: 'Elevated aerial 3D render of sports arena and outdoor canopy tents' },
+      { title: 'Bird-Eye Site Plan', src: 'assets/images/projects/dancow-site-plan.jpg', alt: 'Orthographic site plan showing arena roof, tents, and parking' },
+      { title: 'Full Event Isometric', src: 'assets/images/projects/dancow-overview.jpg', alt: 'Clean isometric 3D render of the full Dancow Indonesia Cerdas event area' },
+      { title: 'Annotated Zoning Plan', src: 'assets/images/projects/dancow-zoning-plan.jpg', alt: 'Annotated SketchUp zoning diagram labeling main stage, booths, and bazaar' },
+      { title: 'Merch: Stationery & Tumblers', src: 'assets/images/projects/dancow-merch-desk.jpg', alt: '3D table mockup displaying Dancow stationery boxes and blue tumblers' },
+      { title: 'Merch: Canvas Tote Bag', src: 'assets/images/projects/dancow-merch-tote.jpg', alt: '3D interior mockup of branded Dancow canvas tote bag' },
+      { title: 'Pilihan Nikmat Display (3D)', src: 'assets/images/projects/display-stand-render.jpg', alt: '3D interior render of 3-tier red Pilihan Nikmat stepped display stand' },
+      { title: 'Pilihan Nikmat Spec (cm)', src: 'assets/images/projects/display-stand-spec.jpg', alt: 'Technical orthographic elevation drawing measured in centimeters' }
+    ],
+    workspace: [
+      { title: '01 · Official Broadcast & Changelog', src: 'assets/images/pevita-workspace/01-broadcast.jpg', alt: 'Pevita Workspace announcement and update broadcast modal' },
+      { title: '02 · Main Menu Dashboard', src: 'assets/images/pevita-workspace/02-main-menu.jpg', alt: 'Pevita Workspace main dashboard showing town card and quick actions' },
+      { title: '03 · 57+ Feature Catalog', src: 'assets/images/pevita-workspace/03-catalog.jpg', alt: 'Searchable catalog displaying 57 modular utility features' },
+      { title: '04 · Unlock Skin Library (309+)', src: 'assets/images/pevita-workspace/04-unlock-skin.jpg', alt: 'Skin selection library screen inside Pevita Workspace' },
+      { title: '05 · City Database Archive', src: 'assets/images/pevita-workspace/05-database.jpg', alt: 'Saved city database profiles and quick backup cards' },
+      { title: '06 · Customer Accounts Manager', src: 'assets/images/pevita-workspace/06-customers.jpg', alt: 'Customer accounts list and management screen' },
+      { title: '07 · Multi-Cloud Infrastructure Logic', src: 'assets/images/pevita-workspace/07-multi-cloud.jpg', alt: 'Multi-cloud stack overview listing Cloudflare, Vercel, Exabytes, and GitHub' },
+      { title: '08 · Account Credentials & Digital QR', src: 'assets/images/pevita-workspace/08-credentials.jpg', alt: 'Verified license credentials and digital QR card view' },
+      { title: '09 · Perks & Event Buffs Presets', src: 'assets/images/pevita-workspace/09-perks-buffs.jpg', alt: 'Perks, buffs, and event token preset controls' }
+    ],
+    hub: [
+      { title: '01 · License Key Workspace', src: 'assets/images/pevita-hub/01-licenses.jpg', alt: 'Explicator Hub license counters and registration form' },
+      { title: '02 · Direct Script & Key Editor', src: 'assets/images/pevita-hub/02-editor.jpg', alt: 'Direct logic and license key raw editor inside Pevita Hub' },
+      { title: '03 · Remote Controls & Maintenance', src: 'assets/images/pevita-hub/03-controls.jpg', alt: 'Remote maintenance mode toggle and popup broadcast controls' },
+      { title: '04 · Server Latency & Live Telemetry', src: 'assets/images/pevita-hub/04-traffic.jpg', alt: 'GitHub API, Cloudflare Gateway, and Telegram latency monitor' },
+      { title: '05 · Device Notification & Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Real-time device login alert log and filter pills' }
+    ],
+    'field-stills': [
+      { title: 'Dancow Indonesia Cerdas · 6-City Schedule', src: 'assets/images/field/dancow-roadshow-poster.jpg', alt: 'Official 6-city roadshow schedule poster for Dancow Indonesia Cerdas 2025' },
+      { title: 'Festival 76 · Daytime Stage & Ramp Load-In', src: 'assets/images/field/djarum76-loadin.jpg', alt: 'Daytime aluminum truss stage, LED screens, and ramp fabrication' }
+    ]
   };
 
   /* Mobile Navigation Drawer */
@@ -288,53 +67,105 @@
     });
   }
 
-  /* Project Category Filter & View All Toggle */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-  const toggleBtn = document.getElementById('toggle-all-projects');
-  const toggleLabel = document.getElementById('toggle-all-label');
-  let activeFilter = 'all';
-  let showAll = false;
+  /* Device Screen Switchers (Separated Pevita Workspace & Pevita Hub) */
+  const setupDeviceSwitcher = (targetKey, galleryKey, imgId, titleId, triggerId) => {
+    const stageImg = document.getElementById(imgId);
+    const stageTitle = document.getElementById(titleId);
+    const stageTrigger = document.getElementById(triggerId);
+    const chips = document.querySelectorAll(`.screen-chip[data-target="${targetKey}"]`);
+    const thumbs = document.querySelectorAll(`.strip-thumb[data-target="${targetKey}"]`);
+    const items = GALLERIES[galleryKey];
+    if (!stageImg || !stageTitle || !stageTrigger || !items) return;
 
-  const updateProjectVisibility = () => {
-    projectCards.forEach((card) => {
-      const cat = card.getAttribute('data-category');
-      const isExtra = card.classList.contains('project-extra');
-      if (activeFilter === 'all') {
-        card.hidden = isExtra && !showAll;
-      } else {
-        card.hidden = cat !== activeFilter;
-      }
+    const selectScreen = (idx) => {
+      const item = items[idx];
+      if (!item) return;
+      stageImg.src = item.src;
+      stageImg.alt = item.alt;
+      stageTitle.textContent = item.title;
+      stageTrigger.setAttribute('data-index', String(idx));
+
+      chips.forEach((chip) => {
+        chip.classList.toggle('is-active', Number(chip.getAttribute('data-index')) === idx);
+      });
+      thumbs.forEach((thumb) => {
+        thumb.classList.toggle('is-active', Number(thumb.getAttribute('data-index')) === idx);
+      });
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => selectScreen(Number(chip.getAttribute('data-index'))));
     });
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => selectScreen(Number(thumb.getAttribute('data-index'))));
+    });
+  };
 
-    if (toggleBtn && toggleLabel) {
-      const isAllMode = activeFilter === 'all';
-      toggleBtn.hidden = !isAllMode;
-      toggleBtn.setAttribute('aria-expanded', String(showAll));
-      toggleLabel.textContent = showAll ? 'SHOW TOP 3 PROJECTS' : 'VIEW ALL PROJECTS (8)';
+  setupDeviceSwitcher('ws', 'workspace', 'ws-stage-img', 'ws-stage-title', 'ws-stage-trigger');
+  setupDeviceSwitcher('hub', 'hub', 'hub-stage-img', 'hub-stage-title', 'hub-stage-trigger');
+
+  /* Field Video Reels: Play/Pause Controls + Viewport Pause Safety */
+  const reelCards = document.querySelectorAll('.reel-card');
+  const setReelPlaying = (video, btn, shouldPlay) => {
+    if (!video || !btn) return;
+    if (shouldPlay) {
+      video.play().then(() => {
+        btn.textContent = 'Pause';
+        btn.setAttribute('aria-pressed', 'true');
+      }).catch(() => {
+        btn.textContent = 'Play';
+        btn.setAttribute('aria-pressed', 'false');
+      });
+    } else {
+      video.pause();
+      btn.textContent = 'Play';
+      btn.setAttribute('aria-pressed', 'false');
     }
   };
 
-  filterBtns.forEach((btn) => {
+  reelCards.forEach((card) => {
+    const video = card.querySelector('.reel-video');
+    const btn = card.querySelector('.reel-play-btn');
+    if (!video || !btn) return;
+
     btn.addEventListener('click', () => {
-      activeFilter = btn.getAttribute('data-filter') || 'all';
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      updateProjectVisibility();
+      const isPaused = video.paused;
+      if (isPaused) {
+        reelCards.forEach((other) => {
+          const otherVid = other.querySelector('.reel-video');
+          const otherBtn = other.querySelector('.reel-play-btn');
+          if (otherVid && otherVid !== video && !otherVid.paused) {
+            setReelPlaying(otherVid, otherBtn, false);
+          }
+        });
+      }
+      setReelPlaying(video, btn, isPaused);
     });
   });
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      showAll = !showAll;
-      updateProjectVisibility();
+  if ('IntersectionObserver' in window) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target.querySelector('.reel-video');
+        const btn = entry.target.querySelector('.reel-play-btn');
+        if (!video || !btn) return;
+        if (!entry.isIntersecting && !video.paused) {
+          setReelPlaying(video, btn, false);
+        } else if (entry.isIntersecting && !prefersReduced && video.dataset.autoStart === 'true') {
+          setReelPlaying(video, btn, true);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const firstVideoCard = document.querySelector('.reel-card .reel-video');
+    if (firstVideoCard) {
+      firstVideoCard.closest('.reel-card').querySelector('.reel-video').dataset.autoStart = 'true';
+    }
+    reelCards.forEach((card) => {
+      if (card.querySelector('.reel-video')) observer.observe(card);
     });
   }
-
-  updateProjectVisibility();
 
   /* Process vs CV Timeline Tabs */
   const tabBtns = document.querySelectorAll('.tab-btn');
@@ -353,114 +184,99 @@
     });
   });
 
-  /* Project Inspection Modal (Images + Video Clips) */
-  const projectModal = document.getElementById('project-modal');
-  const closeProjectBtn = document.getElementById('close-project-modal');
-  const modalCat = document.getElementById('modal-category');
-  const modalTitle = document.getElementById('modal-title');
-  const modalImg = document.getElementById('modal-image');
-  const modalVideo = document.getElementById('modal-video');
-  const modalDesc = document.getElementById('modal-desc');
-  const modalHighlights = document.getElementById('modal-highlights');
-  const modalThumbs = document.getElementById('modal-thumbs');
-  let lastTriggerEl = null;
+  /* Lightbox Modal for Spatial Renders, Phone Screens, and Field Stills */
+  const lightbox = document.getElementById('lightbox-modal');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbKicker = document.getElementById('lightbox-kicker');
+  const lbCounter = document.getElementById('lightbox-counter');
+  const closeLbBtn = document.getElementById('close-lightbox');
+  const prevLbBtn = document.getElementById('lightbox-prev');
+  const nextLbBtn = document.getElementById('lightbox-next');
 
-  const setActiveView = (views, index) => {
-    const view = views[index];
-    if (!view || !modalImg || !modalVideo) return;
+  let activeGroup = 'spatial';
+  let activeIndex = 0;
+  let lastTrigger = null;
 
-    modalVideo.pause();
-    if (view.type === 'video') {
-      modalImg.hidden = true;
-      modalVideo.hidden = false;
-      modalVideo.poster = view.poster || '';
-      modalVideo.src = view.src;
-      modalVideo.setAttribute('aria-label', view.alt || '');
-    } else {
-      modalVideo.hidden = true;
-      modalVideo.removeAttribute('src');
-      modalImg.hidden = false;
-      modalImg.src = view.src;
-      modalImg.alt = view.alt || '';
-    }
+  const groupLabels = {
+    spatial: '3D & Spatial Design',
+    workspace: 'Pevita Workspace (9 Screens)',
+    hub: 'Pevita Hub (5 Screens)',
+    'field-stills': 'Field Event Documentation'
+  };
 
-    modalThumbs.querySelectorAll('.modal-thumb-btn').forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === index);
-      btn.setAttribute('aria-pressed', String(i === index));
+  const renderLightbox = () => {
+    const items = GALLERIES[activeGroup] || [];
+    const item = items[activeIndex];
+    if (!item || !lbImg || !lbTitle || !lbKicker || !lbCounter) return;
+    lbKicker.textContent = groupLabels[activeGroup] || 'Gallery';
+    lbTitle.textContent = item.title;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCounter.textContent = (activeIndex + 1) + ' / ' + items.length;
+  };
+
+  const openLightbox = (group, index, triggerEl) => {
+    if (!lightbox || !GALLERIES[group]) return;
+    activeGroup = group;
+    activeIndex = index;
+    lastTrigger = triggerEl;
+    renderLightbox();
+    lightbox.hidden = false;
+    closeLbBtn.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (lastTrigger) lastTrigger.focus();
+  };
+
+  document.querySelectorAll('.lightbox-trigger').forEach((el) => {
+    el.addEventListener('click', () => {
+      const group = el.getAttribute('data-group');
+      const idx = Number(el.getAttribute('data-index') || 0);
+      openLightbox(group, idx, el);
     });
-  };
-
-  const openProjectModal = (key, triggerEl) => {
-    const data = PROJECTS[key];
-    if (!data || !projectModal) return;
-    lastTriggerEl = triggerEl;
-    modalCat.textContent = data.category;
-    modalTitle.textContent = data.title;
-    modalDesc.textContent = data.desc;
-    modalThumbs.innerHTML = '';
-
-    if (modalHighlights) {
-      modalHighlights.innerHTML = '';
-      if (data.highlights && data.highlights.length) {
-        data.highlights.forEach((item) => {
-          const li = document.createElement('li');
-          li.textContent = item;
-          modalHighlights.appendChild(li);
-        });
-        modalHighlights.hidden = false;
-      } else {
-        modalHighlights.hidden = true;
-      }
-    }
-
-    data.views.forEach((view, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'modal-thumb-btn' + (idx === 0 ? ' is-active' : '');
-      btn.setAttribute('aria-pressed', String(idx === 0));
-
-      const thumbImg = document.createElement('img');
-      thumbImg.src = view.type === 'video' ? (view.poster || '') : view.src;
-      thumbImg.alt = '';
-      const span = document.createElement('span');
-      span.textContent = view.label;
-
-      btn.append(thumbImg, span);
-      btn.addEventListener('click', () => setActiveView(data.views, idx));
-      modalThumbs.appendChild(btn);
-    });
-
-    setActiveView(data.views, 0);
-    projectModal.hidden = false;
-    closeProjectBtn.focus();
-  };
-
-  const closeProjectModal = () => {
-    if (!projectModal || projectModal.hidden) return;
-    if (modalVideo) {
-      modalVideo.pause();
-      modalVideo.removeAttribute('src');
-    }
-    projectModal.hidden = true;
-    if (lastTriggerEl) lastTriggerEl.focus();
-  };
-
-  projectCards.forEach((card) => {
-    const btn = card.querySelector('.project-thumb-btn');
-    const key = card.getAttribute('data-project');
-    if (btn && key) {
-      btn.addEventListener('click', () => openProjectModal(key, btn));
-    }
   });
 
-  if (closeProjectBtn && projectModal) {
-    closeProjectBtn.addEventListener('click', closeProjectModal);
-    projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeProjectModal();
+  const wsOpenBtn = document.getElementById('ws-open-gallery');
+  const wsStageTrigger = document.getElementById('ws-stage-trigger');
+  if (wsOpenBtn && wsStageTrigger) {
+    wsOpenBtn.addEventListener('click', () => {
+      openLightbox('workspace', Number(wsStageTrigger.getAttribute('data-index') || 0), wsOpenBtn);
     });
   }
 
-  /* Copy Email Button */
+  const hubOpenBtn = document.getElementById('hub-open-gallery');
+  const hubStageTrigger = document.getElementById('hub-stage-trigger');
+  if (hubOpenBtn && hubStageTrigger) {
+    hubOpenBtn.addEventListener('click', () => {
+      openLightbox('hub', Number(hubStageTrigger.getAttribute('data-index') || 0), hubOpenBtn);
+    });
+  }
+
+  if (prevLbBtn && nextLbBtn) {
+    prevLbBtn.addEventListener('click', () => {
+      const items = GALLERIES[activeGroup] || [];
+      activeIndex = (activeIndex - 1 + items.length) % items.length;
+      renderLightbox();
+    });
+    nextLbBtn.addEventListener('click', () => {
+      const items = GALLERIES[activeGroup] || [];
+      activeIndex = (activeIndex + 1) % items.length;
+      renderLightbox();
+    });
+  }
+
+  if (closeLbBtn && lightbox) {
+    closeLbBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  /* Copy Email */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
   if (copyBtn && copyStatus) {
@@ -475,7 +291,7 @@
     });
   }
 
-  /* Contact Modal & Validation */
+  /* Contact Modal & Form Validation */
   const contactModal = document.getElementById('contact-modal');
   const openContactBtn = document.getElementById('open-contact-modal');
   const closeContactBtn = document.getElementById('close-contact-modal');
@@ -540,11 +356,20 @@
     });
   }
 
-  /* Global Escape Handler for Modals */
+  /* Keyboard Navigation for Modals */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeProjectModal();
+      closeLightbox();
       closeContactModal();
+    } else if (lightbox && !lightbox.hidden) {
+      const items = GALLERIES[activeGroup] || [];
+      if (e.key === 'ArrowLeft' && items.length) {
+        activeIndex = (activeIndex - 1 + items.length) % items.length;
+        renderLightbox();
+      } else if (e.key === 'ArrowRight' && items.length) {
+        activeIndex = (activeIndex + 1) % items.length;
+        renderLightbox();
+      }
     }
   });
 })();
