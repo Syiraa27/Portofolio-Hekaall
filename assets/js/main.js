@@ -9,60 +9,12 @@
   ];
 
   const HERO_DECK = [
-    {
-      title: 'Dancow 3D Entrance Gate',
-      sub: '01 · 3D Event & Spatial Design (SketchUp)',
-      src: 'assets/images/projects/dancow-gate-front.jpg',
-      alt: '3D render of Dancow Indonesia Cerdas open-book entrance gate',
-      showcase: 'spatial',
-      index: 0,
-      phone: false
-    },
-    {
-      title: 'Dancow Arena Main Stage',
-      sub: '01 · 3D Event & Spatial Design (6 Cities)',
-      src: 'assets/images/projects/dancow-indoor-stage.jpg',
-      alt: 'Cutaway aerial 3D render of indoor sports hall main stage',
-      showcase: 'spatial',
-      index: 2,
-      phone: false
-    },
-    {
-      title: 'Pevita Workspace Dashboard',
-      sub: '02 · Consumer Mobile App (57+ Features)',
-      src: 'assets/images/pevita-workspace/02-main-menu.jpg',
-      alt: 'Pevita Workspace main menu dashboard UI',
-      showcase: 'workspace',
-      index: 1,
-      phone: true
-    },
-    {
-      title: 'Pevita Hub Admin Console',
-      sub: '03 · License Keys & Cloudflare Telemetry',
-      src: 'assets/images/pevita-hub/01-licenses.jpg',
-      alt: 'Pevita Hub license management console UI',
-      showcase: 'hub',
-      index: 0,
-      phone: true
-    },
-    {
-      title: 'Pilihan Nikmat Display Stand',
-      sub: '01 · 3-Tier POSM Render & cm Spec',
-      src: 'assets/images/projects/display-stand-render.jpg',
-      alt: '3D interior render of 3-tier Pilihan Nikmat stepped display stand',
-      showcase: 'spatial',
-      index: 10,
-      phone: false
-    },
-    {
-      title: 'Festival 76 FOH Stage Surabaya',
-      sub: '04 · Live Field Production (6 Cities)',
-      src: 'assets/images/field/djarum76-foh-poster.jpg',
-      alt: 'Festival 76 Surabaya FOH desk and live stage',
-      showcase: 'reels',
-      index: 0,
-      phone: true
-    }
+    'assets/images/projects/dancow-gate-front.jpg',
+    'assets/images/projects/dancow-indoor-stage.jpg',
+    'assets/images/projects/dancow-facade-booths.jpg',
+    'assets/images/projects/dancow-venue-aerial.jpg',
+    'assets/images/projects/display-stand-render.jpg',
+    'assets/images/projects/dancow-merch-desk.jpg'
   ];
 
   const SHOWCASES = {
@@ -256,57 +208,45 @@
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Hero Interactive Project Preview Deck */
-  const heroDeckImg = document.getElementById('hero-deck-img');
-  const heroDeckViewport = document.getElementById('hero-deck-viewport');
-  const heroDeckTitle = document.getElementById('hero-deck-title');
-  const heroDeckSub = document.getElementById('hero-deck-sub');
-  const heroDeckCounter = document.getElementById('hero-deck-counter');
-  const heroDeckOpen = document.getElementById('hero-deck-open');
+  /* Full-Bleed Dual-Layer Hero Project Backdrop (Auto + Tap Anywhere to Cycle, Zero Buttons/Badges) */
+  const heroSection = document.getElementById('top');
+  const heroBgA = document.getElementById('hero-bg-a');
+  const heroBgB = document.getElementById('hero-bg-b');
+  if (heroSection && heroBgA && heroBgB && HERO_DECK.length > 1) {
+    let frontIsA = true;
+    let autoTimer = null;
 
-  const renderHeroDeck = (idx) => {
-    const slide = HERO_DECK[idx];
-    if (!slide || !heroDeckImg) return;
-    heroDeckIndex = idx;
-
-    heroDeckImg.style.opacity = '0.35';
-    heroDeckImg.src = slide.src;
-    heroDeckImg.alt = slide.alt;
-    requestAnimationFrame(() => {
-      heroDeckImg.style.opacity = '1';
+    HERO_DECK.slice(1).forEach((src) => {
+      const preloadImg = new Image();
+      preloadImg.src = src;
     });
 
-    if (heroDeckViewport) {
-      heroDeckViewport.classList.toggle('is-phone-preview', Boolean(slide.phone));
-    }
-    if (heroDeckTitle) heroDeckTitle.textContent = slide.title;
-    if (heroDeckSub) heroDeckSub.textContent = slide.sub;
-    if (heroDeckCounter) heroDeckCounter.textContent = (idx + 1) + ' / ' + HERO_DECK.length;
+    const showNextHeroBg = () => {
+      heroDeckIndex = (heroDeckIndex + 1) % HERO_DECK.length;
+      const incoming = frontIsA ? heroBgB : heroBgA;
+      const outgoing = frontIsA ? heroBgA : heroBgB;
+      frontIsA = !frontIsA;
 
-    document.querySelectorAll('.hero-tab[data-hero-index]').forEach((btn) => {
-      btn.classList.toggle('is-active', Number(btn.getAttribute('data-hero-index')) === idx);
+      incoming.src = HERO_DECK[heroDeckIndex];
+      incoming.classList.remove('is-animating');
+      void incoming.offsetWidth;
+      incoming.classList.add('is-active', 'is-animating');
+      outgoing.classList.remove('is-active');
+    };
+
+    const scheduleHeroCycle = () => {
+      if (prefersReduced) return;
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(showNextHeroBg, 5800);
+    };
+
+    scheduleHeroCycle();
+
+    heroSection.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      showNextHeroBg();
+      scheduleHeroCycle();
     });
-  };
-
-  document.querySelectorAll('.hero-tab[data-hero-index]').forEach((tab) => {
-    tab.addEventListener('click', (e) => {
-      e.stopPropagation();
-      renderHeroDeck(Number(tab.getAttribute('data-hero-index') || 0));
-    });
-  });
-
-  const openSelectedHeroProject = (triggerEl) => {
-    const slide = HERO_DECK[heroDeckIndex];
-    if (!slide) return;
-    cardSelectedIndex[slide.showcase] = slide.index;
-    openShowcase(slide.showcase, triggerEl);
-  };
-
-  if (heroDeckViewport) {
-    heroDeckViewport.addEventListener('click', () => openSelectedHeroProject(heroDeckViewport));
-  }
-  if (heroDeckOpen) {
-    heroDeckOpen.addEventListener('click', () => openSelectedHeroProject(heroDeckOpen));
   }
 
   /* Portfolio Showcase 3-Tab Switcher (Projects | Skills | Experience) */

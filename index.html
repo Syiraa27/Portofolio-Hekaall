@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211j" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211k" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -85,83 +85,50 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section (#050510 Midnight Aesthetic + Interactive Project Deck) -->
-    <section id="top" class="hero-section">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="status-badge seq-in" style="--seq-delay: 0ms;">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Available for Projects · Mojokerto, ID</span>
-            </div>
+    <!-- Hero Section (Full-Bleed Tap-to-Switch Project Backdrop + Remotion Motion) -->
+    <section id="top" class="hero-section hero-cinema" aria-label="Introduction and tap-to-switch project backdrop">
+      <div class="hero-bg-stage" aria-hidden="true">
+        <img
+          id="hero-bg-a"
+          class="hero-bg-layer is-active is-animating"
+          src="assets/images/projects/dancow-gate-front.jpg"
+          alt=""
+          fetchpriority="high"
+        />
+        <img
+          id="hero-bg-b"
+          class="hero-bg-layer"
+          src="assets/images/projects/dancow-indoor-stage.jpg"
+          alt=""
+        />
+        <div class="hero-scrim"></div>
+      </div>
 
-            <h1 class="hero-title seq-in" style="--seq-delay: 60ms;">
-              M. Haeqal Haesyi
-              <span class="hero-sub-title">
-                <span id="typed-role">3D Event Layout Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
-              </span>
-            </h1>
+      <div class="wrap hero-cinema-inner">
+        <div class="hero-copy">
+          <p class="hero-meta-line seq-in" style="--seq-delay: 0ms;">MOJOKERTO, ID · 3D &amp; TECH BUILDER</p>
 
-            <p class="hero-lead seq-in" style="--seq-delay: 120ms;">
-              Designing SketchUp 3D event venues, running 6-city festival production logistics, and
-              building mobile utility products for domestic &amp; international clients.
-            </p>
+          <h1 class="hero-title hero-title-display seq-in" style="--seq-delay: 80ms;">
+            M. HAEQAL<br />HAESYI
+          </h1>
 
-            <!-- Highlighted Core Skills -->
-            <div class="hero-skills seq-in" style="--seq-delay: 160ms;" aria-label="Core skills">
-              <span class="chip">SketchUp 3D</span>
-              <span class="chip">POSM Spec (cm)</span>
-              <span class="chip">Vibe Coding</span>
-              <span class="chip">Cloudflare &amp; DNS</span>
-              <span class="chip">Event Logistics</span>
-              <span class="chip">ID / EN Support</span>
-            </div>
+          <p class="hero-role-line seq-in" style="--seq-delay: 140ms;">
+            <span id="typed-role">3D Event Layout Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
+          </p>
 
-            <div class="btn-row seq-in" style="--seq-delay: 210ms;">
-              <a class="btn btn-cyan" href="#showcase">Explore Portfolio</a>
-              <button type="button" id="hero-open-cv" class="btn btn-outline open-cv-modal">
-                ATS CV 2026
-              </button>
-            </div>
-          </div>
+          <p class="hero-lead hero-lead-cinema seq-in" style="--seq-delay: 200ms;">
+            A multidisciplinary practice across 3D event architecture, 6-city festival production,
+            and mobile utility products built for domestic &amp; international users.
+          </p>
 
-          <!-- Interactive Tap-Tap Project Preview Deck Above the Fold -->
-          <div class="hero-deck-col seq-in" style="--seq-delay: 100ms;">
-            <div class="hero-deck-card" id="hero-deck-card">
-              <div class="deck-top">
-                <span class="deck-label">Interactive Project Preview</span>
-                <span class="deck-count" id="hero-deck-counter">1 / 6</span>
-              </div>
-
-              <div class="deck-viewport" id="hero-deck-viewport">
-                <img
-                  id="hero-deck-img"
-                  src="assets/images/projects/dancow-gate-front.jpg"
-                  alt="3D render of Dancow Indonesia Cerdas open-book entrance gate"
-                  width="1200"
-                  height="675"
-                  fetchpriority="high"
-                />
-                <div class="deck-caption">
-                  <strong id="hero-deck-title">Dancow 3D Entrance Gate</strong>
-                  <span id="hero-deck-sub">01 · 3D Event &amp; Spatial Design</span>
-                </div>
-              </div>
-
-              <div class="inline-switcher" role="group" aria-label="Tap to switch preview project">
-                <button type="button" class="mini-tab hero-tab is-active" data-hero-index="0">3D Gate</button>
-                <button type="button" class="mini-tab hero-tab" data-hero-index="1">Arena Stage</button>
-                <button type="button" class="mini-tab hero-tab" data-hero-index="2">Workspace</button>
-                <button type="button" class="mini-tab hero-tab" data-hero-index="3">Pevita Hub</button>
-                <button type="button" class="mini-tab hero-tab" data-hero-index="4">POSM 3D</button>
-                <button type="button" class="mini-tab hero-tab" data-hero-index="5">76 FOH</button>
-              </div>
-
-              <button type="button" id="hero-deck-open" class="btn btn-outline btn-sm btn-full">
-                Open Gallery Pop-Up
-              </button>
-            </div>
+          <div class="btn-row seq-in" style="--seq-delay: 260ms;">
+            <a class="btn btn-frame" href="#showcase">
+              <span>VIEW PROJECTS</span>
+              <span aria-hidden="true">&#8594;</span>
+            </a>
+            <button type="button" id="hero-open-cv" class="btn btn-frame-subtle open-cv-modal">
+              ATS CV 2026
+            </button>
           </div>
         </div>
       </div>
@@ -807,6 +774,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211j"></script>
+  <script src="assets/js/main.js?v=20261211k"></script>
 </body>
 </html>
