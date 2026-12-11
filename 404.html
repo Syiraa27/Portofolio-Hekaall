@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>404 | M. Haeqal Haesyi (Hekaall)</title>
+  <title>404 | Hekaall (M. Haeqal Haesyi)</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#F6F0E4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <style>
-    :root, html[data-theme="dark"] {
-      --bg: #09090B; --card: #121215; --border: rgba(255,255,255,0.1);
-      --ink: #FAFAFA; --muted: #A1A1AA; --btn-bg: #F4F4F5; --btn-ink: #09090B;
+    :root, html[data-theme="light"] {
+      --bg: #F6F0E4; --card: #FFFDF8; --border: rgba(12,14,43,0.18);
+      --ink: #0C0E2B; --muted: #4A4E74; --btn-bg: #2B36F2; --btn-ink: #FFFDF8;
     }
-    html[data-theme="light"] {
-      --bg: #FAFAFA; --card: #FFFFFF; --border: #E4E4E7;
-      --ink: #09090B; --muted: #52525B; --btn-bg: #18181B; --btn-ink: #FAFAFA;
+    html[data-theme="dark"] {
+      --bg: #0C0E2B; --card: #14173D; --border: rgba(246,240,228,0.18);
+      --ink: #F6F0E4; --muted: #A3A7CC; --btn-bg: #D9F65B; --btn-ink: #0C0E2B;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,39 +26,41 @@
       -webkit-font-smoothing: antialiased;
     }
     main {
-      width: min(460px, 100%); padding: 2rem; border-radius: 14px;
-      background: var(--card); border: 1px solid var(--border);
+      width: min(460px, 100%); padding: 2rem; border-radius: 20px;
+      background: var(--card); border: 1.5px solid var(--border);
     }
     .code {
-      display: block; margin-bottom: 0.5rem;
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      display: block; margin-bottom: 0.45rem;
+      font-family: 'DM Mono', ui-monospace, monospace;
       font-size: 0.78rem; color: var(--muted);
     }
     h1 {
-      margin: 0 0 0.65rem; font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2rem); letter-spacing: -0.03em; line-height: 1.15;
+      margin: 0 0 0.65rem; font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.05;
     }
+    h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
     p { margin: 0 0 1.4rem; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
     a {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; padding: 0 1.2rem; border-radius: 10px;
+      min-height: 46px; padding: 0 1.35rem; border-radius: 999px;
       background: var(--btn-bg); color: var(--btn-ink);
-      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: 0.92rem; font-weight: 700; text-decoration: none;
     }
   </style>
   <script>
     try {
-      var t = localStorage.getItem('hekaall_theme_v2');
+      var t = localStorage.getItem('hekaall_theme_v3');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     } catch (_e) {}
   </script>
 </head>
 <body>
   <main>
-    <span class="code">404 / Not Found</span>
-    <h1>Page not found.</h1>
-    <p>The link you opened does not exist on hekaall.my.id. Return to the main portfolio to browse projects, capabilities, and resume.</p>
-    <a href="/">Back to Portfolio</a>
+    <span class="code">( 404 · off stage )</span>
+    <h1>Page not <em>found.</em></h1>
+    <p>The link you opened does not exist on hekaall.my.id. Head back to the main portfolio to explore work, receipts, and ATS CV.</p>
+    <a href="/">Back to Portfolio ↗</a>
   </main>
 </body>
 </html>

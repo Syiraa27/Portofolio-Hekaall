@@ -1,0 +1,195 @@
+import React, { useState } from 'react';
+
+export default function ContactSection({ lang }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState({});
+  const [feedback, setFeedback] = useState('');
+  const [copied, setCopied] = useState('');
+
+  const validate = () => {
+    const nextErr = {};
+    if (name.trim().length < 2) {
+      nextErr.name = lang === 'id' ? 'Mohon isi nama Anda.' : 'Please enter your name.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErr.email = lang === 'id' ? 'Mohon isi alamat email yang valid.' : 'Please enter a valid email address.';
+    }
+    if (message.trim().length < 10) {
+      nextErr.message =
+        lang === 'id'
+          ? 'Mohon tulis pesan minimal 10 karakter.'
+          : 'Please add at least a brief sentence (10+ characters).';
+    }
+    setErrors(nextErr);
+    return Object.keys(nextErr).length === 0;
+  };
+
+  const handleWhatsApp = (e) => {
+    e.preventDefault();
+    setFeedback('');
+    if (!validate()) return;
+    const text = `Halo Hekaall, saya ${name.trim()} (${email.trim()}).\n\n${message.trim()}`;
+    setFeedback(
+      lang === 'id'
+        ? 'Membuka chat WhatsApp dengan pesan terisi...'
+        : 'Opening WhatsApp chat with your pre-filled brief...'
+    );
+    window.open('https://wa.me/6287751651123?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  };
+
+  const handleEmailDraft = () => {
+    setFeedback('');
+    if (!validate()) return;
+    const subject = encodeURIComponent('Portfolio Inquiry from ' + name.trim());
+    const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`);
+    setFeedback(
+      lang === 'id'
+        ? 'Membuka draft email ke cemenkoi27@gmail.com...'
+        : 'Opening email draft to cemenkoi27@gmail.com...'
+    );
+    window.location.href = `mailto:cemenkoi27@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('cemenkoi27@gmail.com');
+      setCopied(lang === 'id' ? 'Email disalin.' : 'Email copied.');
+    } catch (_e) {
+      setCopied('cemenkoi27@gmail.com');
+    }
+    setTimeout(() => setCopied(''), 2800);
+  };
+
+  return (
+    <>
+      <section id="contact" className="section-pad contact-band">
+        <div className="wrap">
+          <div className="contact-panel">
+            <div className="contact-left">
+              <span className="mono-label">
+                {lang === 'id' ? '( mulai proyek bersama )' : '( let’s work together )'}
+              </span>
+              <h2 className="editorial-h2">
+                {lang === 'id' ? (
+                  <>
+                    Punya brief event atau <em className="serif-italic">produk digital?</em>
+                  </>
+                ) : (
+                  <>
+                    Got an event brief or <em className="serif-italic">digital product?</em>
+                  </>
+                )}
+              </h2>
+              <p className="editorial-body">
+                {lang === 'id'
+                  ? 'Tersedia untuk layout 3D event, logistik produksi multi-kota, web HTML/React responsif, atau kolaborasi aplikasi utilitas.'
+                  : 'Available for 3D event spatial planning, multi-city production logistics, responsive web builds, or utility product collaborations.'}
+              </p>
+
+              <div className="contact-meta-list">
+                <div className="contact-meta-item">
+                  <span className="mono-label">EMAIL</span>
+                  <div className="inline-email-row">
+                    <a href="mailto:cemenkoi27@gmail.com">cemenkoi27@gmail.com</a>
+                    <button type="button" className="quick-chip" onClick={handleCopyEmail}>
+                      {lang === 'id' ? 'Salin' : 'Copy'}
+                    </button>
+                  </div>
+                  {copied && <span className="status-note" role="status">{copied}</span>}
+                </div>
+
+                <div className="contact-meta-item">
+                  <span className="mono-label">{lang === 'id' ? 'TAUTAN LANGSUNG' : 'DIRECT LINKS'}</span>
+                  <div className="social-chip-row">
+                    <a className="quick-chip link-chip" href="https://wa.me/6287751651123" target="_blank" rel="noopener noreferrer">
+                      WhatsApp ↗
+                    </a>
+                    <a className="quick-chip link-chip" href="https://instagram.com/hekaall__" target="_blank" rel="noopener noreferrer">
+                      Instagram @hekaall__ ↗
+                    </a>
+                    <a className="quick-chip link-chip" href="https://github.com/Syiraa27" target="_blank" rel="noopener noreferrer">
+                      GitHub @Syiraa27 ↗
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-meta-item">
+                  <span className="mono-label">{lang === 'id' ? 'DOMISILI' : 'BASE'}</span>
+                  <span>Mojoanyar, Mojokerto, East Java, Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <form className="contact-form-col" onSubmit={handleWhatsApp} noValidate>
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label htmlFor="f-name">{lang === 'id' ? 'Nama' : 'Name'}</label>
+                  <input
+                    id="f-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={lang === 'id' ? 'Nama Anda' : 'Your name'}
+                  />
+                  <span className="field-err">{errors.name || ''}</span>
+                </div>
+
+                <div className="form-field">
+                  <label htmlFor="f-email">Email</label>
+                  <input
+                    id="f-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.com"
+                  />
+                  <span className="field-err">{errors.email || ''}</span>
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="f-msg">{lang === 'id' ? 'Detail Proyek / Pesan' : 'Brief or Inquiry'}</label>
+                <textarea
+                  id="f-msg"
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={
+                    lang === 'id'
+                      ? 'Ceritakan kebutuhan 3D event, roadshow, atau proyek Anda...'
+                      : 'Tell me about your event layout, roadshow, or project...'
+                  }
+                />
+                <span className="field-err">{errors.message || ''}</span>
+              </div>
+
+              <div className="form-btn-row">
+                <button type="submit" className="btn-editorial btn-cobalt">
+                  {lang === 'id' ? 'Kirim via WhatsApp ↗' : 'Send via WhatsApp ↗'}
+                </button>
+                <button type="button" className="btn-editorial btn-ink-outline" onClick={handleEmailDraft}>
+                  {lang === 'id' ? 'Draft Email' : 'Email Draft'}
+                </button>
+              </div>
+              {feedback && <p className="status-note" role="status">{feedback}</p>}
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="wrap footer-inner">
+          <div className="footer-wordmark">hekaall</div>
+          <div className="footer-bottom">
+            <span>© 2026 M. Haeqal Haesyi · hekaall.my.id · Mojokerto, ID</span>
+            <a href="#top" className="footer-top-btn">
+              {lang === 'id' ? 'Kembali ke atas ↑' : 'Back to top ↑'}
+            </a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

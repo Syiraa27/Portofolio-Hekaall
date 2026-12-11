@@ -2,3 +2,5 @@ Source/
 .taste-skill/
 .DS_Store
 Rekomendasi_Porto_Pevita_Workspace.txt
+node_modules/
+dist-build/
