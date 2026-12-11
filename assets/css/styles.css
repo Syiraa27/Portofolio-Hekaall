@@ -1557,7 +1557,16 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
 }
 
-.viewer-stage img,
+.viewer-stage img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
 .viewer-stage video {
   max-height: 100%;
   max-width: 100%;
@@ -1570,8 +1579,34 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
 .viewer-stage img[hidden],
 .viewer-stage video[hidden],
 .viewer-video-status[hidden],
-.viewer-video-actions[hidden] {
+.viewer-video-actions[hidden],
+.viewer-expand-btn[hidden] {
   display: none;
+}
+
+.viewer-expand-btn {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(5, 8, 22, 0.84);
+  color: #F8FAFC;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.viewer-expand-btn:hover {
+  border-color: var(--accent);
+  background: rgba(5, 8, 22, 0.96);
 }
 
 .viewer-video-status {
@@ -1827,6 +1862,158 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
     border-top: 1px solid var(--border-subtle);
     padding-top: 0.9rem;
   }
+}
+
+/* Fullscreen Detail Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  background: rgba(3, 5, 12, 0.98);
+  color: #F8FAFC;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.lightbox-backdrop[hidden] {
+  display: none;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 8, 22, 0.94);
+  flex-shrink: 0;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lightbox-meta strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightbox-meta span {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: #22D3EE;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lightbox-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.78rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F8FAFC;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-pill-btn[aria-pressed="true"] {
+  background: #06B6D4;
+  border-color: #06B6D4;
+  color: #030712;
+}
+
+.lightbox-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+}
+
+.lightbox-canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 0.6rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-canvas img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.lightbox-canvas.is-zoomed {
+  display: block;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.lightbox-canvas.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  width: clamp(920px, 215vw, 1750px);
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+.lightbox-bottombar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 8, 22, 0.94);
+  flex-shrink: 0;
+}
+
+.lightbox-bottombar .viewer-stepper-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+}
+
+.lightbox-bottombar .viewer-stepper-btn[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.lightbox-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

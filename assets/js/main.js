@@ -508,9 +508,22 @@
   const viewerPrev = document.getElementById('viewer-prev');
   const viewerNext = document.getElementById('viewer-next');
   const viewerThumbs = document.getElementById('viewer-thumbs');
+  const viewerExpandBtn = document.getElementById('viewer-expand-btn');
+  const lightboxModal = document.getElementById('lightbox-modal');
+  const lightboxCanvas = document.getElementById('lightbox-canvas');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxZoomBtn = document.getElementById('lightbox-zoom-btn');
+  const lightboxRawLink = document.getElementById('lightbox-raw-link');
+  const closeLightboxBtn = document.getElementById('close-lightbox');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
 
   let currentKey = 'spatial';
   let currentIndex = 0;
+  let lightboxHistoryPushed = false;
+  let lightboxZoomed = false;
 
   const isAnyPopupOpen = () =>
     Boolean(
@@ -518,6 +531,83 @@
         (cvModal && !cvModal.hidden) ||
         (navSheet && !navSheet.hidden)
     );
+
+  const setLightboxZoom = (zoomed) => {
+    lightboxZoomed = Boolean(zoomed);
+    if (lightboxCanvas) lightboxCanvas.classList.toggle('is-zoomed', lightboxZoomed);
+    if (lightboxZoomBtn) {
+      lightboxZoomBtn.textContent = lightboxZoomed ? 'Fit 1x' : 'Zoom 2x';
+      lightboxZoomBtn.setAttribute('aria-pressed', String(lightboxZoomed));
+    }
+    if (lightboxZoomed && lightboxCanvas) {
+      window.requestAnimationFrame(() => {
+        lightboxCanvas.scrollLeft = Math.max(0, (lightboxCanvas.scrollWidth - lightboxCanvas.clientWidth) / 2);
+        lightboxCanvas.scrollTop = Math.max(0, (lightboxCanvas.scrollHeight - lightboxCanvas.clientHeight) / 4);
+      });
+    }
+  };
+
+  const syncLightboxItem = () => {
+    if (!lightboxModal) return;
+    const group = SHOWCASES[currentKey];
+    const item = group && group.items[currentIndex];
+    if (!item || item.type !== 'image') {
+      lightboxModal.hidden = true;
+      setLightboxZoom(false);
+      return;
+    }
+    if (lightboxImg) {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt || item.label;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = item.label;
+    if (lightboxCounter) lightboxCounter.textContent = (currentIndex + 1) + ' / ' + group.items.length;
+    if (lightboxRawLink) lightboxRawLink.href = item.src;
+    const imageCount = group.items.filter((entry) => entry.type === 'image').length;
+    if (lightboxPrev) lightboxPrev.disabled = imageCount <= 1;
+    if (lightboxNext) lightboxNext.disabled = imageCount <= 1;
+    setLightboxZoom(false);
+  };
+
+  const openLightbox = () => {
+    const group = SHOWCASES[currentKey];
+    const item = group && group.items[currentIndex];
+    if (!lightboxModal || !item || item.type !== 'image') return;
+    syncLightboxItem();
+    lightboxModal.hidden = false;
+    if (window.history && window.history.pushState) {
+      window.history.pushState({ popupOpen: true, lightboxOpen: true }, '');
+      lightboxHistoryPushed = true;
+    }
+    if (closeLightboxBtn) closeLightboxBtn.focus({ preventScroll: true });
+  };
+
+  const closeLightbox = (fromPopState) => {
+    if (!lightboxModal || lightboxModal.hidden) return;
+    if (!fromPopState && lightboxHistoryPushed && window.history && window.history.state && window.history.state.lightboxOpen) {
+      window.history.back();
+      return;
+    }
+    lightboxHistoryPushed = false;
+    setLightboxZoom(false);
+    lightboxModal.hidden = true;
+    if (viewerExpandBtn) viewerExpandBtn.focus({ preventScroll: true });
+  };
+
+  const stepLightbox = (dir) => {
+    const group = SHOWCASES[currentKey];
+    if (!group || !group.items.length) return;
+    const len = group.items.length;
+    for (let step = 1; step <= len; step += 1) {
+      const candidate = (currentIndex + dir * step + len * 2) % len;
+      if (group.items[candidate].type === 'image') {
+        currentIndex = candidate;
+        renderShowcaseItem();
+        syncLightboxItem();
+        return;
+      }
+    }
+  };
 
   const pushModalHistory = () => {
     if (!historyPushed && window.history && window.history.pushState) {
@@ -536,6 +626,11 @@
   };
 
   const hideAllPopups = (fromPopState) => {
+    if (lightboxModal && !lightboxModal.hidden) {
+      lightboxHistoryPushed = false;
+      setLightboxZoom(false);
+      lightboxModal.hidden = true;
+    }
     if (navSheet && !navSheet.hidden) {
       navSheet.hidden = true;
       if (openNavBtn) {
@@ -565,6 +660,10 @@
   };
 
   window.addEventListener('popstate', () => {
+    if (lightboxModal && !lightboxModal.hidden) {
+      closeLightbox(true);
+      return;
+    }
     if (isAnyPopupOpen()) hideAllPopups(true);
   });
 
@@ -842,6 +941,67 @@
     });
   }
 
+  if (viewerImg) {
+    viewerImg.addEventListener('click', openLightbox);
+  }
+
+  if (viewerExpandBtn) {
+    viewerExpandBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const group = SHOWCASES[currentKey];
+      const item = group && group.items[currentIndex];
+      if (!item) return;
+      if (item.type === 'video' && viewerVideo) {
+        if (viewerVideo.requestFullscreen) {
+          viewerVideo.requestFullscreen().catch(() => {});
+        } else if (viewerVideo.webkitEnterFullscreen) {
+          viewerVideo.webkitEnterFullscreen();
+        }
+        return;
+      }
+      openLightbox();
+    });
+  }
+
+  if (lightboxZoomBtn) {
+    lightboxZoomBtn.addEventListener('click', () => setLightboxZoom(!lightboxZoomed));
+  }
+
+  if (lightboxImg) {
+    lightboxImg.addEventListener('click', () => setLightboxZoom(!lightboxZoomed));
+  }
+
+  if (closeLightboxBtn) {
+    closeLightboxBtn.addEventListener('click', () => closeLightbox(false));
+  }
+
+  if (lightboxPrev && lightboxNext) {
+    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+    lightboxNext.addEventListener('click', () => stepLightbox(1));
+  }
+
+  if (lightboxCanvas) {
+    let lbTouchX = 0;
+    let lbTouchY = 0;
+    lightboxCanvas.addEventListener('touchstart', (e) => {
+      if (lightboxZoomed || !e.changedTouches || !e.changedTouches[0]) {
+        lbTouchX = 0;
+        return;
+      }
+      lbTouchX = e.changedTouches[0].clientX;
+      lbTouchY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    lightboxCanvas.addEventListener('touchend', (e) => {
+      if (lightboxZoomed || !lbTouchX || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      const dy = e.changedTouches[0].clientY - lbTouchY;
+      lbTouchX = 0;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
   if (copyBtn && copyStatus) {
@@ -904,7 +1064,14 @@
   /* Keyboard Shortcuts for All Modals */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (isAnyPopupOpen()) hideAllPopups(false);
+      if (lightboxModal && !lightboxModal.hidden) {
+        closeLightbox(false);
+      } else if (isAnyPopupOpen()) {
+        hideAllPopups(false);
+      }
+    } else if (lightboxModal && !lightboxModal.hidden) {
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
     } else if (showcaseModal && !showcaseModal.hidden) {
       const len = SHOWCASES[currentKey].items.length;
       if (e.key === 'ArrowRight') {

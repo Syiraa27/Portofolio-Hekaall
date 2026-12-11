@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211r" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211s" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -761,6 +761,15 @@
             <img id="viewer-img" src="" alt="" hidden />
             <video id="viewer-video" controls muted loop playsinline preload="auto" hidden></video>
             <div id="viewer-video-status" class="viewer-video-status" hidden>Loading video...</div>
+            <button type="button" id="viewer-expand-btn" class="viewer-expand-btn" aria-label="View fullscreen detail">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span>Full</span>
+            </button>
           </div>
 
           <div class="viewer-bar">
@@ -796,6 +805,44 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211r"></script>
+  <!-- Full-Screen Image Detail Lightbox -->
+  <div id="lightbox-modal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta">
+        <strong id="lightbox-title">Detail View</strong>
+        <span id="lightbox-counter">1 / 1</span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-zoom-btn" class="lightbox-pill-btn" aria-pressed="false">Zoom 2x</button>
+        <a id="lightbox-raw-link" class="lightbox-pill-btn link-pill" href="#" target="_blank" rel="noopener">Original</a>
+        <button type="button" id="close-lightbox" class="btn-icon-close lightbox-close-btn" aria-label="Close fullscreen view">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lightbox-canvas" class="lightbox-canvas">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+
+    <div class="lightbox-bottombar">
+      <button type="button" id="lightbox-prev" class="viewer-stepper-btn" aria-label="Previous image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <span class="lightbox-hint">Tap image or press Zoom to inspect details</span>
+      <button type="button" id="lightbox-next" class="viewer-stepper-btn" aria-label="Next image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=20261211s"></script>
 </body>
 </html>
