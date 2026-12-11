@@ -113,11 +113,11 @@ export default function CvModal({ open, lang, onClose }) {
               <section className="ats-section">
                 <h4>Professional Summary</h4>
                 <p>
-                  Hybrid 3D Event Designer, multi-city Field Logistics PIC, and independent Digital
-                  Product Builder (UIN SATU Tulungagung graduate). Experienced in designing SketchUp
-                  event architecture and centimeter POSM specs for national brand activations,
-                  managing on-site festival logistics across 6 Indonesian cities, and delivering
-                  utility apps and web products for domestic and international buyers.
+                  Hybrid 3D Event Designer, Logistics PIC, and independent Digital Product Builder
+                  (UIN SATU Tulungagung graduate). Experienced in designing SketchUp event
+                  architecture and POSM specs for national brand activations, managing on-site
+                  festival logistics across 6 Indonesian cities, and delivering utility apps and
+                  web products for domestic and international buyers.
                 </p>
               </section>
 
@@ -139,7 +139,7 @@ export default function CvModal({ open, lang, onClose }) {
                     <span>2025 - 2026</span>
                   </div>
                   <ul className="ats-list">
-                    <li>Built, packaged, and sold <em>Pevita Workspace</em> (game utility &amp; boost app with 57+ modules, 309+ skin unlocks, local save database, and custom HTML invoicing) to buyers in Indonesia and abroad.</li>
+                    <li>Built, packaged, and sold <em>Pevita Workspace</em> (game utility &amp; boost app with 57+ modules, skin, decoration, and item collections, local save database, and custom HTML invoicing) to buyers in Indonesia and abroad.</li>
                     <li>Built <em>Pevita Hub (Explicator Hub)</em> mobile admin console to manage buyer license keys/EXIDs, sync remote configs, push maintenance broadcasts, and monitor Cloudflare &amp; GitHub latency.</li>
                     <li>Collaborated with the team on <em>Explicator Web</em> (<code>ex-tools.explicator.web.id</code> &amp; <code>ex-panel.explicator.web.id</code>), a browser-based game utility workspace, release changelog, and admin account provisioning portal.</li>
                     <li>Configured custom domains and DNS records (including <code>hekaall.my.id</code> on GitHub Pages with HTTPS), endpoints, routine updates, and bilingual (ID/EN) troubleshooting.</li>
@@ -153,7 +153,7 @@ export default function CvModal({ open, lang, onClose }) {
                   </div>
                   <ul className="ats-list">
                     <li>Designed 3D venue layouts, entrance gates, arena stages, and partner zoning maps for <em>Dancow Indonesia Cerdas</em> across 6 cities.</li>
-                    <li>Created 3-tier interior display renders and centimeter orthographic SketchUp shop drawings for <em>Pilihan Nikmat</em> POSM activations.</li>
+                    <li>Created 3-tier interior display renders and centimeter orthographic SketchUp shop drawings for POSM activations.</li>
                   </ul>
                 </div>
 
@@ -163,7 +163,7 @@ export default function CvModal({ open, lang, onClose }) {
                     <span>2024 - 2025</span>
                   </div>
                   <ul className="ats-list">
-                    <li>Led manpower and production logistics across 6 cities for <em>Festival Indonesia Adalah Kita (Djarum 76)</em> and 6 cities for <em>Dancow Indonesia Cerdas</em>, including FOH stage support.</li>
+                    <li>Coordinated manpower and production logistics across 6 cities for <em>Festival Indonesia Adalah Kita (Djarum 76)</em> and 6 cities for <em>Dancow Indonesia Cerdas</em>, including FOH stage support.</li>
                     <li>Served as Logistics &amp; Manpower PIC for <em>Samsung Quest (#GalaxyS25)</em> across 2 cities, <em>Himbara Back to 80s Gala Dinner</em>, and Surabaya EO activations.</li>
                   </ul>
                 </div>

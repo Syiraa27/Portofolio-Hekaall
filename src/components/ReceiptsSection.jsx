@@ -13,7 +13,7 @@ export default function ReceiptsSection({ lang, onOpenCv }) {
           <h2 className="editorial-h2">
             {lang === 'id' ? (
               <>
-                Semua tercatat di <em className="serif-italic">struk produksi.</em>
+                Semua tercatat di <em className="serif-italic">note web.</em>
               </>
             ) : (
               <>
@@ -23,8 +23,8 @@ export default function ReceiptsSection({ lang, onOpenCv }) {
           </h2>
           <p className="editorial-body">
             {lang === 'id'
-              ? 'Mulai dari gambar kerja sentimeter SketchUp, koordinasi kru di 6 kota untuk Dancow dan Festival 76, hingga merilis aplikasi Pevita Workspace & Pevita Hub untuk pembeli Indonesia dan luar negeri.'
-              : 'From centimeter-accurate SketchUp shop drawings and 6-city festival crew logistics for Dancow and Djarum 76, to shipping Pevita Workspace & Pevita Hub for buyers in Indonesia and abroad.'}
+              ? 'Mulai dari gambar kerja SketchUp, koordinasi kru di 6 kota untuk Dancow dan Festival 76, hingga merilis aplikasi Pevita Workspace & Pevita Hub untuk pembeli Indonesia dan luar negeri.'
+              : 'From SketchUp shop drawings and 6-city festival crew logistics for Dancow and Djarum 76, to shipping Pevita Workspace & Pevita Hub for buyers in Indonesia and abroad.'}
           </p>
 
           <div className="receipts-tags">

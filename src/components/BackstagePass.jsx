@@ -13,14 +13,14 @@ export default function BackstagePass({ lang }) {
   const rules =
     lang === 'id'
       ? [
-          { num: '01', text: 'ukur sampai sentimeter, bukan kira-kira' },
-          { num: '02', text: 'rilis produk yang benar-benar dibeli user' },
-          { num: '03', text: 'jaga panggung & server tetap hidup' }
+          { num: '01', text: 'desain 3D yang detail, kreatif, dan tetap proper' },
+          { num: '02', text: 'rilis produk yang benar-benar dibutuhkan user' },
+          { num: '03', text: 'menerima laporan & menjaga server tetap hidup' }
         ]
       : [
-          { num: '01', text: 'measure in centimeters, never guess' },
-          { num: '02', text: 'ship real utilities people actually buy' },
-          { num: '03', text: 'keep stages & servers live on site' }
+          { num: '01', text: 'detailed, creative, and proper 3D design' },
+          { num: '02', text: 'ship products users genuinely need' },
+          { num: '03', text: 'handle bug reports & keep servers online' }
         ];
 
   return (
@@ -127,7 +127,13 @@ export default function BackstagePass({ lang }) {
       </motion.div>
 
       <p className="pass-cue">
-        {lang === 'id' ? '( tarik kartu · ketuk untuk balik )' : '( pull me · tap to flip )'}
+        {lang === 'id'
+          ? flipped
+            ? '( tutup kartu · tekan untuk kembali )'
+            : '( tarik kartu · tekan untuk balik )'
+          : flipped
+            ? '( close card · tap to flip back )'
+            : '( pull me · tap to flip )'}
       </p>
     </div>
   );

@@ -9,8 +9,8 @@ export default function HeroSection({ lang, onOpenCv }) {
         <div className="hero-meta-strip">
           <span className="mono-label">
             {lang === 'id'
-              ? 'desainer 3d & produk digital · mojokerto, id'
-              : '3d spatial & digital product · mojokerto, id'}
+              ? 'desainer 3d & produk digital, vibe coding · mojokerto, id'
+              : '3d spatial, digital product, vibe coding · mojokerto, id'}
           </span>
           <span className="mono-label">( portfolio ’26 )</span>
         </div>
@@ -35,15 +35,15 @@ export default function HeroSection({ lang, onOpenCv }) {
             >
               {lang === 'id' ? (
                 <>
-                  Merancang <em className="serif-inline">ruang event 3D</em>, mengawal produksi
-                  festival 6 kota, dan merilis aplikasi utilitas mobile yang benar-benar dipakai
-                  pelanggan Indonesia maupun luar negeri.
+                  Merancang <em className="serif-inline">ruang event 3D</em>, menjadi bagian dari
+                  tim event organizer dalam menjalankan festival di beberapa kota, serta merilis
+                  aplikasi utilitas mobile yang dipakai pelanggan Indonesia maupun luar negeri.
                 </>
               ) : (
                 <>
-                  Designing <em className="serif-inline">3D event spaces</em>, leading 6-city
-                  festival logistics, and shipping mobile utility apps used by buyers across
-                  Indonesia and abroad.
+                  Designing <em className="serif-inline">3D event spaces</em>, working as part of
+                  event organizer teams across multi-city festivals, and shipping mobile utility
+                  apps used by buyers in Indonesia and abroad.
                 </>
               )}
             </motion.p>

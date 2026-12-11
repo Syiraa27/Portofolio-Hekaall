@@ -13,7 +13,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
         <div className="skills-cobalt-head">
           <div>
             <span className="cobalt-mono-label">
-              {lang === 'id' ? '( keahlian · scroll ke bawah untuk menumpuk kartu )' : '( capabilities · scroll to stack folders )'}
+              {lang === 'id' ? '( keahlian · scroll ke bawah menutup kartu )' : '( capabilities · scroll to stack folders )'}
             </span>
             <h2 className="cobalt-h2">
               {lang === 'id' ? (
