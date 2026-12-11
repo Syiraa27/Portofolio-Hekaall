@@ -55,8 +55,8 @@
 
   const SHOWCASES = {
     spatial: {
-      kicker: '01 · 3D Event & Spatial Design (13 Visuals)',
-      title: '3D Layouts, Stages & Technical Specs',
+      kicker: '01 · Spatial & POSM',
+      title: '3D Layouts, Stages & Specs',
       desc: 'All 12 spatial renders and SketchUp dimension sheets from my 3D design portfolio, paired with the official 6-city Dancow roadshow schedule.',
       highlights: [
         'Dancow Indonesia Cerdas: open-book entrance gate, arena main stage & exterior booths',
@@ -81,8 +81,8 @@
       ]
     },
     workspace: {
-      kicker: '02 · Pevita Workspace (All 9 App Screens)',
-      title: 'Pevita Workspace: Game Utility & Boost Suite',
+      kicker: '02 · Consumer Mobile App',
+      title: 'Pevita Workspace',
       desc: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad. I handled product UI/UX, domain and endpoint connections, release updates, invoicing, and bilingual support.',
       highlights: [
         '57+ modular game-boost and account utility feature catalog',
@@ -103,8 +103,8 @@
       ]
     },
     hub: {
-      kicker: '03 · Pevita Hub / Explicator Hub (All 5 Admin Screens)',
-      title: 'Pevita Hub: License & Server Operations Console',
+      kicker: '03 · Admin & Server Console',
+      title: 'Pevita Hub (Explicator Hub)',
       desc: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency and login alerts.',
       highlights: [
         'VIP & trial license registration mapped to buyer EXIDs',
@@ -121,8 +121,8 @@
       ]
     },
     reels: {
-      kicker: '04 · Field Production & Live Event Reels (10 Items)',
-      title: 'Multi-City Events, FOH & Commercial Production',
+      kicker: '04 · Live Field Reels',
+      title: 'Multi-City Events & Production',
       desc: 'All 9 event clips encoded in mobile-compatible Baseline H.264 30fps alongside field photography from Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.',
       highlights: [
         'Djarum 76 Festival IAK: FOH show control desk, night stage rig, and Surabaya crowd',
@@ -752,6 +752,11 @@
       li.textContent = point;
       showcaseHighlights.appendChild(li);
     });
+
+    const isPortraitSuite = key === 'workspace' || key === 'hub';
+    const stageEl = document.getElementById('viewer-stage');
+    if (stageEl) stageEl.classList.toggle('is-portrait-stage', isPortraitSuite);
+    viewerThumbs.classList.toggle('is-portrait-thumbs', isPortraitSuite);
 
     viewerThumbs.innerHTML = '';
     group.items.forEach((item, idx) => {

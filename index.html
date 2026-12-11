@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211q" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211r" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -260,8 +260,9 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-cyan btn-sm btn-full open-showcase" data-showcase="spatial">
-                    Inspect All 13 Renders
+                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="spatial">
+                    <span>Inspect All 13 Renders</span>
+                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
                   </button>
                 </div>
               </div>
@@ -304,8 +305,9 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-cyan btn-sm btn-full open-showcase" data-showcase="workspace">
-                    Open All 9 Screens
+                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="workspace">
+                    <span>Open 9 App Screens</span>
+                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
                   </button>
                 </div>
               </div>
@@ -347,8 +349,9 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-cyan btn-sm btn-full open-showcase" data-showcase="hub">
-                    Open All 5 Admin Screens
+                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="hub">
+                    <span>Open 5 Admin Screens</span>
+                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
                   </button>
                 </div>
               </div>
@@ -396,8 +399,9 @@
                 </div>
 
                 <div class="card-footer-btns">
-                  <button type="button" class="btn btn-cyan btn-sm btn-full open-showcase" data-showcase="reels">
-                    Watch All 9 Reels in Pop-Up
+                  <button type="button" class="btn btn-card-action btn-sm open-showcase" data-showcase="reels">
+                    <span>Watch 9 Field Reels</span>
+                    <span class="btn-arrow" aria-hidden="true">-&gt;</span>
                   </button>
                 </div>
               </div>
@@ -738,12 +742,17 @@
   <!-- Showcase Pop-Up Viewer -->
   <div id="showcase-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="showcase-title" hidden>
     <div id="showcase-panel" class="sheet-panel sheet-panel-wide">
-      <div class="sheet-sticky-head">
+      <div class="sheet-sticky-head showcase-head">
         <div class="sheet-title-wrap">
           <span id="showcase-kicker" class="eyebrow">Showcase</span>
           <h2 id="showcase-title">Project Title</h2>
         </div>
-        <button type="button" id="close-showcase" class="btn btn-outline btn-sm">Close</button>
+        <button type="button" id="close-showcase" class="btn-icon-close" aria-label="Close showcase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
       <div class="showcase-modal-body">
@@ -755,12 +764,20 @@
           </div>
 
           <div class="viewer-bar">
-            <button type="button" id="viewer-prev" class="btn btn-outline btn-sm">Prev</button>
+            <button type="button" id="viewer-prev" class="viewer-stepper-btn" aria-label="Previous item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
             <div class="viewer-caption">
               <strong id="viewer-item-title">Item Title</strong>
               <span id="viewer-counter">1 / 1</span>
             </div>
-            <button type="button" id="viewer-next" class="btn btn-outline btn-sm">Next</button>
+            <button type="button" id="viewer-next" class="viewer-stepper-btn" aria-label="Next item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
           </div>
 
           <div id="viewer-video-actions" class="viewer-video-actions" hidden>
@@ -771,14 +788,14 @@
           <div id="viewer-thumbs" class="viewer-thumbs" role="group" aria-label="Select item in showcase"></div>
         </div>
 
-        <div class="showcase-sidebar">
+        <aside class="showcase-sidebar" aria-label="Project specification summary">
           <p id="showcase-desc" class="showcase-desc"></p>
           <ul id="showcase-highlights" class="showcase-highlights"></ul>
-        </div>
+        </aside>
       </div>
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211q"></script>
+  <script src="assets/js/main.js?v=20261211r"></script>
 </body>
 </html>
