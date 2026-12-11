@@ -218,24 +218,41 @@
     setTimeout(tickTypewriter, 2200);
   }
 
-  /* Scroll Progress Bar & Transparent Header Morph */
   const progressBar = document.getElementById('scroll-progress-bar');
   const siteHeader = document.getElementById('site-header');
-  const handleScroll = () => {
+  let scrollTicking = false;
+  const syncScrollUI = () => {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset;
     if (progressBar) {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
     if (siteHeader) {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+      siteHeader.classList.toggle('is-scrolled', y > 40);
     }
   };
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  const onScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(syncScrollUI);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  syncScrollUI();
 
-  /* Scroll Reveal Observer */
-  const revealBlocks = document.querySelectorAll('.reveal-block');
+  // Assign staggered reveal indices across individual feature cards for choreographed scroll entrances.
+  const staggerTargets = document.querySelectorAll(
+    '.about-photo-box, .about-content, .stat-card, .project-card, .tech-tile, .exp-card, .contact-shell'
+  );
+  staggerTargets.forEach((el, idx) => {
+    el.classList.add('reveal-stagger');
+    const siblingIdx = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : idx;
+    el.style.setProperty('--ri', String(Math.min(5, Math.max(0, siblingIdx))));
+  });
+
+  const revealTargets = document.querySelectorAll('.reveal-block, .reveal-stagger');
   if ('IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver(
       (entries, observer) => {
@@ -246,20 +263,32 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
-    revealBlocks.forEach((el) => revealObs.observe(el));
+    revealTargets.forEach((el) => revealObs.observe(el));
   } else {
-    revealBlocks.forEach((el) => el.classList.add('is-visible'));
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Dual backdrop layers prevent flicker during crossfade; tapping swaps project image, caption, and name wave. */
+  /* Dual backdrop layers prevent flicker during crossfade; pause GPU Ken Burns & wave when Hero scrolls offscreen. */
   const heroSection = document.getElementById('top');
   const heroBgA = document.getElementById('hero-bg-a');
   const heroBgB = document.getElementById('hero-bg-b');
   const heroKickerEl = document.getElementById('hero-slide-kicker');
   const heroDescEl = document.getElementById('hero-slide-desc');
   const heroNameTitle = document.getElementById('hero-name-title');
+
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroVisObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          heroSection.classList.toggle('is-paused', !entry.isIntersecting);
+        });
+      },
+      { threshold: 0.05 }
+    );
+    heroVisObs.observe(heroSection);
+  }
 
   const triggerNameWave = () => {
     if (!heroNameTitle || prefersReduced) return;
@@ -335,7 +364,20 @@
     });
     const targetPanelId = document.getElementById(tabId) && document.getElementById(tabId).getAttribute('aria-controls');
     tabPanels.forEach((panel) => {
-      panel.hidden = panel.id !== targetPanelId;
+      const isMatch = panel.id === targetPanelId;
+      panel.hidden = !isMatch;
+      if (isMatch) {
+        panel.querySelectorAll('.reveal-stagger').forEach((card, i) => {
+          card.style.setProperty('--ri', String(Math.min(5, i)));
+          card.classList.remove('is-visible');
+        });
+        void panel.offsetWidth;
+        requestAnimationFrame(() => {
+          panel.querySelectorAll('.reveal-stagger').forEach((card) => {
+            card.classList.add('is-visible');
+          });
+        });
+      }
     });
   };
 
