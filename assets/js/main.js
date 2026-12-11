@@ -31,7 +31,7 @@
     workspace: {
       kicker: '02 · Pevita Workspace (All 9 App Screens)',
       title: 'Pevita Workspace: Game Utility & Boost Suite',
-      desc: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad. I handled product UI/UX, domain and endpoint connections, release updates, invoicing, and bilingual customer support.',
+      desc: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad. I handled product UI/UX, domain and endpoint connections, release updates, invoicing, and bilingual support.',
       highlights: [
         '57+ modular game-boost and account utility feature catalog',
         '309+ skin unlock library, perks/buff presets, and Top Up By ID workflow',
@@ -53,7 +53,7 @@
     hub: {
       kicker: '03 · Pevita Hub / Explicator Hub (All 5 Admin Screens)',
       title: 'Pevita Hub: License & Server Operations Console',
-      desc: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency and login alerts on the go.',
+      desc: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency and login alerts.',
       highlights: [
         'VIP & trial license registration mapped to buyer EXIDs',
         'Direct raw config editor synced straight to the hosted repository',
@@ -94,12 +94,9 @@
   };
 
   let activeTrigger = null;
+  const lockBody = (locked) => document.body.classList.toggle('modal-open', locked);
 
-  const lockBody = (locked) => {
-    document.body.classList.toggle('modal-open', locked);
-  };
-
-  /* Mobile Nav Bottom Sheet */
+  /* Mobile Navigation Sheet */
   const navSheet = document.getElementById('nav-sheet');
   const openNavBtn = document.getElementById('open-nav-sheet');
   const closeNavBtn = document.getElementById('close-nav-sheet');
@@ -134,7 +131,7 @@
     });
   }
 
-  /* Showcase Pop-Up Modal */
+  /* Showcase Pop-Up Viewer */
   const showcaseModal = document.getElementById('showcase-modal');
   const closeShowcaseBtn = document.getElementById('close-showcase');
   const showcaseKicker = document.getElementById('showcase-kicker');
@@ -167,7 +164,7 @@
       viewerVideo.poster = item.poster || '';
       viewerVideo.src = item.src;
       viewerVideo.setAttribute('aria-label', item.alt || item.label);
-      viewerVideo.play().catch(() => {});
+      viewerVideo.load();
     } else {
       viewerVideo.hidden = true;
       viewerVideo.removeAttribute('src');
@@ -246,20 +243,13 @@
     if (activeTrigger) activeTrigger.focus();
   };
 
-  document.querySelectorAll('.open-showcase').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openShowcase(btn.getAttribute('data-showcase'), btn);
+  document.querySelectorAll('.open-showcase').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = el.getAttribute('data-showcase');
+      const focusTarget = el.tagName === 'BUTTON' ? el : el.querySelector('.proj-btn') || el;
+      openShowcase(key, focusTarget);
     });
-  });
-
-  document.querySelectorAll('.showcase-card').forEach((card) => {
-    const media = card.querySelector('.card-media');
-    const btn = card.querySelector('.open-showcase');
-    if (media && btn) {
-      media.addEventListener('click', () => {
-        openShowcase(btn.getAttribute('data-showcase'), btn);
-      });
-    }
   });
 
   if (viewerPrev && viewerNext) {
@@ -282,23 +272,6 @@
     });
   }
 
-  /* CV Timeline vs Workflow Tabs */
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanels = document.querySelectorAll('[role="tabpanel"]');
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('aria-controls');
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      tabPanels.forEach((panel) => {
-        panel.hidden = panel.id !== targetId;
-      });
-    });
-  });
-
   /* Copy Email */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
@@ -314,10 +287,7 @@
     });
   }
 
-  /* Contact Pop-Up Modal */
-  const contactModal = document.getElementById('contact-modal');
-  const openContactBtn = document.getElementById('open-contact-modal');
-  const closeContactBtn = document.getElementById('close-contact-modal');
+  /* Inline Contact Form */
   const contactForm = document.getElementById('contact-form');
   const senderName = document.getElementById('sender-name');
   const senderEmail = document.getElementById('sender-email');
@@ -326,25 +296,6 @@
   const errEmail = document.getElementById('err-email');
   const errMsg = document.getElementById('err-message');
   const formFeedback = document.getElementById('form-feedback');
-
-  const closeContactModal = () => {
-    if (!contactModal || contactModal.hidden) return;
-    contactModal.hidden = true;
-    lockBody(false);
-    if (openContactBtn) openContactBtn.focus();
-  };
-
-  if (openContactBtn && contactModal && closeContactBtn) {
-    openContactBtn.addEventListener('click', () => {
-      contactModal.hidden = false;
-      lockBody(true);
-      if (senderName) senderName.focus();
-    });
-    closeContactBtn.addEventListener('click', closeContactModal);
-    contactModal.addEventListener('click', (e) => {
-      if (e.target === contactModal) closeContactModal();
-    });
-  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -368,7 +319,7 @@
         valid = false;
       }
       if (msgVal.length < 8) {
-        errMsg.textContent = 'Please write a short project message (at least 8 characters).';
+        errMsg.textContent = 'Please write a short project brief (at least 8 characters).';
         valid = false;
       }
 
@@ -381,12 +332,11 @@
     });
   }
 
-  /* Keyboard Escape & Arrow Navigation */
+  /* Keyboard Escape & Arrow Controls */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeNavSheet();
       closeShowcase();
-      closeContactModal();
     } else if (showcaseModal && !showcaseModal.hidden) {
       const len = SHOWCASES[currentKey].items.length;
       if (e.key === 'ArrowLeft') {
