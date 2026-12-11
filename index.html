@@ -24,7 +24,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Fixed Opaque Navigation Header -->
+  <!-- Compact Sticky Header -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand-mark" href="#top" aria-label="Hekaall home">
@@ -33,35 +33,23 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#spatial-work">3D Design</a>
-        <a href="#pevita-workspace">Pevita Workspace</a>
-        <a href="#pevita-hub">Pevita Hub</a>
-        <a href="#field-reels">Field Reels</a>
-        <a href="#background">CV &amp; Process</a>
+        <a href="#work">Selected Work</a>
+        <a href="#experience">CV &amp; Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <a class="btn btn-primary btn-nav" href="#contact">Contact</a>
         <button
           type="button"
+          id="open-nav-sheet"
           class="mobile-menu-btn"
           aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
+          aria-controls="nav-sheet"
         >
           Menu
         </button>
       </div>
-    </div>
-
-    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
-      <nav class="wrap mobile-nav-list" aria-label="Mobile navigation">
-        <a href="#spatial-work">3D &amp; Spatial Design</a>
-        <a href="#pevita-workspace">Pevita Workspace (9 Screens)</a>
-        <a href="#pevita-hub">Pevita Hub (5 Screens)</a>
-        <a href="#field-reels">Field Production &amp; Reels</a>
-        <a href="#background">Process, CV &amp; Track Record</a>
-        <a href="#contact">Contact</a>
-      </nav>
     </div>
   </header>
 
@@ -71,20 +59,20 @@
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="wrap hero-wrap">
         <div class="hero-masthead">
-          <p class="hero-role">M. Haeqal Haesyi · Mojokerto, Indonesia</p>
+          <p class="hero-role">M. Haeqal Haesyi · 3D Designer &amp; Tech Builder</p>
           <h1 class="hero-wordmark">PORTFOLIO</h1>
         </div>
 
         <div class="hero-stage">
           <div class="hero-copy-col">
             <p class="hero-lead">
-              3D event layout designer and digital product builder bridging spatial design,
-              national event logistics, and shipped mobile tools.
+              Designing 3D event spaces, managing national brand activations, and shipping
+              mobile utility tools for local and global users.
             </p>
             <div class="btn-row">
-              <a class="btn btn-primary" href="#contact">Available for projects</a>
+              <a class="btn btn-primary" href="#work">Explore work</a>
               <a class="btn btn-secondary" href="assets/docs/CV-Hekaall.pdf" target="_blank" rel="noopener">
-                Download CV (PDF)
+                Download CV
               </a>
             </div>
             <p class="hero-signature" aria-hidden="true">M. Haeqal Haesyi</p>
@@ -104,580 +92,197 @@
             </picture>
           </div>
 
-          <div class="hero-facts-col">
-            <dl class="hero-facts">
-              <div>
-                <dt>3D &amp; Event Design</dt>
-                <dd>Dancow Indonesia Cerdas (6 cities), Posko Mudik Sukun, custom POSM specs in cm.</dd>
-              </div>
-              <div>
-                <dt>Product &amp; Tech Ops</dt>
-                <dd>Pevita Workspace &amp; Pevita Hub: AI-assisted builds, domains, endpoints, global buyers.</dd>
-              </div>
-              <div>
-                <dt>Field Production</dt>
-                <dd>Djarum 76 Festival IAK, Samsung Quest, and Himbara Gala Dinner.</dd>
-              </div>
-            </dl>
+          <div class="hero-meta-col">
+            <div class="hero-meta-item">
+              <span class="meta-label">Location</span>
+              <span class="meta-value">Mojokerto, East Java, ID</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="meta-label">Core Focus</span>
+              <span class="meta-value">3D Event Layout · Digital Apps · Field Logistics</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="meta-label">Clients &amp; Activations</span>
+              <span class="meta-value">Dancow · Djarum 76 · Samsung Quest · Himbara · Global Buyers</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 1: 3D Design & Spatial Visualization (16:10 Landscape) -->
-    <section id="spatial-work" class="section-band ground-surface">
+    <!-- Selected Work: 4 Clean Flagship Cards Opening Rich Pop-Ups -->
+    <section id="work" class="section-band ground-surface">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="section-kicker">01 · Spatial &amp; Exhibition</p>
-            <h2>3D Event Design &amp; Technical Specs</h2>
+            <p class="section-kicker">01 · Selected Work</p>
+            <h2>Four Pillars, Full Showcases</h2>
           </div>
           <p class="section-summary">
-            All 12 spatial renders and technical elevation drawings built to visualize entrance gates,
-            indoor stages, site zoning, event merchandise, and retail POSM displays before fabrication.
+            Tap any card below to inspect full-size 3D renders, browse every mobile app screen
+            of Pevita Workspace and Pevita Hub separately, or watch live event reels inside a clean pop-up viewer.
           </p>
         </div>
 
-        <!-- Flagship 3D Feature Split -->
-        <article class="feature-split">
-          <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="0" aria-label="Inspect Dancow Entrance Gate 3D render">
-            <img
-              src="assets/images/projects/dancow-gate-front.jpg"
-              alt="3D render of the Dancow Indonesia Cerdas open-book entrance archway"
-              loading="lazy"
-              width="1200"
-              height="675"
-            />
-          </button>
-          <div class="feature-split-body">
-            <span class="meta-line">Hartaka Indonesia · 6-City National Roadshow</span>
-            <h3>Dancow Indonesia Cerdas Venue &amp; Stage Architecture</h3>
-            <p>
-              Designed the 3D entrance archway, indoor basketball arena stage, exterior interactive
-              facade booths, bird-eye site plan, partner zoning map, and branded merchandise mockups
-              for the 2025 roadshow across Jakarta, Bandung, Yogyakarta, Surabaya, Manado, and Medan.
-            </p>
-            <button type="button" class="link-action lightbox-trigger" data-group="spatial" data-index="0">
-              Open full 12-render 3D gallery
-            </button>
-          </div>
-        </article>
-
-        <!-- Complete 12-Render 16:10 Grid -->
-        <div class="gallery-grid-3">
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="1" aria-label="View Plaza Approach Gate render">
-              <img src="assets/images/projects/dancow-gate-plaza.jpg" alt="Plaza approach perspective through the Dancow entrance gate" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Gate Plaza Approach</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="2" aria-label="View Indoor Arena Stage cutaway render">
-              <img src="assets/images/projects/dancow-indoor-stage.jpg" alt="Cutaway aerial 3D render of indoor sports hall main stage" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Indoor Arena Main Stage</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="3" aria-label="View Exterior Facade Booths render">
-              <img src="assets/images/projects/dancow-facade-booths.jpg" alt="Arena exterior facade panels with interactive yellow Dancow booths" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Exterior Facade &amp; Booths</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="4" aria-label="View Venue Aerial Overview render">
-              <img src="assets/images/projects/dancow-venue-aerial.jpg" alt="Elevated street-side aerial 3D render of sports arena and outdoor tents" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Venue Aerial Overview</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="5" aria-label="View Orthographic Site Plan render">
-              <img src="assets/images/projects/dancow-site-plan.jpg" alt="Bird-eye orthographic site plan of arena, canopy tents, and parking" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Bird-Eye Site Plan</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="6" aria-label="View Full Event 3D Overview">
-              <img src="assets/images/projects/dancow-overview.jpg" alt="Clean isometric 3D overview of the full event area" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Full Event Isometric</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="7" aria-label="View Annotated SketchUp Zoning Plan">
-              <img src="assets/images/projects/dancow-zoning-plan.jpg" alt="Annotated SketchUp zoning diagram with partner booth callouts" loading="lazy" width="1122" height="793" />
-            </button>
-            <figcaption>Annotated Zoning Plan</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="8" aria-label="View Event Stationery and Tumbler Mockups">
-              <img src="assets/images/projects/dancow-merch-desk.jpg" alt="3D mockup of Dancow stationery boxes and insulated tumblers" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Merch: Stationery &amp; Tumblers</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="9" aria-label="View Canvas Tote Bag 3D Mockup">
-              <img src="assets/images/projects/dancow-merch-tote.jpg" alt="3D interior mockup of branded Dancow canvas tote bag" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Merch: Canvas Tote Bag</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="10" aria-label="View Pilihan Nikmat 3-Tier Display Render">
-              <img src="assets/images/projects/display-stand-render.jpg" alt="3D interior render of 3-tier red Pilihan Nikmat stepped display stand" loading="lazy" width="1200" height="675" />
-            </button>
-            <figcaption>Pilihan Nikmat Display (3D)</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="spatial" data-index="11" aria-label="View Pilihan Nikmat Technical Dimensions in cm">
-              <img src="assets/images/projects/display-stand-spec.jpg" alt="SketchUp orthographic elevation drawing showing dimensions in centimeters" loading="lazy" width="1200" height="848" />
-            </button>
-            <figcaption>Pilihan Nikmat Spec (cm)</figcaption>
-          </figure>
-
-          <figure class="media-item">
-            <button type="button" class="media-frame ratio-16-10 lightbox-trigger" data-group="field-stills" data-index="0" aria-label="View official 6-city Dancow schedule poster">
-              <img src="assets/images/field/dancow-roadshow-poster.jpg" alt="Official 6-city schedule poster for Nestle Dancow Indonesia Cerdas 2025" loading="lazy" width="960" height="1200" />
-            </button>
-            <figcaption>6-City Official Schedule</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Pevita Workspace (Dedicated Showcase - ALL 9 Screens) -->
-    <section id="pevita-workspace" class="section-band ground-main">
-      <div class="wrap">
-        <div class="product-showcase">
-          <div class="product-copy">
-            <p class="section-kicker">02 · Shipped Mobile Product (9 Screens)</p>
-            <h2>Pevita Workspace</h2>
-            <p class="product-lead">
-              Android game-boost and account utility application built via AI-assisted workflows and
-              sold to buyers across Indonesia and abroad. I directed the UI/UX, domain and endpoint
-              connections, release maintenance, and daily bilingual customer support.
-            </p>
-
-            <ul class="pillar-list">
-              <li>
-                <strong>57+ Modular Boost &amp; Utility Catalog</strong>
-                <span>Searchable feature catalog covering inventory tools, XP helpers, perks/buff presets, and 309+ skin unlocks.</span>
-              </li>
-              <li>
-                <strong>Customer Save Manager &amp; Top Up By ID</strong>
-                <span>Organized local city database archives and customer account profiles for fast, repeatable fulfillment.</span>
-              </li>
-              <li>
-                <strong>Custom Invoicing &amp; Bilingual UI (ID / EN)</strong>
-                <span>Automated invoice generation and dual-language support tailored for domestic and international buyers.</span>
-              </li>
-              <li>
-                <strong>Domain, Endpoint &amp; Update Operations</strong>
-                <span>Managed custom domains, server endpoints, release updates, and remote onboarding troubleshooting.</span>
-              </li>
-            </ul>
-
-            <div class="screen-picker" aria-label="Select Pevita Workspace screen">
-              <button type="button" class="screen-chip is-active" data-target="ws" data-index="0">01 Broadcast</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="1">02 Main Menu</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="2">03 Catalog (57+)</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="3">04 Unlock Skin</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="4">05 City Database</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="5">06 Customers</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="6">07 Multi-Cloud</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="7">08 Credentials</button>
-              <button type="button" class="screen-chip" data-target="ws" data-index="8">09 Perks &amp; Buffs</button>
-            </div>
-          </div>
-
-          <div class="device-stage">
-            <div class="phone-bezel">
-              <button type="button" class="phone-screen-btn lightbox-trigger" id="ws-stage-trigger" data-group="workspace" data-index="1" aria-label="Zoom Pevita Workspace screen">
-                <img
-                  id="ws-stage-img"
-                  src="assets/images/pevita-workspace/02-main-menu.jpg"
-                  alt="Pevita Workspace main menu dashboard UI"
-                  width="527"
-                  height="1100"
-                />
-              </button>
-            </div>
-            <div class="device-caption">
-              <span id="ws-stage-title">Main Menu Dashboard</span>
-              <button type="button" class="link-action" id="ws-open-gallery">View full screen</button>
-            </div>
-
-            <div class="thumb-strip" role="list" aria-label="All 9 Pevita Workspace screens">
-              <button type="button" class="strip-thumb" data-target="ws" data-index="0" aria-label="Screen 1 Broadcast">
-                <img src="assets/images/pevita-workspace/01-broadcast.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb is-active" data-target="ws" data-index="1" aria-label="Screen 2 Main Menu">
-                <img src="assets/images/pevita-workspace/02-main-menu.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="2" aria-label="Screen 3 Feature Catalog">
-                <img src="assets/images/pevita-workspace/03-catalog.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="3" aria-label="Screen 4 Unlock Skin">
-                <img src="assets/images/pevita-workspace/04-unlock-skin.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="4" aria-label="Screen 5 City Database">
-                <img src="assets/images/pevita-workspace/05-database.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="5" aria-label="Screen 6 Customer Accounts">
-                <img src="assets/images/pevita-workspace/06-customers.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="6" aria-label="Screen 7 Multi Cloud Infra">
-                <img src="assets/images/pevita-workspace/07-multi-cloud.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="7" aria-label="Screen 8 Credentials and QR">
-                <img src="assets/images/pevita-workspace/08-credentials.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="ws" data-index="8" aria-label="Screen 9 Perks and Buffs">
-                <img src="assets/images/pevita-workspace/09-perks-buffs.jpg" alt="" loading="lazy" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Pevita Hub / Explicator Hub (Separated Showcase - ALL 5 Screens) -->
-    <section id="pevita-hub" class="section-band ground-surface">
-      <div class="wrap">
-        <div class="product-showcase product-showcase-flip">
-          <div class="device-stage">
-            <div class="phone-bezel">
-              <button type="button" class="phone-screen-btn lightbox-trigger" id="hub-stage-trigger" data-group="hub" data-index="0" aria-label="Zoom Pevita Hub screen">
-                <img
-                  id="hub-stage-img"
-                  src="assets/images/pevita-hub/01-licenses.jpg"
-                  alt="Pevita Hub license management workspace UI"
-                  width="527"
-                  height="1100"
-                />
-              </button>
-            </div>
-            <div class="device-caption">
-              <span id="hub-stage-title">License Key Workspace</span>
-              <button type="button" class="link-action" id="hub-open-gallery">View full screen</button>
-            </div>
-
-            <div class="thumb-strip" role="list" aria-label="All 5 Pevita Hub screens">
-              <button type="button" class="strip-thumb is-active" data-target="hub" data-index="0" aria-label="Hub Screen 1 Licenses">
-                <img src="assets/images/pevita-hub/01-licenses.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="hub" data-index="1" aria-label="Hub Screen 2 Key Editor">
-                <img src="assets/images/pevita-hub/02-editor.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="hub" data-index="2" aria-label="Hub Screen 3 Remote Controls">
-                <img src="assets/images/pevita-hub/03-controls.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="hub" data-index="3" aria-label="Hub Screen 4 Live Traffic">
-                <img src="assets/images/pevita-hub/04-traffic.jpg" alt="" loading="lazy" />
-              </button>
-              <button type="button" class="strip-thumb" data-target="hub" data-index="4" aria-label="Hub Screen 5 Login Monitor">
-                <img src="assets/images/pevita-hub/05-alerts.jpg" alt="" loading="lazy" />
-              </button>
-            </div>
-          </div>
-
-          <div class="product-copy">
-            <p class="section-kicker">03 · Admin &amp; Server Control App (5 Screens)</p>
-            <h2>Pevita Hub (Explicator Hub)</h2>
-            <p class="product-lead">
-              Dedicated mobile admin console built separately from the client app to manage license
-              keys, push remote config updates, toggle maintenance notices, and monitor server
-              latency and user login alerts in real time.
-            </p>
-
-            <ul class="pillar-list">
-              <li>
-                <strong>License Key &amp; EXID Registration</strong>
-                <span>Create, extend, and audit VIP or trial keys mapped to buyer device IDs across multiple service tiers.</span>
-              </li>
-              <li>
-                <strong>Direct Config &amp; Key Editor</strong>
-                <span>Edit and sync key records directly from mobile straight to the hosted repository endpoint.</span>
-              </li>
-              <li>
-                <strong>Remote Controls &amp; Maintenance Mode</strong>
-                <span>Publish broadcast popups, changelogs, and maintenance flags without requiring users to reinstall.</span>
-              </li>
-              <li>
-                <strong>Server Latency &amp; Live Login Telemetry</strong>
-                <span>Track Cloudflare Gateway, GitHub API, and Telegram Bot response times plus device login alerts.</span>
-              </li>
-            </ul>
-
-            <div class="screen-picker" aria-label="Select Pevita Hub screen">
-              <button type="button" class="screen-chip is-active" data-target="hub" data-index="0">01 Licenses</button>
-              <button type="button" class="screen-chip" data-target="hub" data-index="1">02 Raw Editor</button>
-              <button type="button" class="screen-chip" data-target="hub" data-index="2">03 Remote Control</button>
-              <button type="button" class="screen-chip" data-target="hub" data-index="3">04 Live Traffic</button>
-              <button type="button" class="screen-chip" data-target="hub" data-index="4">05 Login Alerts</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Field Production & Live Event Reels (Natural 9:16 Vertical Cards - ALL 9 Videos + Collage) -->
-    <section id="field-reels" class="section-band ground-main">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">04 · On-Site Execution &amp; Logistics</p>
-            <h2>Field Production &amp; Event Reels</h2>
-          </div>
-          <p class="section-summary">
-            All 9 event clips compressed for fast playback in their native vertical 9:16 aspect ratio.
-            Active clips pause automatically off-screen, or tap Play / Expand on any reel.
-          </p>
-        </div>
-
-        <div class="reels-grid">
-          <!-- Reel 1: Djarum 76 FOH -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/djarum76-foh.mp4"
-                poster="assets/images/field/djarum76-foh-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Festival 76 Surabaya FOH desk and live band stage"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Festival 76 FOH video" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Festival 76 · FOH &amp; Show Control</h3>
-              <p>Karang Pilang, Surabaya · Live stage &amp; FOH ops</p>
-            </div>
-          </article>
-
-          <!-- Reel 2: Djarum 76 Crowd & Lights -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/djarum76-crowd.mp4"
-                poster="assets/images/field/djarum76-crowd-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Festival 76 Surabaya crowd and stage lighting"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Festival 76 Crowd video" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Festival 76 · Main Crowd &amp; Beams</h3>
-              <p>Surabaya · 6-city festival PIC logistics</p>
-            </div>
-          </article>
-
-          <!-- Reel 3: Djarum 76 Stage Rig -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/djarum76-stage.mp4"
-                poster="assets/images/field/djarum76-stage-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Festival 76 Surabaya night stage lighting transition"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Festival 76 Stage video" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Festival 76 · Night Stage Rig</h3>
-              <p>Bumi Marinir Karang Pilang · Lighting &amp; audio</p>
-            </div>
-          </article>
-
-          <!-- Reel 4: Djarum 76 Lineup -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/djarum76-lineup.mp4"
-                poster="assets/images/field/djarum76-lineup-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Festival 76 Indonesia Adalah Kita event poster reel"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Festival 76 Poster reel" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Festival 76 · Event Lineup</h3>
-              <p>26 Oct 2024 · Surabaya festival rundown</p>
-            </div>
-          </article>
-
-          <!-- Reel 5: Dancow Jakarta -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/dancow-cipulir.mp4"
-                poster="assets/images/field/dancow-cipulir-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Dancow Indonesia Cerdas GOR Cipulir Jakarta event clip"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Dancow Jakarta clip" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Dancow · GOR Cipulir Jakarta</h3>
-              <p>13 Apr 2025 · Outdoor booths &amp; arena stage</p>
-            </div>
-          </article>
-
-          <!-- Reel 6: Dancow Yogyakarta -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/dancow-yogyakarta.mp4"
-                poster="assets/images/field/dancow-yogyakarta-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Dancow Indonesia Cerdas UPN Yogyakarta event clip"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Dancow Yogyakarta clip" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Dancow · UPN Yogyakarta</h3>
-              <p>27 Apr 2025 · Cultural stage &amp; booth tour</p>
-            </div>
-          </article>
-
-          <!-- Reel 7: Dancow Arena -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/dancow-arena.mp4"
-                poster="assets/images/field/dancow-arena-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Dancow Indonesia Cerdas arena and marching band clip"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Dancow Arena clip" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Dancow · Arena &amp; Parade</h3>
-              <p>Competition floor &amp; outdoor marching band</p>
-            </div>
-          </article>
-
-          <!-- Reel 8: Samsung Quest -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/samsung-quest-bts.mp4"
-                poster="assets/images/field/samsung-quest-bts-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Samsung Quest Galaxy S25 behind the scenes commercial shoot"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Samsung Quest BTS clip" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Samsung Quest (#GalaxyS25)</h3>
-              <p>2 cities · Commercial shoot &amp; store logistics</p>
-            </div>
-          </article>
-
-          <!-- Reel 9: Himbara Gala Dinner -->
-          <article class="reel-card">
-            <div class="reel-frame">
-              <video
-                class="reel-video"
-                src="assets/videos/himbara-gala.mp4"
-                poster="assets/images/field/himbara-gala-poster.jpg"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-label="Himbara Back to 80s Gala Dinner featuring BRI, Mandiri, BNI"
-              ></video>
-              <button type="button" class="reel-play-btn" aria-label="Play or pause Himbara Gala clip" aria-pressed="false">
-                Play
-              </button>
-            </div>
-            <div class="reel-meta">
-              <h3>Himbara · Back to 80s Gala</h3>
-              <p>BRI, Bank Mandiri, BNI corporate stage</p>
-            </div>
-          </article>
-
-          <!-- Card 10: Djarum 76 Daytime Load-In Photo -->
-          <article class="reel-card">
-            <button type="button" class="reel-frame lightbox-trigger" data-group="field-stills" data-index="1" aria-label="Inspect Djarum 76 daytime stage rigging photo">
+        <div class="showcase-grid">
+          <!-- Card 01: 3D Event & Spatial Design (12 Renders + Poster) -->
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="card-stage open-showcase"
+              data-showcase="spatial"
+              aria-label="Open 3D Event and Spatial Design pop-up gallery with 12 renders"
+            >
               <img
-                src="assets/images/field/djarum76-loadin.jpg"
-                alt="Daytime stage rigging, LED screens, and BMX/skate deck load-in for Djarum 76"
+                src="assets/images/projects/dancow-gate-front.jpg"
+                alt="3D render of the Dancow Indonesia Cerdas open-book entrance archway"
                 loading="lazy"
-                width="720"
-                height="1280"
+                width="1200"
+                height="675"
               />
+              <span class="stage-count">13 Visuals</span>
             </button>
-            <div class="reel-meta">
-              <h3>Festival 76 · Daytime Load-In</h3>
-              <p>Truss rigging, PA audio &amp; ramp fabrication</p>
+
+            <div class="card-body">
+              <div class="card-head-row">
+                <span class="card-index">01</span>
+                <h3>3D Event &amp; Spatial Design</h3>
+              </div>
+              <p>
+                Entrance gates, indoor arena main stages, booth zoning maps, merchandise mockups,
+                and SketchUp cm specs for Dancow Indonesia Cerdas (6 cities) and Pilihan Nikmat POSM.
+              </p>
+              <button type="button" class="link-action open-showcase" data-showcase="spatial">
+                Open 3D gallery pop-up
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 02: Pevita Workspace (Separated - 9 App Screens) -->
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="card-stage card-stage-phones open-showcase"
+              data-showcase="workspace"
+              aria-label="Open Pevita Workspace pop-up gallery with all 9 app screens"
+            >
+              <div class="twin-phones" aria-hidden="true">
+                <img
+                  class="phone-shot phone-shot-left"
+                  src="assets/images/pevita-workspace/02-main-menu.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+                <img
+                  class="phone-shot phone-shot-right"
+                  src="assets/images/pevita-workspace/03-catalog.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <span class="stage-count">9 Screens</span>
+            </button>
+
+            <div class="card-body">
+              <div class="card-head-row">
+                <span class="card-index">02</span>
+                <h3>Pevita Workspace</h3>
+              </div>
+              <p>
+                Shipped Android game-boost and utility app serving domestic and overseas customers.
+                Includes 57+ feature catalog, 309+ skin unlocks, save manager, custom HTML invoices,
+                and domain/endpoint operations.
+              </p>
+              <button type="button" class="link-action open-showcase" data-showcase="workspace">
+                Inspect all 9 app screens
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 03: Pevita Hub / Explicator Hub (Separated - 5 Admin Screens) -->
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="card-stage card-stage-phones open-showcase"
+              data-showcase="hub"
+              aria-label="Open Pevita Hub pop-up gallery with all 5 admin screens"
+            >
+              <div class="twin-phones" aria-hidden="true">
+                <img
+                  class="phone-shot phone-shot-left"
+                  src="assets/images/pevita-hub/01-licenses.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+                <img
+                  class="phone-shot phone-shot-right"
+                  src="assets/images/pevita-hub/04-traffic.jpg"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <span class="stage-count">5 Screens</span>
+            </button>
+
+            <div class="card-body">
+              <div class="card-head-row">
+                <span class="card-index">03</span>
+                <h3>Pevita Hub (Explicator Hub)</h3>
+              </div>
+              <p>
+                Separate mobile admin console built to manage VIP license keys and EXIDs, edit live
+                configs, push remote maintenance notices, and monitor Cloudflare latency and login alerts.
+              </p>
+              <button type="button" class="link-action open-showcase" data-showcase="hub">
+                Inspect all 5 admin screens
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 04: Field Production & Live Event Reels (9 Videos + Load-In) -->
+          <article class="showcase-card">
+            <button
+              type="button"
+              class="card-stage open-showcase"
+              data-showcase="reels"
+              aria-label="Open Field Production pop-up player with 9 event videos"
+            >
+              <img
+                src="assets/images/field/djarum76-foh-poster.jpg"
+                alt="FOH production control desk and live Djarum 76 stage in Surabaya"
+                loading="lazy"
+                width="480"
+                height="854"
+              />
+              <span class="stage-count">9 Reels + Stills</span>
+            </button>
+
+            <div class="card-body">
+              <div class="card-head-row">
+                <span class="card-index">04</span>
+                <h3>Field Production &amp; Live Reels</h3>
+              </div>
+              <p>
+                On-site logistics and show control support across Djarum 76 Festival IAK (6 cities),
+                Dancow Indonesia Cerdas, Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.
+              </p>
+              <button type="button" class="link-action open-showcase" data-showcase="reels">
+                Watch all 9 event reels
+              </button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Process, CV Timeline & Track Record -->
-    <section id="background" class="section-band ground-surface">
+    <!-- Experience, Workflow & Capabilities -->
+    <section id="experience" class="section-band ground-main">
       <div class="wrap">
         <div class="background-grid">
           <div class="bg-col">
             <div class="tab-bar">
-              <p class="section-kicker">05 · Experience &amp; Method</p>
-              <div class="tab-group" role="tablist" aria-label="Switch between Workflow and CV Timeline">
+              <p class="section-kicker">02 · Track Record</p>
+              <div class="tab-group" role="tablist" aria-label="Switch between CV Timeline and Workflow">
                 <button type="button" role="tab" id="tab-cv" aria-selected="true" aria-controls="panel-cv" class="tab-btn is-active">
                   CV Timeline
                 </button>
@@ -688,7 +293,7 @@
             </div>
 
             <div id="panel-cv" role="tabpanel" aria-labelledby="tab-cv">
-              <h2 class="sub-heading">Work &amp; Education</h2>
+              <h2 class="sub-heading">Experience &amp; Education</h2>
               <ul class="editorial-list">
                 <li>
                   <span class="list-date">2025 - 2026</span>
@@ -707,15 +312,15 @@
                 <li>
                   <span class="list-date">2024 - 2025</span>
                   <div>
-                    <h3>PIC Logistic &amp; Event Ops · Hartaka Indonesia</h3>
-                    <p>Field logistics and manpower across Festival 76 IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (2 cities), Himbara Gala Dinner, and Surabaya EO.</p>
+                    <h3>PIC Logistic &amp; Field Ops · Hartaka Indonesia</h3>
+                    <p>Field logistics across Festival 76 IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (2 cities), Himbara Gala Dinner, and Surabaya EO.</p>
                   </div>
                 </li>
                 <li>
                   <span class="list-date">2019 - 2024</span>
                   <div>
                     <h3>UIN SATU Tulungagung</h3>
-                    <p>Bachelor in Bimbingan Konseling Islam. Previously MAN 1 Jombang (2016 - 2019) &amp; MTsN Tambakberas Jombang (2013 - 2016).</p>
+                    <p>Bimbingan Konseling Islam. Previously MAN 1 Jombang (2016 - 2019) &amp; MTsN Tambakberas Jombang (2013 - 2016).</p>
                   </div>
                 </li>
               </ul>
@@ -728,14 +333,14 @@
                   <span class="list-date">Step 01</span>
                   <div>
                     <h3>Brief &amp; Constraints</h3>
-                    <p>Reviewing venue dimensions, brand guidelines, or user problems before building.</p>
+                    <p>Reviewing venue dimensions, brand guidelines, or real user needs before designing.</p>
                   </div>
                 </li>
                 <li>
                   <span class="list-date">Step 02</span>
                   <div>
                     <h3>Spatial Zoning / UI Structure</h3>
-                    <p>Planning visitor flow for physical events or screen hierarchy for mobile tools.</p>
+                    <p>Planning visitor flow for physical events or clear screen hierarchy for mobile apps.</p>
                   </div>
                 </li>
                 <li>
@@ -748,8 +353,8 @@
                 <li>
                   <span class="list-date">Step 04</span>
                   <div>
-                    <h3>Domain, Endpoints &amp; On-Site Execution</h3>
-                    <p>Deploying static/worker endpoints or overseeing physical load-in and live show control.</p>
+                    <h3>Endpoints &amp; On-Site Delivery</h3>
+                    <p>Maintaining Cloudflare/GitHub endpoints or overseeing load-in and live event execution.</p>
                   </div>
                 </li>
               </ol>
@@ -763,7 +368,7 @@
             <dl class="capability-list">
               <div>
                 <dt>3D &amp; Visual Design</dt>
-                <dd>3D Event Layout, SketchUp Technical Spec (cm), Graphic Design, Illustration, Product Mockups.</dd>
+                <dd>3D Event Layout, SketchUp Specs (cm), Graphic Design, Illustration, Product Mockups.</dd>
               </div>
               <div>
                 <dt>Tech &amp; Operations</dt>
@@ -771,7 +376,7 @@
               </div>
               <div>
                 <dt>Event &amp; Client Handling</dt>
-                <dd>PIC Logistics, FOH &amp; Stage Support, Leadership, Public Speaking, Domestic &amp; Global Bilingual Support (ID/EN).</dd>
+                <dd>PIC Logistics, FOH &amp; Stage Support, Leadership, Public Speaking, Domestic &amp; Global Support (ID/EN).</dd>
               </div>
               <div>
                 <dt>Official CV References</dt>
@@ -785,7 +390,7 @@
   </main>
 
   <!-- Editorial Footer / Contact -->
-  <footer id="contact" class="site-footer ground-main">
+  <footer id="contact" class="site-footer ground-surface">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-intro">
@@ -846,33 +451,68 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Images -->
-  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-header">
+  <!-- Pop-Up Mobile Navigation Sheet -->
+  <div id="nav-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="nav-sheet-title" hidden>
+    <div class="sheet-panel sheet-panel-nav">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="nav-sheet-title">Navigation</h2>
+        <button type="button" id="close-nav-sheet" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <nav class="sheet-nav-links" aria-label="Mobile menu">
+        <a href="#top">Home</a>
+        <a href="#work">Selected Work (4 Pop-Ups)</a>
+        <a href="#experience">CV Timeline &amp; Skills</a>
+        <a href="#contact">Contact &amp; Links</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Pop-Up Showcase Modal / Mobile Bottom Sheet (Images, App Screens & Video Reels) -->
+  <div id="showcase-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="showcase-title" hidden>
+    <div class="sheet-panel sheet-panel-wide">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="sheet-header">
         <div>
-          <span id="lightbox-kicker" class="modal-kicker">Gallery</span>
-          <h2 id="lightbox-title">Image Preview</h2>
+          <span id="showcase-kicker" class="modal-kicker">Showcase</span>
+          <h2 id="showcase-title">Project Title</h2>
         </div>
-        <button type="button" id="close-lightbox" class="btn btn-secondary btn-sm">Close</button>
+        <button type="button" id="close-showcase" class="btn btn-secondary btn-sm">Close</button>
       </div>
 
-      <div class="modal-stage">
-        <img id="lightbox-img" src="" alt="" />
-      </div>
+      <div class="showcase-modal-layout">
+        <div class="showcase-viewer">
+          <div id="viewer-stage" class="viewer-stage">
+            <img id="viewer-img" src="" alt="" hidden />
+            <video id="viewer-video" controls muted loop playsinline preload="metadata" hidden></video>
+          </div>
 
-      <div class="modal-controls">
-        <button type="button" id="lightbox-prev" class="btn btn-secondary btn-sm">Previous</button>
-        <span id="lightbox-counter" class="modal-counter">1 / 1</span>
-        <button type="button" id="lightbox-next" class="btn btn-secondary btn-sm">Next</button>
+          <div class="viewer-bar">
+            <button type="button" id="viewer-prev" class="btn btn-secondary btn-sm">Prev</button>
+            <div class="viewer-caption">
+              <strong id="viewer-item-title">Item Title</strong>
+              <span id="viewer-counter">1 / 1</span>
+            </div>
+            <button type="button" id="viewer-next" class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+
+        <div class="showcase-sidebar">
+          <p id="showcase-desc" class="showcase-desc"></p>
+          <ul id="showcase-highlights" class="showcase-highlights"></ul>
+          <p class="strip-label">Select item</p>
+          <div id="viewer-thumbs" class="viewer-thumbs" role="group" aria-label="Select item in showcase"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Contact Form Modal -->
-  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
-    <div class="modal-panel modal-panel-sm">
-      <div class="modal-header">
+  <!-- Contact Form Pop-Up Sheet -->
+  <div id="contact-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="sheet-panel sheet-panel-sm">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
         <div>
           <span class="modal-kicker">Direct inquiry</span>
           <h2 id="contact-modal-title">Send a Message</h2>
