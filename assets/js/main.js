@@ -9,13 +9,48 @@
   ];
 
   const HERO_DECK = [
-    { src: 'assets/images/projects/dancow-gate-front.jpg', portrait: false },
-    { src: 'assets/images/pevita-workspace/02-main-menu.jpg', portrait: true },
-    { src: 'assets/images/pevita-hub/01-licenses.jpg', portrait: true },
-    { src: 'assets/images/projects/dancow-indoor-stage.jpg', portrait: false },
-    { src: 'assets/images/pevita-workspace/03-catalog.jpg', portrait: true },
-    { src: 'assets/images/pevita-hub/04-traffic.jpg', portrait: true },
-    { src: 'assets/images/projects/display-stand-render.jpg', portrait: false }
+    {
+      src: 'assets/images/projects/dancow-gate-front.jpg',
+      portrait: false,
+      kicker: '01 / 07 · DANCOW 3D ENTRANCE GATE',
+      desc: 'Open-book SketchUp entrance archway & arrival plaza engineered for the 6-city Nestle Dancow roadshow.'
+    },
+    {
+      src: 'assets/images/pevita-workspace/02-main-menu.jpg',
+      portrait: true,
+      kicker: '02 / 07 · PEVITA WORKSPACE MOBILE APP',
+      desc: 'Game utility & boost workspace shipped via AI-assisted workflows to buyers in Indonesia and abroad.'
+    },
+    {
+      src: 'assets/images/pevita-hub/01-licenses.jpg',
+      portrait: true,
+      kicker: '03 / 07 · PEVITA HUB ADMIN CONSOLE',
+      desc: 'Dedicated license console for registering buyer EXIDs, raw key configs, and remote server controls.'
+    },
+    {
+      src: 'assets/images/projects/dancow-indoor-stage.jpg',
+      portrait: false,
+      kicker: '04 / 07 · INDOOR ARENA MAIN STAGE',
+      desc: 'Cutaway aerial 3D visualization planning spectator flow, stage lighting, and interior hall booths.'
+    },
+    {
+      src: 'assets/images/pevita-workspace/03-catalog.jpg',
+      portrait: true,
+      kicker: '05 / 07 · 57+ MODULAR FEATURE CATALOG',
+      desc: 'Searchable utility suite with 309+ skin unlocks, city save backups, and custom HTML invoicing.'
+    },
+    {
+      src: 'assets/images/pevita-hub/04-traffic.jpg',
+      portrait: true,
+      kicker: '06 / 07 · CLOUDFLARE & GITHUB TELEMETRY',
+      desc: 'Live endpoint monitor tracking gateway latency, custom DNS routing, and remote login alerts.'
+    },
+    {
+      src: 'assets/images/projects/display-stand-render.jpg',
+      portrait: false,
+      kicker: '07 / 07 · PILIHAN NIKMAT POSM 3D',
+      desc: '3-tier exhibition merchandise display stand modeled in SketchUp with centimeter shop specs.'
+    }
   ];
 
   const SHOWCASES = {
@@ -214,10 +249,25 @@
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Full-Bleed Dual-Layer Hero Project Backdrop (3D + Pevita Workspace + Pevita Hub) */
+  /* Dual backdrop layers prevent flicker during crossfade; tapping swaps project image, caption, and name wave. */
   const heroSection = document.getElementById('top');
   const heroBgA = document.getElementById('hero-bg-a');
   const heroBgB = document.getElementById('hero-bg-b');
+  const heroKickerEl = document.getElementById('hero-slide-kicker');
+  const heroDescEl = document.getElementById('hero-slide-desc');
+  const heroNameTitle = document.getElementById('hero-name-title');
+
+  const triggerNameWave = () => {
+    if (!heroNameTitle || prefersReduced) return;
+    heroNameTitle.classList.remove('is-waving');
+    void heroNameTitle.offsetWidth;
+    heroNameTitle.classList.add('is-waving');
+  };
+
+  if (heroNameTitle && !prefersReduced) {
+    setTimeout(triggerNameWave, 1100);
+  }
+
   if (heroSection && heroBgA && heroBgB && HERO_DECK.length > 1) {
     let frontIsA = true;
     let autoTimer = null;
@@ -240,6 +290,19 @@
       void incoming.offsetWidth;
       incoming.classList.add('is-active', 'is-animating');
       outgoing.classList.remove('is-active');
+
+      if (heroKickerEl && heroDescEl) {
+        heroKickerEl.classList.add('is-fading');
+        heroDescEl.classList.add('is-fading');
+        setTimeout(() => {
+          heroKickerEl.textContent = slide.kicker;
+          heroDescEl.textContent = slide.desc;
+          heroKickerEl.classList.remove('is-fading');
+          heroDescEl.classList.remove('is-fading');
+        }, 180);
+      }
+
+      triggerNameWave();
     };
 
     const scheduleHeroCycle = () => {
@@ -713,7 +776,6 @@
     });
   }
 
-  /* Copy Email */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-status');
   if (copyBtn && copyStatus) {

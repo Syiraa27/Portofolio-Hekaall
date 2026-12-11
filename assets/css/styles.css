@@ -553,16 +553,75 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #CBD5E1;
+  color: #22D3EE;
+}
+
+.slide-copy {
+  transition: opacity 220ms ease, transform 320ms var(--ease-spring);
+}
+
+.slide-copy.is-fading {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .hero-title-display {
   margin: 0 0 0.65rem;
   font-size: clamp(2.5rem, 6.5vw, 4.75rem);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: #F8FAFC;
+  perspective: 600px;
+}
+
+.name-line {
+  display: block;
+}
+
+.char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.char-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+@keyframes charRise {
+  0% {
+    opacity: 0;
+    transform: translateY(115%) rotateX(-38deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes charWave {
+  0%, 100% {
+    color: #F8FAFC;
+    transform: translateY(0);
+    text-shadow: none;
+  }
+  45% {
+    color: #22D3EE;
+    transform: translateY(-4px);
+    text-shadow: 0 6px 18px rgba(34, 211, 238, 0.45);
+  }
+}
+
+.char-glyph {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: charRise 640ms var(--ease-spring) calc(var(--ci, 0) * 38ms) both;
+}
+
+.hero-title-display.is-waving .char-glyph {
+  animation: charWave 680ms var(--ease-spring) calc(var(--ci, 0) * 32ms) both;
 }
 
 .hero-role-line {
@@ -570,7 +629,7 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 2vw, 1.38rem);
   font-weight: 600;
-  color: #22D3EE;
+  color: #CBD5E1;
 }
 
 @keyframes blinkCursor {
@@ -591,6 +650,7 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   line-height: 1.62;
   color: #E2E8F0;
   max-width: 48ch;
+  min-height: 3.3em;
 }
 
 .btn-frame {
@@ -1582,6 +1642,7 @@ html[data-theme="light"] .site-header.is-scrolled .nav-action-link {
   .seq-in,
   .reveal-block,
   .hero-bg-layer.is-animating,
+  .char-glyph,
   .typed-cursor,
   .sheet-panel {
     animation: none !important;

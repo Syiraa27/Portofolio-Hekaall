@@ -19,17 +19,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211m" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211n" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Top Scroll Progress Line -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Transparent Architectural Overlay Header (Morphs smoothly on scroll) -->
+  <!-- Transparent overlay header stays clear over Hero, then frosts once scrolled -->
   <header id="site-header" class="site-header">
     <div class="wrap">
       <div class="nav-bar">
@@ -87,7 +86,6 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section (Full-Bleed Tap-to-Switch 3D + Pevita Workspace + Pevita Hub Backdrop) -->
     <section id="top" class="hero-section hero-cinema" aria-label="Introduction and tap-to-switch project backdrop">
       <div class="hero-bg-stage" aria-hidden="true">
         <img
@@ -108,22 +106,26 @@
 
       <div class="wrap hero-cinema-inner">
         <div class="hero-copy">
-          <p class="hero-meta-line seq-in" style="--seq-delay: 0ms;">MOJOKERTO, ID · 3D &amp; DIGITAL PRODUCT</p>
+          <p id="hero-slide-kicker" class="hero-meta-line slide-copy">01 / 07 · DANCOW 3D ENTRANCE GATE</p>
 
-          <h1 class="hero-title hero-title-display seq-in" style="--seq-delay: 80ms;">
-            M. HAEQAL<br />HAESYI
+          <h1 id="hero-name-title" class="hero-title hero-title-display" aria-label="M. Haeqal Haesyi">
+            <span class="name-line" aria-hidden="true">
+              <span class="char-mask"><span class="char-glyph" style="--ci:0">M</span></span><span class="char-mask"><span class="char-glyph" style="--ci:1">.</span></span><span class="char-space">&nbsp;</span><span class="char-mask"><span class="char-glyph" style="--ci:2">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:3">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:4">E</span></span><span class="char-mask"><span class="char-glyph" style="--ci:5">Q</span></span><span class="char-mask"><span class="char-glyph" style="--ci:6">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:7">L</span></span>
+            </span>
+            <span class="name-line" aria-hidden="true">
+              <span class="char-mask"><span class="char-glyph" style="--ci:8">H</span></span><span class="char-mask"><span class="char-glyph" style="--ci:9">A</span></span><span class="char-mask"><span class="char-glyph" style="--ci:10">E</span></span><span class="char-mask"><span class="char-glyph" style="--ci:11">S</span></span><span class="char-mask"><span class="char-glyph" style="--ci:12">Y</span></span><span class="char-mask"><span class="char-glyph" style="--ci:13">I</span></span>
+            </span>
           </h1>
 
-          <p class="hero-role-line seq-in" style="--seq-delay: 140ms;">
+          <p class="hero-role-line seq-in" style="--seq-delay: 260ms;">
             <span id="typed-role">3D Event Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
           </p>
 
-          <p class="hero-lead hero-lead-cinema seq-in" style="--seq-delay: 200ms;">
-            A multidisciplinary practice across 3D venue architecture, Pevita Workspace &amp; Pevita
-            Hub product ops, and 6-city festival production.
+          <p id="hero-slide-desc" class="hero-lead hero-lead-cinema slide-copy">
+            Open-book SketchUp entrance archway &amp; arrival plaza engineered for the 6-city Nestle Dancow roadshow.
           </p>
 
-          <div class="btn-row seq-in" style="--seq-delay: 260ms;">
+          <div class="btn-row seq-in" style="--seq-delay: 340ms;">
             <a class="btn btn-frame" href="#showcase">
               <span>VIEW PROJECTS</span>
               <span aria-hidden="true">&#8594;</span>
@@ -481,7 +483,7 @@
               <span class="chip-accent">2024 - 2025</span>
               <h3>Design Layout 3D &amp; Graphic Artist</h3>
               <p class="exp-org">Hartaka Indonesia</p>
-              <p>3D event venue concepts for Dancow Indonesia Cerdas (6 cities), Posko Mudik Sukun (Kudus 2025), and Pilihan Nikmat POSM specs.</p>
+              <p>3D event venue concepts for Dancow Indonesia Cerdas (6 cities), arena stage zoning, and Pilihan Nikmat POSM display specs.</p>
             </article>
             <article class="exp-card">
               <span class="chip-accent">2024 - 2025</span>
@@ -696,7 +698,7 @@
             </div>
             <ul class="ats-list">
               <li>Designed 3D venue layouts, entrance gates, arena stages, and partner zoning maps for <em>Dancow Indonesia Cerdas</em> across 6 cities.</li>
-              <li>Created 3D venue concept for <em>Posko Mudik Sukun</em> (Kudus, 2025) and centimeter orthographic SketchUp drawings for <em>Pilihan Nikmat</em> POSM stands.</li>
+              <li>Created 3-tier interior display renders and centimeter orthographic SketchUp shop drawings for <em>Pilihan Nikmat</em> POSM activations.</li>
             </ul>
           </div>
 
@@ -776,6 +778,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211m"></script>
+  <script src="assets/js/main.js?v=20261211n"></script>
 </body>
 </html>
