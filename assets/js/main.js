@@ -71,7 +71,7 @@
     reels: {
       kicker: '04 · Field Production & Live Event Reels (10 Items)',
       title: 'Multi-City Events, FOH & Commercial Production',
-      desc: 'All 9 event clips compressed for fast mobile playback alongside field photography from Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.',
+      desc: 'All 9 event clips encoded in mobile-compatible Baseline H.264 30fps alongside field photography from Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.',
       highlights: [
         'Djarum 76 Festival IAK: FOH show control desk, night stage rig, and Surabaya crowd',
         'Dancow Indonesia Cerdas: GOR Cipulir Jakarta, UPN Yogyakarta & arena parade',
@@ -127,7 +127,53 @@
     });
   }
 
-  /* Inline Multi-Tap Preview Switcher on Dashboard Cards */
+  /* Scroll Progress Bar */
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const updateScrollProgress = () => {
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+  };
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  /* Remotion-Style Scroll Reveal Observer */
+  const revealBlocks = document.querySelectorAll('.reveal-block');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealBlocks.forEach((el) => revealObs.observe(el));
+  } else {
+    revealBlocks.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* Interactive Pointer Tilt on Hero Portrait Frame */
+  const tiltFrame = document.getElementById('hero-tilt-frame');
+  if (tiltFrame && window.matchMedia('(pointer: fine)').matches) {
+    tiltFrame.addEventListener('mousemove', (e) => {
+      const rect = tiltFrame.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltFrame.style.setProperty('--tilt-y', (px * 6).toFixed(2) + 'deg');
+      tiltFrame.style.setProperty('--tilt-x', (-py * 6).toFixed(2) + 'deg');
+    });
+    tiltFrame.addEventListener('mouseleave', () => {
+      tiltFrame.style.setProperty('--tilt-y', '0deg');
+      tiltFrame.style.setProperty('--tilt-x', '0deg');
+    });
+  }
+
+  /* Inline Multi-Tap Image Switchers on Showcases 01, 02, 03 */
   document.querySelectorAll('.mini-tab[data-card]').forEach((tab) => {
     tab.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -142,8 +188,12 @@
       const imgEl = document.getElementById('card-img-' + cardKey);
       const labelEl = document.getElementById('card-label-' + cardKey);
       if (imgEl) {
-        imgEl.src = item.type === 'video' ? (item.poster || '') : item.src;
+        imgEl.style.opacity = '0.35';
+        imgEl.src = item.src;
         imgEl.alt = item.alt || item.label;
+        requestAnimationFrame(() => {
+          imgEl.style.opacity = '1';
+        });
       }
       if (labelEl) {
         labelEl.textContent = item.label + ' · ' + (idx + 1) + ' / ' + group.items.length;
@@ -155,7 +205,73 @@
     });
   });
 
-  /* Mobile Nav Sheet & Pop-Up History Integration */
+  /* Inline Live Video Switcher on Obsidian Cinema Theater (04 Reels) */
+  const dashVideo = document.getElementById('dashboard-reel-video');
+  const dashPlayToggle = document.getElementById('dashboard-reel-toggle');
+  const dashReelLabel = document.getElementById('card-label-reels');
+
+  const tryPlayVideo = (videoEl, onPlayState) => {
+    if (!videoEl) return;
+    videoEl.muted = true;
+    videoEl.defaultMuted = true;
+    videoEl.playsInline = true;
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          if (onPlayState) onPlayState(true);
+        })
+        .catch(() => {
+          if (onPlayState) onPlayState(false);
+        });
+    }
+  };
+
+  if (dashVideo && dashPlayToggle) {
+    tryPlayVideo(dashVideo, (playing) => {
+      dashPlayToggle.textContent = playing ? 'Pause Reel' : 'Play Reel';
+    });
+
+    dashPlayToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dashVideo.paused) {
+        tryPlayVideo(dashVideo, (ok) => {
+          dashPlayToggle.textContent = ok ? 'Pause Reel' : 'Play Reel';
+        });
+      } else {
+        dashVideo.pause();
+        dashPlayToggle.textContent = 'Play Reel';
+      }
+    });
+
+    document.querySelectorAll('.mini-tab-reel[data-reel-index]').forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(tab.getAttribute('data-reel-index') || 0);
+        const reelsGroup = SHOWCASES.reels;
+        const item = reelsGroup.items[idx];
+        if (!item || item.type !== 'video') return;
+
+        cardSelectedIndex.reels = idx;
+        dashVideo.pause();
+        dashVideo.poster = item.poster || '';
+        dashVideo.src = item.src;
+        dashVideo.load();
+        tryPlayVideo(dashVideo, (playing) => {
+          dashPlayToggle.textContent = playing ? 'Pause Reel' : 'Play Reel';
+        });
+
+        if (dashReelLabel) {
+          dashReelLabel.textContent = item.label + ' · ' + (idx + 1) + ' / ' + reelsGroup.items.length;
+        }
+        document.querySelectorAll('.mini-tab-reel').forEach((btn) => {
+          btn.classList.toggle('is-active', btn === tab);
+        });
+      });
+    });
+  }
+
+  /* Mobile Nav Sheet & Pop-Up History Back-Button Integration */
   const navSheet = document.getElementById('nav-sheet');
   const openNavBtn = document.getElementById('open-nav-sheet');
   const closeNavBtn = document.getElementById('close-nav-sheet');
@@ -169,6 +285,10 @@
   const viewerStage = document.getElementById('viewer-stage');
   const viewerImg = document.getElementById('viewer-img');
   const viewerVideo = document.getElementById('viewer-video');
+  const viewerVideoStatus = document.getElementById('viewer-video-status');
+  const viewerVideoActions = document.getElementById('viewer-video-actions');
+  const viewerPlayToggle = document.getElementById('viewer-play-toggle');
+  const viewerDirectLink = document.getElementById('viewer-direct-link');
   const viewerItemTitle = document.getElementById('viewer-item-title');
   const viewerCounter = document.getElementById('viewer-counter');
   const viewerPrev = document.getElementById('viewer-prev');
@@ -206,6 +326,7 @@
       if (viewerVideo) {
         viewerVideo.pause();
         viewerVideo.removeAttribute('src');
+        viewerVideo.load();
       }
       showcaseModal.hidden = true;
       if (activeTrigger) activeTrigger.focus();
@@ -241,13 +362,53 @@
     });
   }
 
-  /* Showcase Pop-Up Renderer (Horizontal-Only Thumb Scroll, NO Vertical Jump!) */
+  /* Bulletproof Showcase Video Events */
+  if (viewerVideo) {
+    viewerVideo.addEventListener('loadstart', () => {
+      if (!viewerVideo.hidden && viewerVideoStatus) {
+        viewerVideoStatus.textContent = 'Loading video...';
+        viewerVideoStatus.hidden = false;
+      }
+    });
+    viewerVideo.addEventListener('canplay', () => {
+      if (viewerVideoStatus) viewerVideoStatus.hidden = true;
+    });
+    viewerVideo.addEventListener('playing', () => {
+      if (viewerVideoStatus) viewerVideoStatus.hidden = true;
+      if (viewerPlayToggle) viewerPlayToggle.textContent = 'Pause Video';
+    });
+    viewerVideo.addEventListener('pause', () => {
+      if (viewerPlayToggle) viewerPlayToggle.textContent = 'Play Video';
+    });
+    viewerVideo.addEventListener('error', () => {
+      if (!viewerVideo.hidden && viewerVideoStatus) {
+        viewerVideoStatus.textContent = 'Stream error: tap Open MP4 File below';
+        viewerVideoStatus.hidden = false;
+      }
+    });
+  }
+
+  if (viewerPlayToggle && viewerVideo) {
+    viewerPlayToggle.addEventListener('click', () => {
+      if (viewerVideo.paused) {
+        tryPlayVideo(viewerVideo);
+      } else {
+        viewerVideo.pause();
+      }
+    });
+  }
+
+  /* Showcase Pop-Up Renderer (Horizontal-Only Thumb Scroll, Autoplay Video, Zero Jump) */
   const renderShowcaseItem = () => {
     const group = SHOWCASES[currentKey];
     if (!group || !group.items.length) return;
     const item = group.items[currentIndex];
 
-    if (viewerVideo) viewerVideo.pause();
+    if (viewerVideo) {
+      viewerVideo.pause();
+      viewerVideo.removeAttribute('src');
+      viewerVideo.load();
+    }
 
     if (item.type === 'video') {
       viewerImg.hidden = true;
@@ -256,9 +417,21 @@
       viewerVideo.src = item.src;
       viewerVideo.setAttribute('aria-label', item.alt || item.label);
       viewerVideo.load();
+
+      if (viewerVideoStatus) {
+        viewerVideoStatus.textContent = 'Loading video...';
+        viewerVideoStatus.hidden = false;
+      }
+      if (viewerVideoActions) viewerVideoActions.hidden = false;
+      if (viewerDirectLink) viewerDirectLink.href = item.src;
+
+      tryPlayVideo(viewerVideo, (playing) => {
+        if (viewerPlayToggle) viewerPlayToggle.textContent = playing ? 'Pause Video' : 'Play Video';
+      });
     } else {
       viewerVideo.hidden = true;
-      viewerVideo.removeAttribute('src');
+      if (viewerVideoStatus) viewerVideoStatus.hidden = true;
+      if (viewerVideoActions) viewerVideoActions.hidden = true;
       viewerImg.hidden = false;
       viewerImg.src = item.src;
       viewerImg.alt = item.alt || item.label;
@@ -333,12 +506,8 @@
     });
   });
 
-  document.querySelectorAll('.work-card').forEach((card) => {
-    const stage = card.querySelector('.work-stage');
-    const btn = card.querySelector('.open-showcase');
-    if (stage && btn) {
-      stage.addEventListener('click', () => openShowcase(btn.getAttribute('data-showcase'), btn));
-    }
+  document.querySelectorAll('.work-stage[data-showcase]').forEach((stage) => {
+    stage.addEventListener('click', () => openShowcase(stage.getAttribute('data-showcase'), stage));
   });
 
   if (viewerPrev && viewerNext) {
@@ -354,18 +523,24 @@
     });
   }
 
-  /* Touch Swipe Left/Right inside Showcase Viewer */
+  /* Touch Swipe Left/Right on Image Stage (Leaves Video Controls Untouched) */
   if (viewerStage) {
     let touchStartX = 0;
+    let touchStartY = 0;
     viewerStage.addEventListener('touchstart', (e) => {
-      if (e.changedTouches && e.changedTouches[0]) {
-        touchStartX = e.changedTouches[0].clientX;
+      if (e.target.closest('video, button') || !e.changedTouches || !e.changedTouches[0]) {
+        touchStartX = 0;
+        return;
       }
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
     }, { passive: true });
     viewerStage.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
+      if (!touchStartX || !e.changedTouches || !e.changedTouches[0]) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 45) {
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = 0;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         const len = SHOWCASES[currentKey].items.length;
         currentIndex = dx < 0 ? (currentIndex + 1) % len : (currentIndex - 1 + len) % len;
         renderShowcaseItem();
@@ -402,72 +577,74 @@
   const copyStatus = document.getElementById('copy-status');
   if (copyBtn && copyStatus) {
     copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.getAttribute('data-email') || '';
+      const email = copyBtn.getAttribute('data-email');
       try {
         await navigator.clipboard.writeText(email);
-        copyStatus.textContent = 'Copied ' + email + ' to clipboard.';
-      } catch (_err) {
-        copyStatus.textContent = 'Email: ' + email;
+        copyStatus.textContent = 'Copied to clipboard.';
+      } catch (_e) {
+        copyStatus.textContent = email;
       }
+      setTimeout(() => { copyStatus.textContent = ''; }, 3000);
     });
   }
 
-  /* Contact Form */
+  /* Contact Form Validation & Mailto Handoff */
   const contactForm = document.getElementById('contact-form');
-  const senderName = document.getElementById('sender-name');
-  const senderEmail = document.getElementById('sender-email');
-  const senderMsg = document.getElementById('sender-message');
-  const errName = document.getElementById('err-name');
-  const errEmail = document.getElementById('err-email');
-  const errMsg = document.getElementById('err-message');
-  const formFeedback = document.getElementById('form-feedback');
-
   if (contactForm) {
+    const nameInput = document.getElementById('sender-name');
+    const emailInput = document.getElementById('sender-email');
+    const msgInput = document.getElementById('sender-message');
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+    const errMsg = document.getElementById('err-message');
+    const feedback = document.getElementById('form-feedback');
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       errName.textContent = '';
       errEmail.textContent = '';
       errMsg.textContent = '';
-      formFeedback.textContent = '';
+      feedback.textContent = '';
 
-      const nameVal = senderName.value.trim();
-      const emailVal = senderEmail.value.trim();
-      const msgVal = senderMsg.value.trim();
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const msgVal = msgInput.value.trim();
       let valid = true;
 
-      if (!nameVal) {
+      if (nameVal.length < 2) {
         errName.textContent = 'Please enter your name.';
         valid = false;
       }
-      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
         errEmail.textContent = 'Please enter a valid email address.';
         valid = false;
       }
-      if (msgVal.length < 8) {
-        errMsg.textContent = 'Please write a short project brief (at least 8 characters).';
+      if (msgVal.length < 10) {
+        errMsg.textContent = 'Please add at least a brief sentence (10+ characters).';
         valid = false;
       }
-
       if (!valid) return;
 
-      const subject = encodeURIComponent('Portfolio Inquiry from ' + nameVal + ' (hekaall.my.id)');
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + nameVal);
       const body = encodeURIComponent('Name: ' + nameVal + '\nEmail: ' + emailVal + '\n\n' + msgVal);
+      feedback.textContent = 'Opening email draft to cemenkoi27@gmail.com...';
       window.location.href = 'mailto:cemenkoi27@gmail.com?subject=' + subject + '&body=' + body;
-      formFeedback.textContent = 'Opening your email app addressed to cemenkoi27@gmail.com.';
     });
   }
 
-  /* Keyboard Escape & Arrow Navigation */
+  /* Keyboard Shortcuts for Modals */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      hideAllPopups(false);
+      if ((showcaseModal && !showcaseModal.hidden) || (navSheet && !navSheet.hidden)) {
+        hideAllPopups(false);
+      }
     } else if (showcaseModal && !showcaseModal.hidden) {
       const len = SHOWCASES[currentKey].items.length;
-      if (e.key === 'ArrowLeft') {
-        currentIndex = (currentIndex - 1 + len) % len;
-        renderShowcaseItem();
-      } else if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight') {
         currentIndex = (currentIndex + 1) % len;
+        renderShowcaseItem();
+      } else if (e.key === 'ArrowLeft') {
+        currentIndex = (currentIndex - 1 + len) % len;
         renderShowcaseItem();
       }
     }

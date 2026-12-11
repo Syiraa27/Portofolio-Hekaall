@@ -3,43 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hekaall (M. Haeqal Haesyi) | 3D Designer &amp; Tech Builder</title>
-  <meta name="description" content="Portfolio of M. Haeqal Haesyi (Hekaall): 3D event layout design, national brand activations (Dancow, Djarum 76, Samsung Quest, Himbara), and digital products (Pevita Workspace &amp; Pevita Hub)." />
+  <title>Hekaall (M. Haeqal Haesyi) | 3D Event Designer &amp; Tech Builder</title>
+  <meta name="description" content="Portfolio of M. Haeqal Haesyi (Hekaall): 3D event spatial design, 6-city national activations (Dancow, Djarum 76, Samsung Quest, Himbara), and digital products (Pevita Workspace &amp; Pevita Hub)." />
   <link rel="canonical" href="https://hekaall.my.id/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hekaall.my.id/" />
-  <meta property="og:title" content="Hekaall | 3D Designer &amp; Tech Builder" />
+  <meta property="og:title" content="Hekaall | 3D Event Designer &amp; Tech Builder" />
   <meta property="og:description" content="3D event architecture, 6-city field production, and mobile utility apps for domestic and global users." />
   <meta property="og:image" content="https://hekaall.my.id/assets/images/projects/dancow-gate-front.jpg" />
-  <meta name="theme-color" content="#F4F6FA" />
+  <meta name="theme-color" content="#F6F7FB" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700' font-size='32'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700' font-size='32'%3EH%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211g" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211h" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Floating Pill Navigation -->
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Studio Top Header -->
   <header class="site-header">
     <div class="wrap">
-      <div class="nav-pill-bar">
+      <div class="nav-bar">
         <a class="brand-link" href="#top" aria-label="Hekaall home">
-          <span class="brand-badge" aria-hidden="true">H</span>
+          <span class="brand-mark" aria-hidden="true">H</span>
           <span class="brand-text">
             <strong>Hekaall</strong>
-            <small>3D &amp; Tech Builder</small>
+            <small>3D Layout &amp; Product Ops</small>
           </span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
           <a href="#work">Selected Work</a>
+          <a href="#about">Profile</a>
           <a href="#process">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -61,7 +65,7 @@
             </svg>
           </button>
 
-          <a class="btn btn-dark btn-nav" href="#contact">Let's Talk</a>
+          <a class="btn btn-dark btn-nav" href="#contact">Start Inquiry</a>
 
           <button
             type="button"
@@ -78,34 +82,49 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- Hero Choreography Section -->
     <section id="top" class="hero-section">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Hello, I'm Hekaall</p>
-            <h1 class="hero-title">
-              M. Haeqal Haesyi
-              <span class="hero-accent">3D Designer &amp; Tech Builder</span>
+            <p class="hero-kicker seq-in" style="--seq-delay: 0ms;">M. Haeqal Haesyi · Mojokerto, ID</p>
+            <h1 class="hero-title seq-in" style="--seq-delay: 70ms;">
+              3D Event Spatial
+              <span class="hero-title-accent">&amp; Digital Product Builder</span>
             </h1>
-            <p class="hero-lead">
-              I craft 3D event layouts, support multi-city national activations, and ship
-              mobile utility products served to customers across Indonesia and abroad.
+            <p class="hero-lead seq-in" style="--seq-delay: 140ms;">
+              From millimeter-clean SketchUp venue plans and 6-city festival production to
+              mobile utility apps sold across Indonesia and overseas.
             </p>
-            <div class="btn-row">
-              <a class="btn btn-dark" href="#work">
-                <span>View My Work</span>
-                <span aria-hidden="true">&#8599;</span>
-              </a>
+            <div class="btn-row seq-in" style="--seq-delay: 210ms;">
+              <a class="btn btn-dark" href="#work">Browse 4 Showcases</a>
               <a class="btn btn-soft" href="assets/docs/CV-Hekaall.pdf" target="_blank" rel="noopener">
-                Download CV (PDF)
+                Open CV (PDF)
               </a>
             </div>
+
+            <dl class="hero-stats seq-in" style="--seq-delay: 280ms;">
+              <div class="stat-cell">
+                <dt>Roadshow Reach</dt>
+                <dd>6 Cities</dd>
+              </div>
+              <div class="stat-cell">
+                <dt>3D &amp; POSM</dt>
+                <dd>12 Renders</dd>
+              </div>
+              <div class="stat-cell">
+                <dt>App Catalog</dt>
+                <dd>57+ Modules</dd>
+              </div>
+            </dl>
           </div>
 
-          <div class="hero-visual">
-            <div class="portrait-backdrop">
+          <div class="hero-stage seq-in" style="--seq-delay: 120ms;">
+            <div class="portrait-frame" id="hero-tilt-frame">
+              <div class="frame-ruler" aria-hidden="true">
+                <span>SCALE 1:100</span>
+                <span>HEKAALL STUDIO</span>
+              </div>
               <picture>
                 <source srcset="assets/images/hekaall-portrait.webp" type="image/webp" />
                 <img
@@ -117,318 +136,307 @@
                   fetchpriority="high"
                 />
               </picture>
-            </div>
-
-            <div class="float-stat float-stat-top">
-              <strong>6 Cities</strong>
-              <span>National Event Roadshows</span>
-            </div>
-
-            <div class="float-stat float-stat-bottom">
-              <strong>57+ Features</strong>
-              <span>Shipped in Pevita Workspace</span>
+              <div class="frame-caption">
+                <strong>Available for Projects</strong>
+                <span>3D Layouts · Field Ops · Web &amp; App Ops</span>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Real Brand & Activation Strip (Fact-grounded, no fake logos) -->
-        <div class="collab-strip">
-          <span class="collab-label">Delivered for &amp; alongside</span>
-          <ul class="collab-list">
-            <li>Dancow Indonesia Cerdas</li>
-            <li>Djarum 76 Festival IAK</li>
-            <li>Samsung Quest</li>
-            <li>Himbara Gala</li>
-            <li>Hartaka Indonesia</li>
-          </ul>
+      <!-- Continuous Real Activations Ticker -->
+      <div class="marquee-wrap" aria-label="Delivered brand activations">
+        <div class="marquee-track">
+          <span>Dancow Indonesia Cerdas · 6 Cities</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Djarum 76 Festival IAK · 6 Cities</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Samsung Quest (#GalaxyS25)</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Himbara Back to 80s Gala Dinner</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Posko Mudik Sukun · Kudus 2025</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Pevita Workspace &amp; Pevita Hub</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Hartaka Indonesia</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Dancow Indonesia Cerdas · 6 Cities</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Djarum 76 Festival IAK · 6 Cities</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Samsung Quest (#GalaxyS25)</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Himbara Back to 80s Gala Dinner</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Posko Mudik Sukun · Kudus 2025</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Pevita Workspace &amp; Pevita Hub</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Hartaka Indonesia</span>
+          <span class="sep" aria-hidden="true">/</span>
         </div>
       </div>
     </section>
 
-    <!-- About & Key Facts -->
-    <section id="about" class="section-block">
-      <div class="wrap">
-        <div class="about-card">
-          <div class="about-left">
-            <p class="eyebrow">About Me</p>
-            <h2>Turning spatial concepts and product ideas into live execution</h2>
-            <div class="metrics-strip">
-              <div class="metric-box">
-                <strong>6 Cities</strong>
-                <span>Roadshow Activations</span>
-              </div>
-              <div class="metric-box">
-                <strong>12 Renders</strong>
-                <span>3D &amp; POSM Specs</span>
-              </div>
-              <div class="metric-box">
-                <strong>14 Screens</strong>
-                <span>Workspace &amp; Hub</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-right">
-            <p>
-              Based in Mojokerto, East Java, and graduated from UIN SATU Tulungagung, I work
-              across two worlds that strengthen each other: 3D spatial visualization for large
-              public events and hands-on digital product operations.
-            </p>
-            <p>
-              Whether mapping an arena layout in SketchUp before load-in or running Pevita
-              Workspace and Pevita Hub through AI-assisted builds, custom domains, Cloudflare
-              endpoints, and bilingual user support, I focus on results that actually work on
-              real screens and live stages.
-            </p>
-            <a class="btn btn-soft" href="#process">Explore Experience</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What I Do (4 Soft Bento Service Cards) -->
-    <section id="services" class="section-block">
-      <div class="wrap">
-        <div class="section-header-center">
-          <p class="eyebrow">What I Do</p>
-          <h2>Capabilities &amp; Focus</h2>
-        </div>
-
-        <div class="bento-4">
-          <article class="service-card">
-            <span class="svc-icon svc-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.8" />
-                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.8" />
-              </svg>
-            </span>
-            <h3>3D Event Layout</h3>
-            <p>Entrance gates, indoor stages, booth zoning, and centimeter fabrication specs in SketchUp.</p>
-          </article>
-
-          <article class="service-card">
-            <span class="svc-icon svc-teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.8" />
-                <path d="M10.5 18h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg>
-            </span>
-            <h3>Vibe Coding &amp; Apps</h3>
-            <p>Building mobile utilities, UI flows, HTML/CSS sites, and product updates via AI workflows.</p>
-          </article>
-
-          <article class="service-card">
-            <span class="svc-icon svc-indigo" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
-                <path d="M3.5 12h17M12 3a13 13 0 010 18M12 3a13 13 0 000 18" stroke="currentColor" stroke-width="1.6" />
-              </svg>
-            </span>
-            <h3>Domains &amp; Endpoints</h3>
-            <p>Managing DNS records, Cloudflare Workers, GitHub hosting, and routine server uptime.</p>
-          </article>
-
-          <article class="service-card">
-            <span class="svc-icon svc-amber" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 6.5h16v10H8l-4 3V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <h3>Field Ops &amp; Support</h3>
-            <p>On-site event logistics (FOH/stage) plus bilingual ID/EN onboarding for global clients.</p>
-          </article>
-        </div>
-
-        <!-- Tools Strip -->
-        <div class="tools-wrap">
-          <p class="eyebrow">Tools &amp; Stack I Work With</p>
-          <div class="tools-pills">
-            <span class="tool-chip">SketchUp 3D</span>
-            <span class="tool-chip">3D Rendering</span>
-            <span class="tool-chip">Cloudflare Workers</span>
-            <span class="tool-chip">GitHub Pages</span>
-            <span class="tool-chip">HTML &amp; CSS</span>
-            <span class="tool-chip">AI-Assisted Coding</span>
-            <span class="tool-chip">HTML Invoicing</span>
-            <span class="tool-chip">Bilingual ID / EN</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work: Interactive Multi-Tap Dashboard Cards + Rich Pop-Up Viewers -->
+    <!-- Selected Work: Varied Asymmetric Rhythm (Hero 3D Row + Dual Mobile App Split + Live Obsidian Cinema Stage) -->
     <section id="work" class="section-block">
       <div class="wrap">
-        <div class="section-header-split">
+        <div class="section-head reveal-block">
           <div>
-            <p class="eyebrow">Featured Projects</p>
-            <h2>Selected Work</h2>
+            <p class="eyebrow">Portfolio Archives</p>
+            <h2>Selected Work &amp; Live Media</h2>
           </div>
           <p class="section-sub">
-            Tap the mini preview tabs inside any card to switch screens right here, or open
-            the pop-up to browse every asset and play event videos.
+            Tap any inline tab to inspect angles and app screens directly on the page, or open the pop-up gallery for full resolution and video playback.
           </p>
         </div>
 
-        <div class="work-grid">
-          <!-- Card 01: 3D Design (Interactive multi-preview on card + 13-item Pop-Up) -->
-          <article class="work-card" data-showcase="spatial">
-            <div class="work-stage">
-              <img
-                id="card-img-spatial"
-                src="assets/images/projects/dancow-gate-front.jpg"
-                alt="3D render of Dancow Indonesia Cerdas open-book entrance gate"
-                loading="lazy"
-              />
-              <span class="stage-pill" id="card-label-spatial">Gate Front · 1 / 13</span>
+        <!-- 01. Feature Full-Width Architectural 3D Showcase -->
+        <article class="feature-showcase reveal-block" data-showcase="spatial">
+          <div class="feature-stage work-stage" data-showcase="spatial">
+            <img
+              id="card-img-spatial"
+              src="assets/images/projects/dancow-gate-front.jpg"
+              alt="3D render of Dancow Indonesia Cerdas open-book entrance gate"
+              width="1200"
+              height="675"
+              loading="lazy"
+            />
+            <span class="stage-pill" id="card-label-spatial">Gate Front · 1 / 13</span>
+          </div>
+
+          <div class="feature-meta">
+            <div class="meta-top">
+              <span class="spec-tag">01 · 3D Spatial &amp; POSM</span>
+              <span class="count-tag">13 Visuals</span>
             </div>
+            <h3>3D Event Layouts, Stages &amp; Technical Specs</h3>
+            <p>
+              Complete spatial design packages for Nestle Dancow Indonesia Cerdas across 6 cities
+              and Pilihan Nikmat 3-tier POSM displays, including SketchUp centimeter fabrication drawings
+              and merchandise mockups.
+            </p>
 
             <div class="inline-switcher" role="group" aria-label="Quick switch 3D Design previews">
-              <button type="button" class="mini-tab is-active" data-card="spatial" data-index="0">Gate</button>
-              <button type="button" class="mini-tab" data-card="spatial" data-index="2">Stage</button>
-              <button type="button" class="mini-tab" data-card="spatial" data-index="3">Booths</button>
-              <button type="button" class="mini-tab" data-card="spatial" data-index="7">Zoning</button>
+              <button type="button" class="mini-tab is-active" data-card="spatial" data-index="0">Gate Front</button>
+              <button type="button" class="mini-tab" data-card="spatial" data-index="2">Arena Stage</button>
+              <button type="button" class="mini-tab" data-card="spatial" data-index="3">Facade Booths</button>
+              <button type="button" class="mini-tab" data-card="spatial" data-index="7">Zoning Plan</button>
               <button type="button" class="mini-tab" data-card="spatial" data-index="10">Display 3D</button>
               <button type="button" class="mini-tab" data-card="spatial" data-index="11">Spec cm</button>
             </div>
 
-            <div class="work-body">
-              <div class="work-head">
-                <h3>3D Event &amp; Spatial Design</h3>
-                <span class="work-badge">13 Visuals</span>
+            <div class="feature-actions">
+              <button type="button" class="btn btn-dark open-showcase" data-showcase="spatial">
+                Inspect All 13 Renders
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 & 03. Separated Dual App Showcases (Pevita Workspace & Pevita Hub) -->
+        <div class="dual-showcase-grid">
+          <!-- 02: Pevita Workspace -->
+          <article class="product-card reveal-block" data-showcase="workspace">
+            <div class="product-stage work-stage work-stage-phone" data-showcase="workspace">
+              <div class="phone-bezel">
+                <img
+                  id="card-img-workspace"
+                  src="assets/images/pevita-workspace/02-main-menu.jpg"
+                  alt="Pevita Workspace main menu dashboard UI"
+                  width="507"
+                  height="1080"
+                  loading="lazy"
+                />
               </div>
+              <span class="stage-pill" id="card-label-workspace">02 Main Menu · 2 / 9</span>
+            </div>
+
+            <div class="product-body">
+              <div class="meta-top">
+                <span class="spec-tag">02 · Consumer Mobile Product</span>
+                <span class="count-tag">9 Screens</span>
+              </div>
+              <h3>Pevita Workspace</h3>
               <p>
-                Venue layouts, entrance gates, indoor stages, merchandise mockups, and centimeter
-                SketchUp elevation specs for Dancow (6 cities) and Pilihan Nikmat POSM.
+                Android game-boost &amp; utility product built through AI-assisted workflows and
+                sold to domestic and international customers. Handles 57+ feature catalog, 309+ skin
+                unlocks, city save archive, HTML invoicing, and bilingual ID/EN onboarding.
               </p>
-              <button type="button" class="btn btn-dark work-open-btn open-showcase" data-showcase="spatial">
-                <span>Open All 13 in Pop-Up</span>
-                <span aria-hidden="true">&#8599;</span>
+
+              <div class="inline-switcher" role="group" aria-label="Quick switch Pevita Workspace screens">
+                <button type="button" class="mini-tab" data-card="workspace" data-index="0">Broadcast</button>
+                <button type="button" class="mini-tab is-active" data-card="workspace" data-index="1">Main Menu</button>
+                <button type="button" class="mini-tab" data-card="workspace" data-index="2">Catalog 57+</button>
+                <button type="button" class="mini-tab" data-card="workspace" data-index="3">Skins</button>
+                <button type="button" class="mini-tab" data-card="workspace" data-index="6">Multi-Cloud</button>
+                <button type="button" class="mini-tab" data-card="workspace" data-index="8">Perks</button>
+              </div>
+
+              <button type="button" class="btn btn-dark btn-full open-showcase" data-showcase="workspace">
+                Open All 9 Workspace Screens
               </button>
             </div>
           </article>
 
-          <!-- Card 02: Pevita Workspace (Separated - Interactive multi-screen tap on card + 9-screen Pop-Up) -->
-          <article class="work-card" data-showcase="workspace">
-            <div class="work-stage work-stage-phone">
-              <img
-                id="card-img-workspace"
-                src="assets/images/pevita-workspace/02-main-menu.jpg"
-                alt="Pevita Workspace main menu dashboard UI"
-                loading="lazy"
-              />
-              <span class="stage-pill" id="card-label-workspace">Main Menu · 2 / 9</span>
-            </div>
-
-            <div class="inline-switcher" role="group" aria-label="Quick switch Pevita Workspace screens">
-              <button type="button" class="mini-tab" data-card="workspace" data-index="0">Broadcast</button>
-              <button type="button" class="mini-tab is-active" data-card="workspace" data-index="1">Main Menu</button>
-              <button type="button" class="mini-tab" data-card="workspace" data-index="2">Catalog 57+</button>
-              <button type="button" class="mini-tab" data-card="workspace" data-index="3">Skins</button>
-              <button type="button" class="mini-tab" data-card="workspace" data-index="6">Multi-Cloud</button>
-              <button type="button" class="mini-tab" data-card="workspace" data-index="8">Perks</button>
-            </div>
-
-            <div class="work-body">
-              <div class="work-head">
-                <h3>Pevita Workspace</h3>
-                <span class="work-badge">9 App Screens</span>
+          <!-- 03: Pevita Hub -->
+          <article class="product-card reveal-block" data-showcase="hub">
+            <div class="product-stage work-stage work-stage-phone" data-showcase="hub">
+              <div class="phone-bezel">
+                <img
+                  id="card-img-hub"
+                  src="assets/images/pevita-hub/01-licenses.jpg"
+                  alt="Pevita Hub license management console UI"
+                  width="507"
+                  height="1080"
+                  loading="lazy"
+                />
               </div>
-              <p>
-                Shipped Android game-boost &amp; utility product for Indonesian and overseas buyers:
-                57+ feature catalog, 309+ skin unlocks, save archive, and custom HTML invoices.
-              </p>
-              <button type="button" class="btn btn-dark work-open-btn open-showcase" data-showcase="workspace">
-                <span>Inspect All 9 Screens</span>
-                <span aria-hidden="true">&#8599;</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Card 03: Pevita Hub (Separated - Interactive multi-screen tap on card + 5-screen Pop-Up) -->
-          <article class="work-card" data-showcase="hub">
-            <div class="work-stage work-stage-phone">
-              <img
-                id="card-img-hub"
-                src="assets/images/pevita-hub/01-licenses.jpg"
-                alt="Pevita Hub license management workspace UI"
-                loading="lazy"
-              />
-              <span class="stage-pill" id="card-label-hub">Licenses · 1 / 5</span>
+              <span class="stage-pill" id="card-label-hub">01 Licenses · 1 / 5</span>
             </div>
 
-            <div class="inline-switcher" role="group" aria-label="Quick switch Pevita Hub screens">
-              <button type="button" class="mini-tab is-active" data-card="hub" data-index="0">Licenses</button>
-              <button type="button" class="mini-tab" data-card="hub" data-index="1">Raw Editor</button>
-              <button type="button" class="mini-tab" data-card="hub" data-index="2">Controls</button>
-              <button type="button" class="mini-tab" data-card="hub" data-index="3">Live Traffic</button>
-              <button type="button" class="mini-tab" data-card="hub" data-index="4">Alerts</button>
-            </div>
-
-            <div class="work-body">
-              <div class="work-head">
-                <h3>Pevita Hub (Explicator Hub)</h3>
-                <span class="work-badge">5 Admin Screens</span>
+            <div class="product-body">
+              <div class="meta-top">
+                <span class="spec-tag">03 · Admin &amp; Server Console</span>
+                <span class="count-tag">5 Screens</span>
               </div>
+              <h3>Pevita Hub (Explicator Hub)</h3>
               <p>
-                Separate mobile admin console to register license keys and buyer EXIDs, sync raw
-                configs, broadcast maintenance notices, and track Cloudflare server telemetry.
+                Dedicated companion admin console for managing buyer licenses and EXIDs, raw key
+                config editing synced to hosted endpoints, remote maintenance mode toggles, and live
+                Cloudflare / GitHub latency and login alert monitoring.
               </p>
-              <button type="button" class="btn btn-dark work-open-btn open-showcase" data-showcase="hub">
-                <span>Inspect All 5 Screens</span>
-                <span aria-hidden="true">&#8599;</span>
-              </button>
-            </div>
-          </article>
 
-          <!-- Card 04: Field Production & 9 Video Reels -->
-          <article class="work-card" data-showcase="reels">
-            <div class="work-stage">
-              <img
-                id="card-img-reels"
-                src="assets/images/field/djarum76-foh-poster.jpg"
-                alt="FOH production control desk and live Djarum 76 stage in Surabaya"
-                loading="lazy"
-                class="img-foh"
-              />
-              <span class="stage-pill" id="card-label-reels">76 FOH Desk · 1 / 10</span>
-            </div>
-
-            <div class="inline-switcher" role="group" aria-label="Quick switch Field Event previews">
-              <button type="button" class="mini-tab is-active" data-card="reels" data-index="0">76 FOH</button>
-              <button type="button" class="mini-tab" data-card="reels" data-index="1">76 Crowd</button>
-              <button type="button" class="mini-tab" data-card="reels" data-index="5">Dancow Yogya</button>
-              <button type="button" class="mini-tab" data-card="reels" data-index="7">Samsung BTS</button>
-              <button type="button" class="mini-tab" data-card="reels" data-index="8">Himbara Gala</button>
-            </div>
-
-            <div class="work-body">
-              <div class="work-head">
-                <h3>Field Production &amp; Live Reels</h3>
-                <span class="work-badge">9 Videos + Stills</span>
+              <div class="inline-switcher" role="group" aria-label="Quick switch Pevita Hub screens">
+                <button type="button" class="mini-tab is-active" data-card="hub" data-index="0">Licenses</button>
+                <button type="button" class="mini-tab" data-card="hub" data-index="1">Raw Editor</button>
+                <button type="button" class="mini-tab" data-card="hub" data-index="2">Controls</button>
+                <button type="button" class="mini-tab" data-card="hub" data-index="3">Live Traffic</button>
+                <button type="button" class="mini-tab" data-card="hub" data-index="4">Alerts</button>
               </div>
-              <p>
-                On-site logistics and show control support across Djarum 76 Festival IAK (6 cities),
-                Dancow Indonesia Cerdas, Samsung Quest (#GalaxyS25), and Himbara Gala Dinner.
-              </p>
-              <button type="button" class="btn btn-dark work-open-btn open-showcase" data-showcase="reels">
-                <span>Watch All 9 Reels</span>
-                <span aria-hidden="true">&#8599;</span>
+
+              <button type="button" class="btn btn-dark btn-full open-showcase" data-showcase="hub">
+                Open All 5 Hub Admin Screens
               </button>
             </div>
           </article>
         </div>
+
+        <!-- 04. Live Obsidian Cinema Theater (Real Playable Video Preview Right On Page + 10-Item Pop-Up) -->
+        <article class="cinema-theater reveal-block" data-showcase="reels">
+          <div class="cinema-stage-wrap">
+            <div class="cinema-video-box">
+              <video
+                id="dashboard-reel-video"
+                src="assets/videos/djarum76-foh.mp4"
+                poster="assets/images/field/djarum76-foh-poster.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Festival 76 Surabaya FOH desk and live stage reel"
+              ></video>
+              <button type="button" id="dashboard-reel-toggle" class="cinema-play-pill" aria-label="Pause reel preview">
+                Pause Reel
+              </button>
+              <span class="stage-pill" id="card-label-reels">76 FOH Desk · 1 / 10</span>
+            </div>
+          </div>
+
+          <div class="cinema-meta">
+            <div class="meta-top">
+              <span class="spec-tag spec-tag-dark">04 · Field Production &amp; Live Reels</span>
+              <span class="count-tag count-tag-dark">9 Videos + Stills</span>
+            </div>
+            <h3>Multi-City Roadshows, FOH &amp; Commercial Shoots</h3>
+            <p>
+              Hands-on field logistics, manpower coordination, and FOH stage operations supporting
+              Djarum 76 Festival Indonesia Adalah Kita (6 cities), Dancow Indonesia Cerdas (6 cities),
+              Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.
+            </p>
+
+            <div class="inline-switcher inline-switcher-dark" role="group" aria-label="Switch live reel preview">
+              <button type="button" class="mini-tab mini-tab-reel is-active" data-reel-index="0">76 FOH</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="1">76 Crowd</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="2">76 Stage Rig</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="4">Dancow Jakarta</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="5">Dancow Yogya</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="7">Samsung BTS</button>
+              <button type="button" class="mini-tab mini-tab-reel" data-reel-index="8">Himbara Gala</button>
+            </div>
+
+            <div class="cinema-actions">
+              <button type="button" class="btn btn-light open-showcase" data-showcase="reels">
+                Open Full 10-Clip Gallery
+              </button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Experience, Process & References -->
+    <!-- Editorial About & Capability Matrix (Breaking Grid Rhythm) -->
+    <section id="about" class="section-block section-tinted">
+      <div class="wrap">
+        <div class="editorial-split reveal-block">
+          <div class="editorial-left">
+            <p class="eyebrow">Profile &amp; Discipline</p>
+            <h2>Bridging physical stage architecture with live software operations</h2>
+            <p class="editorial-lead">
+              Graduated from UIN SATU Tulungagung and based in Mojokerto, East Java. I combine
+              SketchUp event architecture and on-site logistics with practical digital product
+              delivery built via AI-assisted workflows.
+            </p>
+
+            <div class="capability-rows">
+              <div class="cap-row">
+                <strong>3D Spatial &amp; Technical CAD</strong>
+                <span>Venue zoning, entrance gates, stages, POSM stands, centimeter fabrication specs</span>
+              </div>
+              <div class="cap-row">
+                <strong>Web &amp; Utility App Delivery</strong>
+                <span>HTML/CSS architecture, UI state polish, AI-assisted feature iteration</span>
+              </div>
+              <div class="cap-row">
+                <strong>Endpoints &amp; Uptime Ops</strong>
+                <span>Custom domain DNS, Cloudflare Workers routing, GitHub Pages, maintenance toggles</span>
+              </div>
+              <div class="cap-row">
+                <strong>Field Logistics &amp; Bilingual Care</strong>
+                <span>Multi-city roadshow support and responsive ID/EN customer onboarding</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="editorial-photo-card">
+            <img
+              src="assets/images/hekaall-footer.jpg"
+              alt="Hekaall on location during outdoor event field production"
+              width="449"
+              height="499"
+              loading="lazy"
+            />
+            <div class="photo-meta">
+              <strong>On-Site &amp; Remote Ready</strong>
+              <span>@Hartaka_Indonesia · @jalanjalanheppiii76</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Record & Process (Interactive Tabs + Ledger List) -->
     <section id="process" class="section-block">
       <div class="wrap">
-        <div class="section-header-split">
+        <div class="section-head reveal-block">
           <div>
-            <p class="eyebrow">Experience &amp; Workflow</p>
-            <h2>Track Record &amp; Process</h2>
+            <p class="eyebrow">Track Record &amp; Process</p>
+            <h2>Experience &amp; Delivery Flow</h2>
           </div>
+
           <div class="tab-pill-group" role="tablist" aria-label="Switch between Experience and Process">
             <button type="button" role="tab" id="tab-cv" aria-selected="true" aria-controls="panel-cv" class="tab-pill is-active">
               Experience &amp; Edu
@@ -439,72 +447,92 @@
           </div>
         </div>
 
-        <div id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" class="timeline-grid">
-          <article class="step-card">
-            <span class="step-tag">2025 - 2026</span>
-            <h3>Digital Product Builder &amp; Ops</h3>
-            <p class="step-org">Pevita Workspace &amp; Pevita Hub</p>
+        <div id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" class="ledger-list reveal-block">
+          <div class="ledger-row">
+            <span class="ledger-period">2025 - 2026</span>
+            <div class="ledger-title">
+              <h3>Digital Product Builder &amp; Ops</h3>
+              <span>Pevita Workspace &amp; Pevita Hub</span>
+            </div>
             <p>
-              Built and sold a game utility &amp; boost app to Indonesian and overseas buyers;
-              managed custom domains, endpoints, release updates, HTML invoicing, and bilingual support.
+              Shipped and sold a mobile game utility &amp; boost app to Indonesian and overseas
+              buyers; handled custom domains, Cloudflare endpoints, HTML invoicing, and bilingual support.
             </p>
-          </article>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">2024 - 2025</span>
-            <h3>Design Layout 3D &amp; Graphic Artist</h3>
-            <p class="step-org">Hartaka Indonesia</p>
+          <div class="ledger-row">
+            <span class="ledger-period">2024 - 2025</span>
+            <div class="ledger-title">
+              <h3>Design Layout 3D &amp; Graphic Artist</h3>
+              <span>Hartaka Indonesia</span>
+            </div>
             <p>
-              Created 3D venue concepts for Dancow Indonesia Cerdas (6 cities), Posko Mudik Sukun
-              (Kudus, 2025), and POSM technical elevation drawings measured in centimeters.
+              Designed 3D event venues for Dancow Indonesia Cerdas (6 cities), Posko Mudik Sukun
+              (Kudus, 2025), and centimeter-accurate POSM display elevation drawings.
             </p>
-          </article>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">2024 - 2025</span>
-            <h3>PIC Logistic &amp; Field Operations</h3>
-            <p class="step-org">Hartaka Indonesia · Brand Activations</p>
+          <div class="ledger-row">
+            <span class="ledger-period">2024 - 2025</span>
+            <div class="ledger-title">
+              <h3>PIC Logistic &amp; Field Operations</h3>
+              <span>Hartaka Indonesia · Brand Activations</span>
+            </div>
             <p>
-              Manpower and logistics across Festival 76 IAK (6 cities), Dancow (6 cities),
-              Samsung Quest (2 cities), Himbara Back to 80s Gala Dinner, and Surabaya EO.
+              Coordinated manpower and production logistics for Festival 76 IAK (6 cities), Dancow
+              (6 cities), Samsung Quest (#GalaxyS25), Himbara Back to 80s Gala Dinner, and Surabaya EO.
             </p>
-          </article>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">2019 - 2024</span>
-            <h3>Education &amp; CV References</h3>
-            <p class="step-org">UIN SATU Tulungagung</p>
+          <div class="ledger-row">
+            <span class="ledger-period">2019 - 2024</span>
+            <div class="ledger-title">
+              <h3>Education &amp; CV References</h3>
+              <span>UIN SATU Tulungagung</span>
+            </div>
             <p>
               Bimbingan Konseling Islam (2019-2024), MAN 1 Jombang (2016-2019), MTsN Tambakberas
-              (2013-2016). References: @Hartaka_Indonesia &amp; @jalanjalanheppiii76.
+              (2013-2016). Field references: @Hartaka_Indonesia &amp; @jalanjalanheppiii76.
             </p>
-          </article>
+          </div>
         </div>
 
-        <div id="panel-process" role="tabpanel" aria-labelledby="tab-process" class="timeline-grid" hidden>
-          <article class="step-card">
-            <span class="step-tag">01 · Discover</span>
-            <h3>Brief &amp; Constraints</h3>
-            <p>Reviewing event venue dimensions, brand guidelines, or real user needs before designing.</p>
-          </article>
+        <div id="panel-process" role="tabpanel" aria-labelledby="tab-process" class="ledger-list" hidden>
+          <div class="ledger-row">
+            <span class="ledger-period">Step 01</span>
+            <div class="ledger-title">
+              <h3>Brief &amp; Constraints</h3>
+              <span>Discover</span>
+            </div>
+            <p>Reviewing event venue measurements, brand guidelines, or buyer utility needs before sketching.</p>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">02 · Structure</span>
-            <h3>Spatial Zoning / UI Flow</h3>
-            <p>Planning crowd flow for physical venues or clear screen hierarchy for mobile apps.</p>
-          </article>
+          <div class="ledger-row">
+            <span class="ledger-period">Step 02</span>
+            <div class="ledger-title">
+              <h3>Zoning &amp; UI Architecture</h3>
+              <span>Structure</span>
+            </div>
+            <p>Mapping crowd circulation in 3D venues or defining fast mobile screens for app workflows.</p>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">03 · Build</span>
-            <h3>3D Modelling &amp; Vibe Coding</h3>
-            <p>Modeling stages and specs in SketchUp or shipping app features via AI-assisted workflows.</p>
-          </article>
+          <div class="ledger-row">
+            <span class="ledger-period">Step 03</span>
+            <div class="ledger-title">
+              <h3>3D Modeling &amp; AI Build</h3>
+              <span>Execute</span>
+            </div>
+            <p>Modeling stages and centimeter specs in SketchUp or iterating apps and web builds cleanly.</p>
+          </div>
 
-          <article class="step-card">
-            <span class="step-tag">04 · Deliver</span>
-            <h3>Endpoints, Support &amp; Field Setup</h3>
-            <p>Maintaining Cloudflare/GitHub endpoints and bilingual support, or leading on-site load-in.</p>
-          </article>
+          <div class="ledger-row">
+            <span class="ledger-period">Step 04</span>
+            <div class="ledger-title">
+              <h3>Endpoints, Support &amp; Load-In</h3>
+              <span>Deliver</span>
+            </div>
+            <p>Maintaining Cloudflare/GitHub uptime and bilingual support, or managing on-site stage setup.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -512,13 +540,13 @@
     <!-- Contact Section -->
     <section id="contact" class="section-block">
       <div class="wrap">
-        <div class="contact-shell">
+        <div class="contact-shell reveal-block">
           <div class="contact-info">
-            <p class="eyebrow">Let's Connect</p>
-            <h2>Have a project in mind? Let's create something together.</h2>
+            <p class="eyebrow">Direct Contact</p>
+            <h2>Have an event layout, web build, or product brief?</h2>
             <p class="contact-sub">
-              Available for 3D event layout design, field production logistics, responsive HTML/CSS
-              web builds, and digital product collaborations.
+              Reach out for 3D exhibition/stage modeling, roadshow production support, or responsive
+              web and mobile utility collaborations.
             </p>
 
             <div class="contact-items">
@@ -541,7 +569,7 @@
               </div>
 
               <div class="contact-row">
-                <span class="contact-k">Location</span>
+                <span class="contact-k">Base</span>
                 <span>Kepuhanyar, Mojoanyar, Mojokerto, East Java, Indonesia</span>
               </div>
             </div>
@@ -567,10 +595,7 @@
               <span class="field-error" id="err-message" aria-live="polite"></span>
             </div>
 
-            <button type="submit" class="btn btn-dark btn-full">
-              <span>Send Message</span>
-              <span aria-hidden="true">&#8599;</span>
-            </button>
+            <button type="submit" class="btn btn-dark btn-full">Send Brief via Email</button>
             <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -585,7 +610,7 @@
     </div>
   </footer>
 
-  <!-- Mobile Nav Bottom Sheet -->
+  <!-- Mobile Nav Sheet -->
   <div id="nav-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="nav-sheet-title" hidden>
     <div class="sheet-panel sheet-panel-nav">
       <div class="sheet-sticky-head">
@@ -597,16 +622,15 @@
       </div>
       <nav class="sheet-nav-links" aria-label="Mobile menu">
         <a href="#top">Home</a>
-        <a href="#about">About &amp; Metrics</a>
-        <a href="#services">Services &amp; Tools</a>
-        <a href="#work">Selected Work (4 Showcases)</a>
-        <a href="#process">Experience &amp; Process</a>
+        <a href="#work">Selected Work &amp; Live Media</a>
+        <a href="#about">Profile &amp; Capabilities</a>
+        <a href="#process">Experience &amp; Workflow</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </div>
 
-  <!-- Showcase Pop-Up Viewer (Fixed Sticky Header, Horizontal-Only Thumb Scroll, Swipe & Android Back Support) -->
+  <!-- Showcase Pop-Up Viewer (Auto-Playing Bulletproof Video Player, Horizontal-Only Thumb Scroll, Swipe & Android Back) -->
   <div id="showcase-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="showcase-title" hidden>
     <div id="showcase-panel" class="sheet-panel sheet-panel-wide">
       <div class="sheet-sticky-head">
@@ -621,7 +645,8 @@
         <div class="showcase-viewer">
           <div id="viewer-stage" class="viewer-stage">
             <img id="viewer-img" src="" alt="" hidden />
-            <video id="viewer-video" controls muted loop playsinline preload="metadata" hidden></video>
+            <video id="viewer-video" controls muted loop playsinline preload="auto" hidden></video>
+            <div id="viewer-video-status" class="viewer-video-status" hidden>Loading video...</div>
           </div>
 
           <div class="viewer-bar">
@@ -631,6 +656,11 @@
               <span id="viewer-counter">1 / 1</span>
             </div>
             <button type="button" id="viewer-next" class="btn btn-soft btn-sm">Next</button>
+          </div>
+
+          <div id="viewer-video-actions" class="viewer-video-actions" hidden>
+            <button type="button" id="viewer-play-toggle" class="mini-tab is-active">Play / Pause</button>
+            <a id="viewer-direct-link" class="mini-tab link-pill" href="#" target="_blank" rel="noopener">Open MP4 File</a>
           </div>
 
           <div id="viewer-thumbs" class="viewer-thumbs" role="group" aria-label="Select item in showcase"></div>
@@ -644,6 +674,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211g"></script>
+  <script src="assets/js/main.js?v=20261211h"></script>
 </body>
 </html>
