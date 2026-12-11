@@ -302,15 +302,127 @@ export const SHOWCASES = {
   }
 };
 
-export const RECEIPT_ITEMS = [
-  { qty: '1×', name: 'Dancow Indonesia Cerdas', meta: '3D Layouts & Field PIC', result: '6 CITIES' },
-  { qty: '1×', name: 'Djarum 76 Festival IAK', meta: 'Logistics & FOH Support', result: '6 CITIES' },
-  { qty: '1×', name: 'Pevita Workspace App', meta: 'Mobile Utility & Billing', result: '57+ MODULES' },
-  { qty: '1×', name: 'Pevita Hub Console', meta: 'License, Server Logic & Ping', result: 'LIVE OPS' },
-  { qty: '1×', name: 'Explicator Web (Team)', meta: 'ex-tools & ex-panel Web Suite', result: 'TEAM WEB' },
-  { qty: '1×', name: 'Samsung Quest #GalaxyS25', meta: 'Commercial Shoot PIC', result: '2 CITIES' },
-  { qty: '1×', name: 'Pilihan Nikmat POSM', meta: '3-Tier Display & cm Specs', result: 'SHOP READY' },
-  { qty: '1×', name: 'Himbara Back to 80s Gala', meta: 'BRI, Mandiri & BNI Stage', result: 'DELIVERED' }
+export const CERTIFICATES = [
+  {
+    id: 'bnn',
+    num: '01',
+    shortLabel: { en: 'BNN PPM', id: 'BNN PPM' },
+    title: {
+      en: 'BNN Kab. Trenggalek (PPM)',
+      id: 'Piagam BNN Kab. Trenggalek (PPM)'
+    },
+    subtitle: {
+      en: 'Student Professional Practice · BNNK Trenggalek',
+      id: 'Praktik Profesi Mahasiswa · BNNK Trenggalek'
+    },
+    issuer: 'BNN Kabupaten Trenggalek',
+    date: { en: 'Oct 2022', id: 'Okt 2022' },
+    badge: { en: 'PPM · BNNK', id: 'PPM · BNNK' },
+    desc: {
+      en: 'Awarded for completing Praktik Profesi Mahasiswa (PPM) at BNN Kabupaten Trenggalek (5 Sep – 14 Oct 2022), No. PG/45/X/KA/PC.00/2022/BNNK.',
+      id: 'Piagam penghargaan atas pelaksanaan Praktik Profesi Mahasiswa (PPM) di Satker BNN Kabupaten Trenggalek (5 Sep – 14 Okt 2022), No. PG/45/X/KA/PC.00/2022/BNNK.'
+    },
+    src: 'assets/images/certificates/01-bnn-trenggalek.jpg',
+    alt: 'Piagam Penghargaan Praktik Profesi Mahasiswa BNN Kabupaten Trenggalek atas nama M. Haeqal Haesyi',
+    portrait: false
+  },
+  {
+    id: 'microexpression',
+    num: '02',
+    shortLabel: { en: 'Microexpression', id: 'Microexpression' },
+    title: {
+      en: 'Workshop Microexpression',
+      id: 'Workshop Microexpression'
+    },
+    subtitle: {
+      en: 'Lie Detection Using Microexpression · HMPS BKI',
+      id: 'Lie Detection Using Microexpression · HMPS BKI'
+    },
+    issuer: 'HMPS BKI · UIN SATU Tulungagung',
+    date: { en: 'Jul 2022', id: 'Jul 2022' },
+    badge: { en: 'WORKSHOP', id: 'WORKSHOP' },
+    desc: {
+      en: 'Participant certificate for the Microexpression Workshop themed "Lie Detection Using Microexpression" organized by HMPS BKI UIN SATU Tulungagung on 13 July 2022.',
+      id: 'Sertifikat peserta Workshop Microexpression bertema "Lie Detection Using Microexpression" yang diselenggarakan HMPS BKI UIN SATU Tulungagung pada 13 Juli 2022.'
+    },
+    src: 'assets/images/certificates/02-workshop-microexpression.jpg',
+    alt: 'Sertifikat Workshop Microexpression HMPS BKI UIN SATU Tulungagung atas nama Muhammad Haeqal Haesyi',
+    portrait: false
+  },
+  {
+    id: 'kkn',
+    num: '03',
+    shortLabel: { en: 'KKN Grade A', id: 'KKN Nilai A' },
+    title: {
+      en: 'KKN Wave 2 · Grade A',
+      id: 'Sertifikat KKN Gel. 2 · Nilai A'
+    },
+    subtitle: {
+      en: 'Community Service Program · LP2M UIN SATU',
+      id: 'Kuliah Kerja Nyata · LP2M UIN SATU'
+    },
+    issuer: 'LP2M UIN SATU Tulungagung',
+    date: { en: 'Sep 2022', id: 'Sep 2022' },
+    badge: { en: 'GRADE A', id: 'NILAI A' },
+    desc: {
+      en: 'Completed Kuliah Kerja Nyata (KKN) Wave 2 Academic Year 2022/2023 (July – August 2022) with Grade A, issued by LP2M UIN Sayyid Ali Rahmatullah Tulungagung.',
+      id: 'Menyelesaikan Kuliah Kerja Nyata (KKN) Gelombang 2 Tahun Akademik 2022/2023 (Juli – Agustus 2022) dengan predikat Nilai A dari LP2M UIN Sayyid Ali Rahmatullah Tulungagung.'
+    },
+    src: 'assets/images/certificates/03-kkn-uin-satu.jpg',
+    alt: 'Sertifikat KKN Gelombang 2 Nilai A LP2M UIN SATU Tulungagung atas nama Mohammad Haeqal Haesyi',
+    portrait: false
+  },
+  {
+    id: 'sk-hmj-bki',
+    num: '04',
+    shortLabel: { en: 'SK HMJ BKI', id: 'SK HMJ BKI' },
+    title: {
+      en: 'HMJ BKI Committee Decree (Infokom)',
+      id: 'SK Pengurus HMJ BKI (Infokom)'
+    },
+    subtitle: {
+      en: 'Information & Communication · Decree No. 79/2021',
+      id: 'Bidang Informasi & Komunikasi · SK No. 79/2021'
+    },
+    issuer: 'Dekan FUAD · IAIN / UIN SATU Tulungagung',
+    date: { en: 'Feb 2021', id: 'Feb 2021' },
+    badge: { en: '5-PAGE PDF', id: 'PDF 5 HAL' },
+    desc: {
+      en: 'Dean Decree No. 79 of 2021 appointing M. Haeqal Haesyi as Member of the Information & Communication Division (Infokom), HMJ BKI Period 2021 (listed on Page 4 of the full decree).',
+      id: 'Keputusan Dekan FUAD No. 79 Tahun 2021 yang menetapkan M. Haeqal Haesyi sebagai Anggota Bidang Informasi dan Komunikasi (Infokom) HMJ BKI Periode 2021 (tercantum di Halaman 4 dokumen lengkap).'
+    },
+    src: 'assets/images/certificates/04-sk-hmj-bki-2021-p1.jpg',
+    alt: 'Halaman 1 SK Dekan FUAD IAIN Tulungagung Nomor 79 Tahun 2021 tentang Pengurus HMJ BKI Periode 2021',
+    portrait: true,
+    fullPdf: 'assets/docs/SK-Kepengurusan-HMJ-BKI-2021.pdf',
+    fullPdfLabel: {
+      en: 'Open Full SK (5-Page PDF) ↗',
+      id: 'Buka SK Lengkap (PDF 5 Hal.) ↗'
+    }
+  },
+  {
+    id: 'banpt',
+    num: '05',
+    shortLabel: { en: 'BAN-PT', id: 'BAN-PT' },
+    title: {
+      en: 'BAN-PT Program Accreditation',
+      id: 'Akreditasi Prodi BAN-PT'
+    },
+    subtitle: {
+      en: 'S1 Bimbingan Konseling Islam · UIN SATU',
+      id: 'S1 Bimbingan Konseling Islam · UIN SATU'
+    },
+    issuer: 'BAN-PT (SK No. 4165/SK/BAN-PT/Ak.KP/S/V/2024)',
+    date: { en: 'May 2024', id: 'Mei 2024' },
+    badge: { en: 'BAIK SEKALI', id: 'BAIK SEKALI' },
+    desc: {
+      en: 'Official BAN-PT accreditation certificate awarding "Baik Sekali" accreditation to the Bachelor Program in Bimbingan Konseling Islam, UIN SATU Tulungagung.',
+      id: 'Sertifikat akreditasi resmi BAN-PT dengan peringkat "Baik Sekali" untuk Program Studi Sarjana Bimbingan Konseling Islam, UIN SATU Tulungagung.'
+    },
+    src: 'assets/images/certificates/05-akreditasi-banpt.jpg',
+    alt: 'Sertifikat Akreditasi BAN-PT Baik Sekali Program Studi S1 Bimbingan Konseling Islam UIN SATU Tulungagung',
+    portrait: false
+  }
 ];
 
 export const SKILL_CARDS = [

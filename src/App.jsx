@@ -4,17 +4,25 @@ import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import SkillsDeck from './components/SkillsDeck.jsx';
 import WorkShowcase from './components/WorkShowcase.jsx';
-import ReceiptsSection from './components/ReceiptsSection.jsx';
+import CertificatesSection from './components/CertificatesSection.jsx';
 import AboutAndServices from './components/AboutAndServices.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
+import CertificatesDetailView from './components/CertificatesDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
 import { SHOWCASES } from './data/portfolioData.js';
 
-const getProjectFromHash = () => {
+const getViewFromHash = () => {
   const hash = window.location.hash || '';
-  const m = hash.match(/^#project\/([a-z]+)$/);
-  return m && SHOWCASES[m[1]] ? m[1] : null;
+  const mProj = hash.match(/^#project\/([a-z]+)$/);
+  if (mProj && SHOWCASES[mProj[1]]) {
+    return { type: 'project', key: mProj[1] };
+  }
+  const mCert = hash.match(/^#view\/certificates(?:\/(\d+))?$/);
+  if (mCert) {
+    return { type: 'certificates', index: mCert[1] ? Number(mCert[1]) : 0 };
+  }
+  return null;
 };
 
 export default function App() {
@@ -36,7 +44,7 @@ export default function App() {
     }
   });
 
-  const [activeProject, setActiveProject] = useState(() => getProjectFromHash());
+  const [activeView, setActiveView] = useState(() => getViewFromHash());
   const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
@@ -57,7 +65,7 @@ export default function App() {
 
   useEffect(() => {
     const syncHash = () => {
-      setActiveProject(getProjectFromHash());
+      setActiveView(getViewFromHash());
     };
     window.addEventListener('hashchange', syncHash);
     window.addEventListener('popstate', syncHash);
@@ -72,25 +80,35 @@ export default function App() {
     if (window.location.hash !== `#project/${projectKey}`) {
       window.location.hash = `#project/${projectKey}`;
     } else {
-      setActiveProject(projectKey);
+      setActiveView({ type: 'project', key: projectKey });
     }
   }, []);
 
-  const backToWork = useCallback(() => {
-    setActiveProject(null);
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', '#work');
+  const openCertificatesTab = useCallback((certIndex = 0) => {
+    const targetHash = `#view/certificates/${certIndex}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
     } else {
-      window.location.hash = '#work';
+      setActiveView({ type: 'certificates', index: certIndex });
+    }
+  }, []);
+
+  const backToHomeSection = useCallback((sectionId) => {
+    setActiveView(null);
+    const hash = `#${sectionId}`;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', hash);
+    } else {
+      window.location.hash = hash;
     }
     requestAnimationFrame(() => {
-      const workEl = document.getElementById('work');
-      if (workEl) workEl.scrollIntoView({ behavior: 'auto' });
+      const target = document.getElementById(sectionId);
+      if (target) target.scrollIntoView({ behavior: 'auto' });
     });
   }, []);
 
   const handleNavigateSection = useCallback((href) => {
-    setActiveProject(null);
+    setActiveView(null);
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, '', href);
     } else {
@@ -123,13 +141,21 @@ export default function App() {
 
       <main id="main-content">
         <AnimatePresence mode="wait">
-          {activeProject ? (
+          {activeView?.type === 'project' ? (
             <ProjectDetailView
-              key={`project-${activeProject}`}
-              projectKey={activeProject}
+              key={`project-${activeView.key}`}
+              projectKey={activeView.key}
               lang={lang}
               onSelectProject={openProjectTab}
-              onBack={backToWork}
+              onBack={() => backToHomeSection('work')}
+            />
+          ) : activeView?.type === 'certificates' ? (
+            <CertificatesDetailView
+              key={`certificates-${activeView.index}`}
+              lang={lang}
+              initialIndex={activeView.index}
+              onSelectProject={openProjectTab}
+              onBack={() => backToHomeSection('certificates')}
             />
           ) : (
             <div key="home-main">
@@ -139,7 +165,11 @@ export default function App() {
 
               <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
 
-              <ReceiptsSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+              <CertificatesSection
+                lang={lang}
+                onOpenCertificates={openCertificatesTab}
+                onOpenCv={() => setCvOpen(true)}
+              />
 
               <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
 

@@ -38,7 +38,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
   const navItems = [
     { href: '#services', label: lang === 'id' ? 'Keahlian' : 'Skills' },
     { href: '#work', label: lang === 'id' ? 'Karya' : 'Work' },
-    { href: '#receipts', label: lang === 'id' ? 'Bukti' : 'Receipts' },
+    { href: '#certificates', label: lang === 'id' ? 'Sertifikat' : 'Certificates' },
     { href: '#contact', label: lang === 'id' ? 'Kontak' : 'Contact' }
   ];
 
