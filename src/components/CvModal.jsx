@@ -126,7 +126,7 @@ export default function CvModal({ open, lang, onClose }) {
                 <ul className="ats-list">
                   <li><strong>3D &amp; Visual Design:</strong> 3D Event Layout Design (SketchUp), 3D &amp; 2D Visualization, POSM Display Specs (cm), Venue Zoning</li>
                   <li><strong>Digital Product &amp; Web:</strong> Mobile Utility UI Flows, Responsive HTML/CSS &amp; React, AI-Assisted Building, Custom HTML Invoicing</li>
-                  <li><strong>Domain &amp; Operations:</strong> Custom Domain &amp; DNS Setup, Cloudflare &amp; GitHub Endpoints, Release Maintenance, Uptime Monitoring</li>
+                  <li><strong>Server &amp; Operations:</strong> Server-Side Logic Building, Custom Domain Setup, Release Maintenance, Server Uptime Monitoring</li>
                   <li><strong>Field &amp; Communication:</strong> Multi-City Event Logistics &amp; Manpower (PIC), Bilingual Client Support (ID/EN), Leadership, Public Speaking, Ms. Word</li>
                 </ul>
               </section>
@@ -140,9 +140,9 @@ export default function CvModal({ open, lang, onClose }) {
                   </div>
                   <ul className="ats-list">
                     <li>Built, packaged, and sold <em>Pevita Workspace</em> (game utility &amp; boost app with 57+ modules, skin, decoration, and item collections, local save database, and custom HTML invoicing) to buyers in Indonesia and abroad.</li>
-                    <li>Built <em>Pevita Hub (Explicator Hub)</em> mobile admin console to manage buyer license keys/EXIDs, sync remote configs, push maintenance broadcasts, and monitor Cloudflare &amp; GitHub latency.</li>
+                    <li>Built <em>Pevita Hub (Explicator Hub)</em> mobile admin access app to manage buyer license keys/EXIDs, sync server logic configs, push maintenance broadcasts, and monitor server latency.</li>
                     <li>Collaborated with the team on <em>Explicator Web</em> (<code>ex-tools.explicator.web.id</code> &amp; <code>ex-panel.explicator.web.id</code>), a browser-based game utility workspace, release changelog, and admin account provisioning portal.</li>
-                    <li>Configured custom domains and DNS records (including <code>hekaall.my.id</code> on GitHub Pages with HTTPS), endpoints, routine updates, and bilingual (ID/EN) troubleshooting.</li>
+                    <li>Handled server-side logic setup, custom domain deployment (including <code>hekaall.my.id</code> with HTTPS), routine updates, and bilingual (ID/EN) troubleshooting.</li>
                   </ul>
                 </div>
 

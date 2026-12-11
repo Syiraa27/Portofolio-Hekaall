@@ -86,7 +86,7 @@ export const SHOWCASES = {
     meta: {
       client: 'Independent Commercial Product (ID & Global Buyers)',
       role: { en: 'Product Builder, UI/UX & Bilingual Support', id: 'Product Builder, UI/UX & Support ID/EN' },
-      deliverables: { en: 'Mobile App UI, 57+ Modules, HTML Invoicing, DNS', id: 'UI Aplikasi Mobile, 57+ Modul, Invoice HTML, DNS' },
+      deliverables: { en: 'Mobile App UI, 57+ Modules, HTML Invoicing, Server Logic', id: 'UI Aplikasi Mobile, 57+ Modul, Invoice HTML, Logic Server' },
       year: '2025 – 2026'
     },
     story: {
@@ -120,7 +120,7 @@ export const SHOWCASES = {
       { type: 'image', label: '04 Unlock Skin', src: 'assets/images/pevita-workspace/04-unlock-skin.jpg', alt: 'Skin selection library screen inside Pevita Workspace' },
       { type: 'image', label: '05 Database', src: 'assets/images/pevita-workspace/05-database.jpg', alt: 'Saved city database profiles and backup manager' },
       { type: 'image', label: '06 Customers', src: 'assets/images/pevita-workspace/06-customers.jpg', alt: 'Customer accounts manager screen' },
-      { type: 'image', label: '07 Multi-Cloud', src: 'assets/images/pevita-workspace/07-multi-cloud.jpg', alt: 'Multi-cloud stack overview listing Cloudflare, Vercel, Exabytes, and GitHub' },
+      { type: 'image', label: '07 Server Stack', src: 'assets/images/pevita-workspace/07-multi-cloud.jpg', alt: 'Server logic and hosting infrastructure overview inside Pevita Workspace' },
       { type: 'image', label: '08 Credentials', src: 'assets/images/pevita-workspace/08-credentials.jpg', alt: 'Account credentials and digital QR card view' },
       { type: 'image', label: '09 Perks Buffs', src: 'assets/images/pevita-workspace/09-perks-buffs.jpg', alt: 'Perks, buffs, and event token preset controls' }
     ]
@@ -167,8 +167,8 @@ export const SHOWCASES = {
       id: 'Akses admin terpisah untuk registrasi lisensi & EXID pembeli, sinkronisasi config, fitur maintenance, broadcast, serta cek latensi server.'
     },
     modalDesc: {
-      en: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency.',
-      id: 'Aplikasi konsol admin terpisah untuk mengelola lisensi pembeli, mengedit konfigurasi key langsung, mengirim broadcast maintenance, serta memantau latensi.'
+      en: 'Separate mobile admin application built to manage licenses, edit server logic & key configs, push maintenance broadcasts, and check server latency.',
+      id: 'Aplikasi akses admin terpisah untuk mengelola lisensi pembeli, mengatur pembuatan logic di server, mengirim broadcast maintenance, serta memantau latensi server.'
     },
     portrait: true,
     accent: 'coral',
@@ -178,7 +178,7 @@ export const SHOWCASES = {
       { type: 'image', label: '01 Licenses', src: 'assets/images/pevita-hub/01-licenses.jpg', alt: 'Explicator Hub license counters and registration form' },
       { type: 'image', label: '02 Raw Editor', src: 'assets/images/pevita-hub/02-editor.jpg', alt: 'Direct logic script and license key raw editor' },
       { type: 'image', label: '03 Controls', src: 'assets/images/pevita-hub/03-controls.jpg', alt: 'Remote maintenance mode toggle and broadcast editor' },
-      { type: 'image', label: '04 Live Traffic', src: 'assets/images/pevita-hub/04-traffic.jpg', alt: 'Server latency monitor and Cloudflare live telemetry panel' },
+      { type: 'image', label: '04 Live Traffic', src: 'assets/images/pevita-hub/04-traffic.jpg', alt: 'Server latency monitor and live traffic telemetry panel' },
       { type: 'image', label: '05 Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Device notification and login monitor feed' }
     ]
   },
@@ -306,7 +306,7 @@ export const RECEIPT_ITEMS = [
   { qty: '1×', name: 'Dancow Indonesia Cerdas', meta: '3D Layouts & Field PIC', result: '6 CITIES' },
   { qty: '1×', name: 'Djarum 76 Festival IAK', meta: 'Logistics & FOH Support', result: '6 CITIES' },
   { qty: '1×', name: 'Pevita Workspace App', meta: 'Mobile Utility & Billing', result: '57+ MODULES' },
-  { qty: '1×', name: 'Pevita Hub Console', meta: 'License, DNS & Telemetry', result: 'LIVE OPS' },
+  { qty: '1×', name: 'Pevita Hub Console', meta: 'License, Server Logic & Ping', result: 'LIVE OPS' },
   { qty: '1×', name: 'Explicator Web (Team)', meta: 'ex-tools & ex-panel Web Suite', result: 'TEAM WEB' },
   { qty: '1×', name: 'Samsung Quest #GalaxyS25', meta: 'Commercial Shoot PIC', result: '2 CITIES' },
   { qty: '1×', name: 'Pilihan Nikmat POSM', meta: '3-Tier Display & cm Specs', result: 'SHOP READY' },
@@ -364,13 +364,13 @@ export const SKILL_CARDS = [
     theme: 'midnight',
     projectKey: 'hub',
     kicker: { en: 'LIVE OPERATIONS', id: 'OPERASIONAL LIVE' },
-    titleMain: { en: 'Cloud &', id: 'Server &' },
+    titleMain: { en: 'Server Logic &', id: 'Logic Server &' },
     titleItalic: { en: 'Admin Access', id: 'Akses Admin' },
     desc: {
-      en: 'Custom domain DNS & SSL routing, Cloudflare gateway latency checks, buyer EXID licensing, and remote broadcasts.',
-      id: 'Setup domain DNS & SSL, monitor latensi Cloudflare, registrasi lisensi EXID pembeli, dan broadcast maintenance.'
+      en: 'Building server-side logic, monitoring server latency, registering buyer EXID licenses, and pushing maintenance broadcasts.',
+      id: 'Pembuatan logic di server, pantau latensi server, registrasi lisensi EXID pembeli, dan broadcast maintenance.'
     },
-    tags: 'CLOUDFLARE · DNS SSL · EXID KEYS',
+    tags: 'SERVER LOGIC · ADMIN ACCESS · EXID KEYS',
     image: 'assets/images/pevita-hub/04-traffic.jpg',
     portrait: true
   },
