@@ -73,7 +73,7 @@ export default function ReceiptsSection({ lang, onOpenCv }) {
 
           <div className="receipt-total">
             <span>{lang === 'id' ? 'TOTAL ARSIP TERVERIFIKASI' : 'VERIFIED ARCHIVE TOTAL'}</span>
-            <strong>04 SUITES · 48 ASSETS</strong>
+            <strong>05 SUITES · 53 ASSETS</strong>
           </div>
           <p className="receipt-foot-note">
             REF: @HARTAKA_INDONESIA · @JALANJALANHEPPIII76

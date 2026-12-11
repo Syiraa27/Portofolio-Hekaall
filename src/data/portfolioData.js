@@ -182,13 +182,69 @@ export const SHOWCASES = {
       { type: 'image', label: '05 Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Device notification and login monitor feed' }
     ]
   },
+  explicator: {
+    id: 'explicator',
+    caseNumber: '04',
+    category: 'Team Web Platform',
+    categoryId: 'Platform Web Tim',
+    filterGroup: 'apps',
+    kicker: '04 · Team Web Platform',
+    titleLines: {
+      en: ['Explicator', 'Web'],
+      id: ['Explicator', 'Web']
+    },
+    title: {
+      en: 'Explicator Web (Team Project)',
+      id: 'Explicator Web (Proyek Tim)'
+    },
+    tagline: {
+      en: { prefix: 'A team-built browser workspace and admin portal bringing game-utility tools straight to the', italic: 'web.' },
+      id: { prefix: 'Platform web kolaborasi tim yang membawa tool utilitas game dan panel akun langsung ke', italic: 'browser.' }
+    },
+    meta: {
+      client: 'Explicator Team (ex-tools & ex-panel.explicator.web.id)',
+      role: { en: 'Team Product Contributor, Web Flows & Operations', id: 'Kontributor Tim Produk, Alur Web & Operasional' },
+      deliverables: { en: 'Member Gateway, Web Dashboard, Changelog, Admin Panel', id: 'Gateway Login, Dashboard Web, Changelog, Panel Admin' },
+      year: '2025 – 2026'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'THE BRIEF', text: 'Alongside the mobile workspace, our team needed a browser-based platform so members could access game utilities from any device without installing an APK.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Collaborated with the team to ship two web apps under explicator.web.id: ex-tools (membership login gateway, modular game-utility dashboard, and versioned release notes) and ex-panel (account KPIs and quick account provisioning).' },
+        { num: '03', label: 'THE RESULT', text: 'A unified team web suite running v0.27.5 with live member utilities, structured changelogs, and streamlined admin account creation supporting active users.' }
+      ],
+      id: [
+        { num: '01', label: 'BRIEF PROYEK', text: 'Selain versi aplikasi mobile, tim kami membutuhkan platform berbasis web agar pengguna bisa mengakses utilitas game dari perangkat apa saja tanpa perlu instalasi APK.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Berkolaborasi bersama tim menghadirkan dua layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel (KPI akun & pembuatan akun cepat).' },
+        { num: '03', label: 'HASIL', text: 'Suite web tim versi v0.27.5 yang rapi dengan utilitas aktif, timeline pembaruan terstruktur, serta panel provisioning akun admin yang mempercepat operasional harian.' }
+      ]
+    },
+    cardDesc: {
+      en: 'Collaborative team web platform (ex-tools & ex-panel.explicator.web.id) featuring a membership gateway, modular game-utility dashboard, release changelog, and admin account panel.',
+      id: 'Platform web kolaborasi tim (ex-tools & ex-panel.explicator.web.id) berisi gateway member, dashboard utilitas game modular, changelog rilis, dan panel akun admin.'
+    },
+    modalDesc: {
+      en: 'Team-built web version of our game-utility ecosystem split across a member workspace (ex-tools) and an admin provisioning console (ex-panel).',
+      id: 'Versi web kolaborasi tim dari ekosistem utilitas game kami yang terbagi menjadi workspace member (ex-tools) dan panel admin (ex-panel).'
+    },
+    portrait: true,
+    accent: 'lime',
+    countLabel: { en: '4 web screens', id: '4 layar web' },
+    defaultIndex: 1,
+    items: [
+      { type: 'image', label: '01 Access Gateway', src: 'assets/images/explicator-web/01-gateway.jpg', alt: 'Explicator Web membership access sign-in gateway at ex-tools.explicator.web.id' },
+      { type: 'image', label: '02 Web Dashboard', src: 'assets/images/explicator-web/02-dashboard.jpg', alt: 'Explicator Tools web dashboard listing modular game utilities and account status' },
+      { type: 'image', label: '03 Release Updates', src: 'assets/images/explicator-web/03-updates.jpg', alt: 'Explicator Web in-app changelog timeline showing v0.27.5 and v0.27.4 releases' },
+      { type: 'image', label: '04 Admin Panel', src: 'assets/images/explicator-web/04-admin-panel.jpg', alt: 'Explicator Admin Panel at ex-panel.explicator.web.id with account metrics and generator form' }
+    ]
+  },
   reels: {
     id: 'reels',
-    caseNumber: '04',
+    caseNumber: '05',
     category: 'Field Production',
     categoryId: 'Produksi Lapangan',
     filterGroup: 'reels',
-    kicker: '04 · Live Field Reels',
+    kicker: '05 · Live Field Reels',
     titleLines: {
       en: ['Field', 'Production'],
       id: ['Produksi', 'Lapangan']
@@ -251,6 +307,7 @@ export const RECEIPT_ITEMS = [
   { qty: '1×', name: 'Djarum 76 Festival IAK', meta: 'Logistics & FOH Support', result: '6 CITIES' },
   { qty: '1×', name: 'Pevita Workspace App', meta: 'Mobile Utility & Billing', result: '57+ MODULES' },
   { qty: '1×', name: 'Pevita Hub Console', meta: 'License, DNS & Telemetry', result: 'LIVE OPS' },
+  { qty: '1×', name: 'Explicator Web (Team)', meta: 'ex-tools & ex-panel Web Suite', result: 'TEAM WEB' },
   { qty: '1×', name: 'Samsung Quest #GalaxyS25', meta: 'Commercial Shoot PIC', result: '2 CITIES' },
   { qty: '1×', name: 'Pilihan Nikmat POSM', meta: '3-Tier Display & cm Specs', result: 'SHOP READY' },
   { qty: '1×', name: 'Himbara Back to 80s Gala', meta: 'BRI, Mandiri & BNI Stage', result: 'DELIVERED' }
@@ -335,16 +392,16 @@ export const SKILL_CARDS = [
   {
     num: '06',
     theme: 'lime',
-    projectKey: 'workspace',
-    kicker: { en: 'BILINGUAL ID / EN', id: 'DWIBAHASA ID / EN' },
+    projectKey: 'explicator',
+    kicker: { en: 'TEAM WEB & BILINGUAL CARE', id: 'WEB TIM & LAYANAN ID/EN' },
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },
     titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
     desc: {
-      en: 'Responsive HTML5, CSS3, and React interfaces paired with bilingual ID/EN onboarding, briefing, and customer care.',
-      id: 'Antarmuka responsif HTML5, CSS3, dan React disertai onboarding pelanggan ID/EN, briefing tim, dan dokumentasi.'
+      en: 'Collaborative browser utilities (Explicator Web), responsive React & HTML/CSS interfaces, and bilingual ID/EN support.',
+      id: 'Platform utilitas web kolaborasi tim (Explicator Web), antarmuka React & HTML/CSS responsif, serta support ID/EN.'
     },
-    tags: 'REACT · HTML/CSS · ID/EN SUPPORT',
-    image: 'assets/images/pevita-workspace/07-multi-cloud.jpg',
+    tags: 'EXPLICATOR WEB · REACT · ID/EN',
+    image: 'assets/images/explicator-web/02-dashboard.jpg',
     portrait: true
   }
 ];
@@ -352,11 +409,11 @@ export const SKILL_CARDS = [
 export const TIMELINE = [
   {
     year: '2025 - 2026',
-    role: 'Digital Product Builder & Ops',
-    org: 'Pevita Workspace & Pevita Hub',
+    role: 'Digital Product Builder & Team Ops',
+    org: 'Pevita Suite & Explicator Web (Team)',
     desc: {
-      en: 'Built and sold mobile utility suite to Indonesian and international buyers; managed domains (hekaall.my.id), Cloudflare endpoints, release updates, HTML invoicing, and bilingual ID/EN support.',
-      id: 'Membangun dan memasarkan aplikasi utilitas mobile ke pelanggan Indonesia & luar negeri; mengelola domain (hekaall.my.id), endpoint Cloudflare, rilis update, invoice HTML, dan dukungan ID/EN.'
+      en: 'Built and sold Pevita Workspace & Pevita Hub globally, and collaborated with the team on Explicator Web (ex-tools & ex-panel.explicator.web.id) for browser-based game utilities, account provisioning, domains, Cloudflare endpoints, and bilingual ID/EN support.',
+      id: 'Membangun dan memasarkan Pevita Workspace & Pevita Hub ke klien Indonesia/luar negeri, serta berkolaborasi tim membangun Explicator Web (ex-tools & ex-panel.explicator.web.id) untuk utilitas game berbasis web, panel akun, domain, Cloudflare, dan support ID/EN.'
     }
   },
   {

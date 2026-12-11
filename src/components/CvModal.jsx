@@ -135,12 +135,13 @@ export default function CvModal({ open, lang, onClose }) {
                 <h4>Work &amp; Recent Project Experience</h4>
                 <div className="ats-entry">
                   <div className="ats-entry-head">
-                    <strong>Independent Digital Product Builder &amp; Tech Ops · Pevita Workspace &amp; Pevita Hub</strong>
+                    <strong>Digital Product Builder &amp; Team Contributor · Pevita Suite &amp; Explicator Web</strong>
                     <span>2025 - 2026</span>
                   </div>
                   <ul className="ats-list">
                     <li>Built, packaged, and sold <em>Pevita Workspace</em> (game utility &amp; boost app with 57+ modules, 309+ skin unlocks, local save database, and custom HTML invoicing) to buyers in Indonesia and abroad.</li>
                     <li>Built <em>Pevita Hub (Explicator Hub)</em> mobile admin console to manage buyer license keys/EXIDs, sync remote configs, push maintenance broadcasts, and monitor Cloudflare &amp; GitHub latency.</li>
+                    <li>Collaborated with the team on <em>Explicator Web</em> (<code>ex-tools.explicator.web.id</code> &amp; <code>ex-panel.explicator.web.id</code>), a browser-based game utility workspace, release changelog, and admin account provisioning portal.</li>
                     <li>Configured custom domains and DNS records (including <code>hekaall.my.id</code> on GitHub Pages with HTTPS), endpoints, routine updates, and bilingual (ID/EN) troubleshooting.</li>
                   </ul>
                 </div>

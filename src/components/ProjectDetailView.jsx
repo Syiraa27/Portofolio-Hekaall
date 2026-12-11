@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 
-const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'reels'];
+const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
 export default function ProjectDetailView({ projectKey, lang, onSelectProject, onBack }) {
   const suite = SHOWCASES[projectKey];
@@ -333,7 +333,15 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 >
                   <span>0{idx + 1}</span>
                   <span>
-                    {key === 'spatial' ? '3D' : key === 'workspace' ? 'Workspace' : key === 'hub' ? 'Hub' : 'Reels'}
+                    {key === 'spatial'
+                      ? '3D'
+                      : key === 'workspace'
+                        ? 'Workspace'
+                        : key === 'hub'
+                          ? 'Hub'
+                          : key === 'explicator'
+                            ? 'Web'
+                            : 'Reels'}
                   </span>
                 </button>
               ))}

@@ -6,7 +6,8 @@ const SUITE_META = [
   { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
   { id: 'workspace', sticker: 'MOBILE APP', stickerTone: 'coral', year: '2025 – 2026', tilt: 1.4 },
   { id: 'hub', sticker: 'ADMIN HUB', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
-  { id: 'reels', sticker: 'LIVE REELS', stickerTone: 'coral', year: '2024 – 2025', tilt: 1.2 }
+  { id: 'explicator', sticker: 'TEAM WEB', stickerTone: 'lime', year: '2025 – 2026', tilt: 1.2 },
+  { id: 'reels', sticker: 'LIVE REELS', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
 ];
 
 export default function WorkShowcase({ lang, onOpenProject }) {
@@ -14,9 +15,9 @@ export default function WorkShowcase({ lang, onOpenProject }) {
   const videoRef = useRef(null);
 
   const filters = [
-    { id: 'all', label: lang === 'id' ? 'Semua' : 'All (4)' },
+    { id: 'all', label: lang === 'id' ? 'Semua (5)' : 'All (5)' },
     { id: 'spatial', label: '3D Spatial' },
-    { id: 'apps', label: lang === 'id' ? 'Aplikasi' : 'Apps (2)' },
+    { id: 'apps', label: lang === 'id' ? 'App & Web (3)' : 'Apps & Web (3)' },
     { id: 'reels', label: 'Reels' }
   ];
 
@@ -52,7 +53,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
       <div className="wrap">
         <div className="work-band-head">
           <div>
-            <span className="midnight-mono">2024 – 2026 · 04 SEPARATED PROJECTS</span>
+            <span className="midnight-mono">2024 – 2026 · 05 SEPARATED PROJECTS</span>
             <h2 className="midnight-h2">
               {lang === 'id' ? (
                 <>
