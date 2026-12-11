@@ -69,7 +69,7 @@
       ]
     },
     reels: {
-      kicker: '04 · Field Production & Live Event Reels (9 Clips + Stills)',
+      kicker: '04 · Field Production & Live Event Reels (10 Items)',
       title: 'Multi-City Events, FOH & Commercial Production',
       desc: 'All 9 event clips compressed for fast mobile playback alongside field photography from Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.',
       highlights: [
@@ -93,51 +93,80 @@
     }
   };
 
+  const cardSelectedIndex = { spatial: 0, workspace: 1, hub: 0, reels: 0 };
   let activeTrigger = null;
+  let historyPushed = false;
+
   const lockBody = (locked) => document.body.classList.toggle('modal-open', locked);
 
-  /* Mobile Navigation Sheet */
-  const navSheet = document.getElementById('nav-sheet');
-  const openNavBtn = document.getElementById('open-nav-sheet');
-  const closeNavBtn = document.getElementById('close-nav-sheet');
-
-  const closeNavSheet = () => {
-    if (!navSheet || navSheet.hidden) return;
-    navSheet.hidden = true;
-    if (openNavBtn) {
-      openNavBtn.setAttribute('aria-expanded', 'false');
-      openNavBtn.focus();
+  /* Light / Dark Theme Toggle */
+  const themeBtn = document.getElementById('theme-toggle');
+  const moonIco = document.querySelector('.theme-ico-moon');
+  const sunIco = document.querySelector('.theme-ico-sun');
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeBtn && moonIco && sunIco) {
+      const isDark = theme === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      moonIco.hidden = isDark;
+      sunIco.hidden = !isDark;
     }
-    lockBody(false);
   };
 
-  if (openNavBtn && navSheet && closeNavBtn) {
-    openNavBtn.addEventListener('click', () => {
-      navSheet.hidden = false;
-      openNavBtn.setAttribute('aria-expanded', 'true');
-      lockBody(true);
-      closeNavBtn.focus();
-    });
-    closeNavBtn.addEventListener('click', closeNavSheet);
-    navSheet.addEventListener('click', (e) => {
-      if (e.target === navSheet) closeNavSheet();
-    });
-    navSheet.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navSheet.hidden = true;
-        openNavBtn.setAttribute('aria-expanded', 'false');
-        lockBody(false);
-      });
+  try {
+    const savedTheme = localStorage.getItem('hekaall_theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+  } catch (_e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('hekaall_theme', next); } catch (_e) {}
     });
   }
 
-  /* Showcase Pop-Up Viewer */
+  /* Inline Multi-Tap Preview Switcher on Dashboard Cards */
+  document.querySelectorAll('.mini-tab[data-card]').forEach((tab) => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cardKey = tab.getAttribute('data-card');
+      const idx = Number(tab.getAttribute('data-index') || 0);
+      const group = SHOWCASES[cardKey];
+      if (!group || !group.items[idx]) return;
+
+      const item = group.items[idx];
+      cardSelectedIndex[cardKey] = idx;
+
+      const imgEl = document.getElementById('card-img-' + cardKey);
+      const labelEl = document.getElementById('card-label-' + cardKey);
+      if (imgEl) {
+        imgEl.src = item.type === 'video' ? (item.poster || '') : item.src;
+        imgEl.alt = item.alt || item.label;
+      }
+      if (labelEl) {
+        labelEl.textContent = item.label + ' · ' + (idx + 1) + ' / ' + group.items.length;
+      }
+
+      document.querySelectorAll('.mini-tab[data-card="' + cardKey + '"]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn === tab);
+      });
+    });
+  });
+
+  /* Mobile Nav Sheet & Pop-Up History Integration */
+  const navSheet = document.getElementById('nav-sheet');
+  const openNavBtn = document.getElementById('open-nav-sheet');
+  const closeNavBtn = document.getElementById('close-nav-sheet');
   const showcaseModal = document.getElementById('showcase-modal');
+  const showcasePanel = document.getElementById('showcase-panel');
   const closeShowcaseBtn = document.getElementById('close-showcase');
   const showcaseKicker = document.getElementById('showcase-kicker');
   const showcaseTitle = document.getElementById('showcase-title');
   const showcaseDesc = document.getElementById('showcase-desc');
   const showcaseHighlights = document.getElementById('showcase-highlights');
+  const viewerStage = document.getElementById('viewer-stage');
   const viewerImg = document.getElementById('viewer-img');
   const viewerVideo = document.getElementById('viewer-video');
   const viewerItemTitle = document.getElementById('viewer-item-title');
@@ -149,14 +178,76 @@
   let currentKey = 'spatial';
   let currentIndex = 0;
 
+  const pushModalHistory = () => {
+    if (!historyPushed && window.history && window.history.pushState) {
+      window.history.pushState({ popupOpen: true }, '');
+      historyPushed = true;
+    }
+  };
+
+  const popModalHistoryIfActive = () => {
+    if (historyPushed && window.history && window.history.state && window.history.state.popupOpen) {
+      historyPushed = false;
+      window.history.back();
+    } else {
+      historyPushed = false;
+    }
+  };
+
+  const hideAllPopups = (fromPopState) => {
+    if (navSheet && !navSheet.hidden) {
+      navSheet.hidden = true;
+      if (openNavBtn) {
+        openNavBtn.setAttribute('aria-expanded', 'false');
+        openNavBtn.focus();
+      }
+    }
+    if (showcaseModal && !showcaseModal.hidden) {
+      if (viewerVideo) {
+        viewerVideo.pause();
+        viewerVideo.removeAttribute('src');
+      }
+      showcaseModal.hidden = true;
+      if (activeTrigger) activeTrigger.focus();
+    }
+    lockBody(false);
+    if (!fromPopState) {
+      popModalHistoryIfActive();
+    } else {
+      historyPushed = false;
+    }
+  };
+
+  window.addEventListener('popstate', () => {
+    if ((showcaseModal && !showcaseModal.hidden) || (navSheet && !navSheet.hidden)) {
+      hideAllPopups(true);
+    }
+  });
+
+  if (openNavBtn && navSheet && closeNavBtn) {
+    openNavBtn.addEventListener('click', () => {
+      navSheet.hidden = false;
+      openNavBtn.setAttribute('aria-expanded', 'true');
+      lockBody(true);
+      pushModalHistory();
+      closeNavBtn.focus();
+    });
+    closeNavBtn.addEventListener('click', () => hideAllPopups(false));
+    navSheet.addEventListener('click', (e) => {
+      if (e.target === navSheet) hideAllPopups(false);
+    });
+    navSheet.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => hideAllPopups(false));
+    });
+  }
+
+  /* Showcase Pop-Up Renderer (Horizontal-Only Thumb Scroll, NO Vertical Jump!) */
   const renderShowcaseItem = () => {
     const group = SHOWCASES[currentKey];
     if (!group || !group.items.length) return;
     const item = group.items[currentIndex];
 
-    if (viewerVideo) {
-      viewerVideo.pause();
-    }
+    if (viewerVideo) viewerVideo.pause();
 
     if (item.type === 'video') {
       viewerImg.hidden = true;
@@ -181,7 +272,8 @@
       btn.classList.toggle('is-active', isCurrent);
       btn.setAttribute('aria-pressed', String(isCurrent));
       if (isCurrent) {
-        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        const targetLeft = btn.offsetLeft - (viewerThumbs.clientWidth - btn.clientWidth) / 2;
+        viewerThumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
       }
     });
   };
@@ -191,7 +283,7 @@
     if (!group || !showcaseModal) return;
 
     currentKey = key;
-    currentIndex = 0;
+    currentIndex = cardSelectedIndex[key] || 0;
     activeTrigger = triggerEl;
 
     showcaseKicker.textContent = group.kicker;
@@ -210,7 +302,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'viewer-thumb-btn';
-      btn.setAttribute('aria-pressed', String(idx === 0));
+      btn.setAttribute('aria-pressed', String(idx === currentIndex));
 
       const img = document.createElement('img');
       img.src = item.type === 'video' ? (item.poster || '') : item.src;
@@ -226,30 +318,27 @@
       viewerThumbs.appendChild(btn);
     });
 
+    if (showcasePanel) showcasePanel.scrollTop = 0;
     renderShowcaseItem();
     showcaseModal.hidden = false;
     lockBody(true);
-    closeShowcaseBtn.focus();
+    pushModalHistory();
+    closeShowcaseBtn.focus({ preventScroll: true });
   };
 
-  const closeShowcase = () => {
-    if (!showcaseModal || showcaseModal.hidden) return;
-    if (viewerVideo) {
-      viewerVideo.pause();
-      viewerVideo.removeAttribute('src');
-    }
-    showcaseModal.hidden = true;
-    lockBody(false);
-    if (activeTrigger) activeTrigger.focus();
-  };
-
-  document.querySelectorAll('.open-showcase').forEach((el) => {
-    el.addEventListener('click', (e) => {
+  document.querySelectorAll('.open-showcase').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const key = el.getAttribute('data-showcase');
-      const focusTarget = el.tagName === 'BUTTON' ? el : el.querySelector('.proj-btn') || el;
-      openShowcase(key, focusTarget);
+      openShowcase(btn.getAttribute('data-showcase'), btn);
     });
+  });
+
+  document.querySelectorAll('.work-card').forEach((card) => {
+    const stage = card.querySelector('.work-stage');
+    const btn = card.querySelector('.open-showcase');
+    if (stage && btn) {
+      stage.addEventListener('click', () => openShowcase(btn.getAttribute('data-showcase'), btn));
+    }
   });
 
   if (viewerPrev && viewerNext) {
@@ -265,12 +354,48 @@
     });
   }
 
+  /* Touch Swipe Left/Right inside Showcase Viewer */
+  if (viewerStage) {
+    let touchStartX = 0;
+    viewerStage.addEventListener('touchstart', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    }, { passive: true });
+    viewerStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        const len = SHOWCASES[currentKey].items.length;
+        currentIndex = dx < 0 ? (currentIndex + 1) % len : (currentIndex - 1 + len) % len;
+        renderShowcaseItem();
+      }
+    }, { passive: true });
+  }
+
   if (closeShowcaseBtn && showcaseModal) {
-    closeShowcaseBtn.addEventListener('click', closeShowcase);
+    closeShowcaseBtn.addEventListener('click', () => hideAllPopups(false));
     showcaseModal.addEventListener('click', (e) => {
-      if (e.target === showcaseModal) closeShowcase();
+      if (e.target === showcaseModal) hideAllPopups(false);
     });
   }
+
+  /* Experience vs Workflow Tabs */
+  const tabBtns = document.querySelectorAll('.tab-pill');
+  const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      tabPanels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+    });
+  });
 
   /* Copy Email */
   const copyBtn = document.getElementById('copy-email-btn');
@@ -287,7 +412,7 @@
     });
   }
 
-  /* Inline Contact Form */
+  /* Contact Form */
   const contactForm = document.getElementById('contact-form');
   const senderName = document.getElementById('sender-name');
   const senderEmail = document.getElementById('sender-email');
@@ -332,11 +457,10 @@
     });
   }
 
-  /* Keyboard Escape & Arrow Controls */
+  /* Keyboard Escape & Arrow Navigation */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeNavSheet();
-      closeShowcase();
+      hideAllPopups(false);
     } else if (showcaseModal && !showcaseModal.hidden) {
       const len = SHOWCASES[currentKey].items.length;
       if (e.key === 'ArrowLeft') {
