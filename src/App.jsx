@@ -1,13 +1,20 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import ReceiptsSection from './components/ReceiptsSection.jsx';
 import WorkShowcase from './components/WorkShowcase.jsx';
 import AboutAndServices from './components/AboutAndServices.jsx';
 import ContactSection from './components/ContactSection.jsx';
-import ShowcaseModal from './components/ShowcaseModal.jsx';
+import ProjectDetailView from './components/ProjectDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
+import { SHOWCASES } from './data/portfolioData.js';
+
+const getProjectFromHash = () => {
+  const hash = window.location.hash || '';
+  const m = hash.match(/^#project\/([a-z]+)$/);
+  return m && SHOWCASES[m[1]] ? m[1] : null;
+};
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -19,7 +26,6 @@ export default function App() {
     }
   });
 
-  // Default to warm editorial daylight (Juno-inspired cream + midnight) with working Midnight dark toggle
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('hekaall_theme_v3');
@@ -29,14 +35,7 @@ export default function App() {
     }
   });
 
-  const [selectedIndexMap, setSelectedIndexMap] = useState({
-    spatial: 0,
-    workspace: 1,
-    hub: 0,
-    reels: 0
-  });
-
-  const [activeShowcase, setActiveShowcase] = useState(null);
+  const [activeProject, setActiveProject] = useState(() => getProjectFromHash());
   const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
@@ -55,12 +54,52 @@ export default function App() {
     } catch (_e) {}
   }, [theme]);
 
-  const handleSelectPreview = useCallback((suiteId, idx) => {
-    setSelectedIndexMap((prev) => ({ ...prev, [suiteId]: idx }));
+  // Keep dedicated project tab synced with browser hash & Android Back button
+  useEffect(() => {
+    const syncHash = () => {
+      setActiveProject(getProjectFromHash());
+    };
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
   }, []);
 
-  const handleCloseShowcase = useCallback(() => {
-    setActiveShowcase(null);
+  const openProjectTab = useCallback((projectKey) => {
+    if (!SHOWCASES[projectKey]) return;
+    if (window.location.hash !== `#project/${projectKey}`) {
+      window.location.hash = `#project/${projectKey}`;
+    } else {
+      setActiveProject(projectKey);
+    }
+  }, []);
+
+  const backToWork = useCallback(() => {
+    setActiveProject(null);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#work');
+    } else {
+      window.location.hash = '#work';
+    }
+    requestAnimationFrame(() => {
+      const workEl = document.getElementById('work');
+      if (workEl) workEl.scrollIntoView({ behavior: 'auto' });
+    });
+  }, []);
+
+  const handleNavigateSection = useCallback((href) => {
+    setActiveProject(null);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', href);
+    } else {
+      window.location.hash = href;
+    }
+    requestAnimationFrame(() => {
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
   }, []);
 
   const handleCloseCv = useCallback(() => {
@@ -79,35 +118,42 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         onOpenCv={() => setCvOpen(true)}
+        onNavigateSection={handleNavigateSection}
       />
 
       <main id="main-content">
-        <HeroSection
-          lang={lang}
-          onOpenShowcase={(key) => setActiveShowcase(key)}
-          onOpenCv={() => setCvOpen(true)}
-        />
+        <AnimatePresence mode="wait">
+          {activeProject ? (
+            <ProjectDetailView
+              key={`project-${activeProject}`}
+              projectKey={activeProject}
+              lang={lang}
+              onSelectProject={openProjectTab}
+              onBack={backToWork}
+            />
+          ) : (
+            <div key="home-main">
+              <HeroSection
+                lang={lang}
+                onOpenShowcase={openProjectTab}
+                onOpenCv={() => setCvOpen(true)}
+              />
 
-        <WorkShowcase
-          lang={lang}
-          selectedIndexMap={selectedIndexMap}
-          onSelectPreview={handleSelectPreview}
-          onOpenShowcase={(key) => setActiveShowcase(key)}
-        />
+              <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
 
-        <ReceiptsSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+              <AboutAndServices
+                lang={lang}
+                onOpenCv={() => setCvOpen(true)}
+                onOpenProject={openProjectTab}
+              />
 
-        <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
+              <ReceiptsSection lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-        <ContactSection lang={lang} />
+              <ContactSection lang={lang} />
+            </div>
+          )}
+        </AnimatePresence>
       </main>
-
-      <ShowcaseModal
-        showcaseKey={activeShowcase}
-        initialIndex={activeShowcase ? selectedIndexMap[activeShowcase] : 0}
-        lang={lang}
-        onClose={handleCloseShowcase}
-      />
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
     </MotionConfig>

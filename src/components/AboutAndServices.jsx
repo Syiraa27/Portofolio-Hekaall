@@ -1,41 +1,14 @@
 import React from 'react';
-import { CAPABILITIES, TIMELINE } from '../data/portfolioData.js';
+import SkillsDeck from './SkillsDeck.jsx';
+import { TIMELINE } from '../data/portfolioData.js';
 
-export default function AboutAndServices({ lang, onOpenCv }) {
+export default function AboutAndServices({ lang, onOpenCv, onOpenProject }) {
   return (
-    <section id="services" className="section-pad">
-      <div className="wrap">
-        <div className="section-head-stack">
-          <span className="mono-label">
-            {lang === 'id' ? '( keahlian & alat kerja · 12 bidang )' : '( capabilities & toolkit · 12 disciplines )'}
-          </span>
-          <h2 className="editorial-h2">
-            {lang === 'id' ? (
-              <>
-                Dari <em className="serif-italic">gambar 3D</em> hingga rilis aplikasi.
-              </>
-            ) : (
-              <>
-                From <em className="serif-italic">3D stagecraft</em> to shipped software.
-              </>
-            )}
-          </h2>
-        </div>
+    <>
+      <SkillsDeck lang={lang} onOpenProject={onOpenProject} />
 
-        <div className="capabilities-matrix">
-          {CAPABILITIES.map((cap) => (
-            <div key={cap.num} className="cap-cell">
-              <div className="cap-top">
-                <span>{cap.num}</span>
-                <span>{cap.tag}</span>
-              </div>
-              <strong>{cap.title}</strong>
-              <small>{cap.note}</small>
-            </div>
-          ))}
-        </div>
-
-        <div className="timeline-block">
+      <section id="timeline" className="section-pad">
+        <div className="wrap">
           <div className="section-head-row">
             <div>
               <span className="mono-label">
@@ -44,7 +17,7 @@ export default function AboutAndServices({ lang, onOpenCv }) {
               <h2 className="editorial-h2">
                 {lang === 'id' ? (
                   <>
-                    Rekam jejak <em className="serif-italic">lapangan & digital.</em>
+                    Rekam jejak <em className="serif-italic">lapangan &amp; digital.</em>
                   </>
                 ) : (
                   <>
@@ -72,7 +45,7 @@ export default function AboutAndServices({ lang, onOpenCv }) {
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

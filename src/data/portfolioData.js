@@ -271,6 +271,99 @@ export const RECEIPT_ITEMS = [
   { qty: '1×', name: 'Himbara Back to 80s Gala', meta: 'BRI, Mandiri & BNI Stage', result: 'DELIVERED' }
 ];
 
+export const SKILL_CARDS = [
+  {
+    num: '01',
+    theme: 'lime',
+    projectKey: 'spatial',
+    kicker: { en: '6-CITY ROADSHOWS', id: 'ROADSHOW 6 KOTA' },
+    titleMain: { en: '3D Event', id: 'Tata Ruang' },
+    titleItalic: { en: 'Spatial', id: '3D Event' },
+    desc: {
+      en: 'Open-book entrance gates, indoor arena stages, spectator flow, and exterior booth zoning built in SketchUp.',
+      id: 'Gerbang masuk buku terbuka, panggung arena indoor, alur penonton, dan zoning booth yang dimodelkan di SketchUp.'
+    },
+    tags: 'SKETCHUP · ARENA STAGES · ZONING',
+    image: 'assets/images/projects/dancow-gate-front.jpg',
+    portrait: false
+  },
+  {
+    num: '02',
+    theme: 'coral',
+    projectKey: 'spatial',
+    kicker: { en: 'FABRICATION READY', id: 'SIAP PRODUKSI' },
+    titleMain: { en: 'POSM &', id: 'POSM &' },
+    titleItalic: { en: 'Specs (cm)', id: 'Gambar Kerja' },
+    desc: {
+      en: '3-tier retail display stands, orthographic centimeter shop drawings, and branded merchandise 3D mockups.',
+      id: 'Display stand 3 tingkat, gambar kerja ortografik ukuran sentimeter, dan mockup 3D merchandise resmi.'
+    },
+    tags: 'CM DRAWINGS · DISPLAY · MERCH 3D',
+    image: 'assets/images/projects/display-stand-render.jpg',
+    portrait: false
+  },
+  {
+    num: '03',
+    theme: 'cream',
+    projectKey: 'workspace',
+    kicker: { en: 'ID & GLOBAL BUYERS', id: 'PEMBELI ID & GLOBAL' },
+    titleMain: { en: 'Mobile App', id: 'Produk App' },
+    titleItalic: { en: 'Shipping', id: 'Mobile' },
+    desc: {
+      en: 'AI-assisted utility apps with 57+ modular tools, 309+ skin unlocks, local save archives, and custom HTML invoicing.',
+      id: 'Aplikasi utilitas berbantuan AI dengan 57+ fitur modular, 309+ unlock skin, arsip database lokal, dan invoice HTML.'
+    },
+    tags: 'PEVITA WORKSPACE · UI/UX · INVOICING',
+    image: 'assets/images/pevita-workspace/02-main-menu.jpg',
+    portrait: true
+  },
+  {
+    num: '04',
+    theme: 'midnight',
+    projectKey: 'hub',
+    kicker: { en: 'LIVE OPERATIONS', id: 'OPERASIONAL LIVE' },
+    titleMain: { en: 'Cloud &', id: 'Server &' },
+    titleItalic: { en: 'Admin Ops', id: 'Konsol Admin' },
+    desc: {
+      en: 'Custom domain DNS & SSL routing, Cloudflare gateway latency checks, buyer EXID licensing, and remote broadcasts.',
+      id: 'Setup domain DNS & SSL, monitor latensi Cloudflare, registrasi lisensi EXID pembeli, dan broadcast maintenance.'
+    },
+    tags: 'CLOUDFLARE · DNS SSL · EXID KEYS',
+    image: 'assets/images/pevita-hub/04-traffic.jpg',
+    portrait: true
+  },
+  {
+    num: '05',
+    theme: 'sand',
+    projectKey: 'reels',
+    kicker: { en: 'ON-SITE EXECUTION', id: 'EKSEKUSI LAPANGAN' },
+    titleMain: { en: 'Multi-City', id: 'Logistik' },
+    titleItalic: { en: 'Logistics', id: 'Multi-Kota' },
+    desc: {
+      en: 'Manpower PIC and FOH stage support across Djarum 76 Festival IAK (6 cities), Dancow (6 cities), and Samsung Quest.',
+      id: 'PIC manpower dan dukungan panggung FOH di Djarum 76 Festival IAK (6 kota), Dancow (6 kota), dan Samsung Quest.'
+    },
+    tags: '6 CITIES · FOH STAGE · MANPOWER PIC',
+    image: 'assets/images/field/djarum76-loadin.jpg',
+    portrait: false
+  },
+  {
+    num: '06',
+    theme: 'lime',
+    projectKey: 'workspace',
+    kicker: { en: 'BILINGUAL ID / EN', id: 'DWIBAHASA ID / EN' },
+    titleMain: { en: 'Web Builds &', id: 'Web UI &' },
+    titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
+    desc: {
+      en: 'Responsive HTML5, CSS3, and React interfaces paired with bilingual ID/EN onboarding, briefing, and customer care.',
+      id: 'Antarmuka responsif HTML5, CSS3, dan React disertai onboarding pelanggan ID/EN, briefing tim, dan dokumentasi.'
+    },
+    tags: 'REACT · HTML/CSS · ID/EN SUPPORT',
+    image: 'assets/images/pevita-workspace/07-multi-cloud.jpg',
+    portrait: true
+  }
+];
+
 export const CAPABILITIES = [
   { num: '01', tag: 'Spatial', title: 'SketchUp 3D Layout', note: 'Entrance gates, arena stages & tent zoning' },
   { num: '02', tag: 'POSM', title: 'Technical Specs (cm)', note: 'Orthographic elevation & fabrication sheets' },

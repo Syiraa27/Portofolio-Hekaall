@@ -2,12 +2,15 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 
-const SUITE_ORDER = ['spatial', 'workspace', 'hub', 'reels'];
+const SUITE_META = [
+  { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
+  { id: 'workspace', sticker: 'MOBILE APP', stickerTone: 'coral', year: '2025 – 2026', tilt: 1.4 },
+  { id: 'hub', sticker: 'ADMIN HUB', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
+  { id: 'reels', sticker: 'LIVE REELS', stickerTone: 'coral', year: '2024 – 2025', tilt: 1.2 }
+];
 
-export default function WorkShowcase({ lang, selectedIndexMap, onSelectPreview, onOpenShowcase }) {
+export default function WorkShowcase({ lang, onOpenProject }) {
   const [filter, setFilter] = useState('all');
-  const [reelPlaying, setReelPlaying] = useState(false);
-  const [userPausedReel, setUserPausedReel] = useState(false);
   const videoRef = useRef(null);
 
   const filters = [
@@ -17,76 +20,43 @@ export default function WorkShowcase({ lang, selectedIndexMap, onSelectPreview, 
     { id: 'reels', label: lang === 'id' ? 'Reel Lapangan' : 'Field Reels' }
   ];
 
-  const visibleSuites = SUITE_ORDER.map((k) => SHOWCASES[k]).filter(
-    (s) => filter === 'all' || s.filterGroup === filter
-  );
+  const visible = SUITE_META.filter((m) => {
+    const suite = SHOWCASES[m.id];
+    return filter === 'all' || suite.filterGroup === filter;
+  });
 
-  // Lazy viewport video control: play muted when card enters view, pause when scrolled away
+  // Lazy play muted preview reel only when card enters viewport
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid || typeof IntersectionObserver === 'undefined') return;
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !userPausedReel) {
+          if (entry.isIntersecting) {
             vid.muted = true;
             vid.playsInline = true;
-            vid.play().then(() => setReelPlaying(true)).catch(() => setReelPlaying(false));
-          } else if (!entry.isIntersecting && !vid.paused) {
+            vid.play().catch(() => {});
+          } else if (!vid.paused) {
             vid.pause();
-            setReelPlaying(false);
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     obs.observe(vid);
     return () => obs.disconnect();
-  }, [userPausedReel, filter]);
-
-  const handleToggleReel = (e) => {
-    e.stopPropagation();
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      setUserPausedReel(false);
-      vid.muted = true;
-      vid.play().then(() => setReelPlaying(true)).catch(() => setReelPlaying(false));
-    } else {
-      setUserPausedReel(true);
-      vid.pause();
-      setReelPlaying(false);
-    }
-  };
-
-  const handleSwitchReel = (e, idx) => {
-    e.stopPropagation();
-    onSelectPreview('reels', idx);
-    const vid = videoRef.current;
-    const nextItem = SHOWCASES.reels.items[idx];
-    if (vid && nextItem && nextItem.type === 'video') {
-      vid.pause();
-      vid.poster = nextItem.poster || '';
-      vid.src = nextItem.src;
-      vid.load();
-      setUserPausedReel(false);
-      vid.muted = true;
-      vid.play().then(() => setReelPlaying(true)).catch(() => setReelPlaying(false));
-    }
-  };
+  }, [filter]);
 
   return (
-    <section id="work" className="section-pad">
+    <section id="work" className="work-midnight-band">
       <div className="wrap">
-        <div className="section-head-row">
+        <div className="work-band-head">
           <div>
-            <span className="mono-label">
-              {lang === 'id' ? '( karya pilihan · 4 arsip )' : '( selected work · 4 archives )'}
-            </span>
-            <h2 className="editorial-h2">
+            <span className="midnight-mono">2024 – 2026 · 04 SEPARATED PROJECTS</span>
+            <h2 className="midnight-h2">
               {lang === 'id' ? (
                 <>
-                  Proyek <em className="serif-italic">terkurasi.</em>
+                  Karya <em className="serif-italic">pilihan.</em>
                 </>
               ) : (
                 <>
@@ -96,7 +66,7 @@ export default function WorkShowcase({ lang, selectedIndexMap, onSelectPreview, 
             </h2>
           </div>
 
-          <div className="filter-pill-bar" role="tablist" aria-label="Filter projects">
+          <div className="work-filter-bar" role="tablist" aria-label="Filter projects">
             {filters.map((f) => {
               const active = filter === f.id;
               return (
@@ -105,132 +75,83 @@ export default function WorkShowcase({ lang, selectedIndexMap, onSelectPreview, 
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  className={`filter-pill${active ? ' is-active' : ''}`}
+                  className={`work-filter-pill${active ? ' is-active' : ''}`}
                   onClick={() => setFilter(f.id)}
                 >
                   {active && (
                     <motion.span
-                      layoutId="workFilterPill"
-                      className="filter-pill-bg"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      layoutId="midnightWorkFilter"
+                      className="work-filter-bg"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
-                  <span className="filter-pill-text">{f.label}</span>
+                  <span className="work-filter-txt">{f.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <motion.div layout className="work-cards-grid">
-          {visibleSuites.map((suite) => {
-            const activeIdx = selectedIndexMap[suite.id] ?? suite.defaultIndex;
-            const currentItem = suite.items[activeIdx] || suite.items[0];
-            const isReels = suite.id === 'reels';
+        <motion.div layout className="juno-work-grid">
+          {visible.map((meta) => {
+            const suite = SHOWCASES[meta.id];
+            const previewItem = suite.items[suite.defaultIndex] || suite.items[0];
+            const isReels = meta.id === 'reels';
 
             return (
               <motion.article
                 layout
-                key={suite.id}
-                className="work-card"
-                initial={{ opacity: 0, y: 18 }}
+                key={meta.id}
+                className="juno-project-card"
+                style={{ '--card-tilt': `${meta.tilt}deg` }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={{ y: -6, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                onClick={() => onOpenProject(meta.id)}
               >
-                {isReels ? (
-                  <div className="work-media work-media-video">
+                <div className={`starburst-badge is-${meta.stickerTone}`} aria-hidden="true">
+                  <span>{meta.sticker}</span>
+                </div>
+
+                <div className={`juno-card-media${suite.portrait ? ' is-phone-media' : ''}`}>
+                  {isReels ? (
                     <video
                       ref={videoRef}
-                      src={currentItem.type === 'video' ? currentItem.src : SHOWCASES.reels.items[0].src}
-                      poster={currentItem.poster || SHOWCASES.reels.items[0].poster}
+                      src={previewItem.src}
+                      poster={previewItem.poster}
                       muted
                       loop
                       playsInline
                       preload="metadata"
-                      aria-label={currentItem.alt}
+                      aria-label={previewItem.alt}
                     />
-                    <button
-                      type="button"
-                      className="media-pill-left"
-                      onClick={handleToggleReel}
-                      aria-label={reelPlaying ? 'Pause reel preview' : 'Play reel preview'}
-                    >
-                      {reelPlaying ? 'Pause' : 'Play'}
-                    </button>
-                    <span className="media-pill-right">
-                      {currentItem.label} · {activeIdx + 1}/{suite.items.length}
-                    </span>
-                  </div>
-                ) : (
-                  <div
-                    className={`work-media${suite.portrait ? ' work-media-phone' : ''}`}
-                    onClick={() => onOpenShowcase(suite.id)}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Open ${suite.title[lang]} gallery`}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onOpenShowcase(suite.id);
-                      }
-                    }}
-                  >
-                    {suite.portrait ? (
-                      <div className="phone-mockup-shell">
-                        <img
-                          src={currentItem.src}
-                          alt={currentItem.alt}
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : (
-                      <img
-                        src={currentItem.src}
-                        alt={currentItem.alt}
-                        loading="lazy"
-                      />
-                    )}
-                    <span className="media-pill-right">
-                      {currentItem.label} · {activeIdx + 1}/{suite.items.length}
-                    </span>
-                  </div>
-                )}
+                  ) : suite.portrait ? (
+                    <div className="juno-phone-frame">
+                      <img src={previewItem.src} alt={previewItem.alt} loading="lazy" />
+                    </div>
+                  ) : (
+                    <img src={previewItem.src} alt={previewItem.alt} loading="lazy" />
+                  )}
+                </div>
 
-                <div className="work-card-body">
-                  <div className="work-meta-row">
-                    <span className={`work-cat-badge is-${suite.accent}`}>
-                      {lang === 'id' ? suite.categoryId : suite.category}
-                    </span>
-                    <span className="mono-count">{suite.countLabel[lang]}</span>
-                  </div>
-
+                <div className="juno-card-content">
+                  <span className="juno-card-meta">
+                    {(lang === 'id' ? suite.categoryId : suite.category).toUpperCase()} · {meta.year} · {suite.countLabel[lang].toUpperCase()}
+                  </span>
                   <h3>{suite.title[lang]}</h3>
                   <p>{suite.cardDesc[lang]}</p>
 
-                  <div className="quick-chip-row" role="group" aria-label={`Switch ${suite.title[lang]} preview`}>
-                    {suite.quickTabs.map((tab) => (
-                      <button
-                        key={tab.label}
-                        type="button"
-                        className={`quick-chip${activeIdx === tab.index ? ' is-active' : ''}`}
-                        onClick={(e) =>
-                          isReels
-                            ? handleSwitchReel(e, tab.index)
-                            : (e.stopPropagation(), onSelectPreview(suite.id, tab.index))
-                        }
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
                   <button
                     type="button"
-                    className="btn-card-open"
-                    onClick={() => onOpenShowcase(suite.id)}
+                    className="juno-view-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenProject(meta.id);
+                    }}
                   >
-                    <span>{suite.ctaLabel[lang]}</span>
+                    <span>{lang === 'id' ? 'BUKA PROYEK' : 'VIEW PROJECT'}</span>
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>
