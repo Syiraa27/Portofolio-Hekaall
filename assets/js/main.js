@@ -2,19 +2,20 @@
 
 (function () {
   const ROLES = [
-    '3D Event Layout Designer',
-    'Pevita Workspace & Hub Builder',
-    'Cloudflare & Domain Operator',
-    '6-City Festival Logistics PIC'
+    '3D Event Designer',
+    'Pevita Workspace App',
+    'Pevita Hub & Server Ops',
+    'Event Logistics PIC'
   ];
 
   const HERO_DECK = [
-    'assets/images/projects/dancow-gate-front.jpg',
-    'assets/images/projects/dancow-indoor-stage.jpg',
-    'assets/images/projects/dancow-facade-booths.jpg',
-    'assets/images/projects/dancow-venue-aerial.jpg',
-    'assets/images/projects/display-stand-render.jpg',
-    'assets/images/projects/dancow-merch-desk.jpg'
+    { src: 'assets/images/projects/dancow-gate-front.jpg', portrait: false },
+    { src: 'assets/images/pevita-workspace/02-main-menu.jpg', portrait: true },
+    { src: 'assets/images/pevita-hub/01-licenses.jpg', portrait: true },
+    { src: 'assets/images/projects/dancow-indoor-stage.jpg', portrait: false },
+    { src: 'assets/images/pevita-workspace/03-catalog.jpg', portrait: true },
+    { src: 'assets/images/pevita-hub/04-traffic.jpg', portrait: true },
+    { src: 'assets/images/projects/display-stand-render.jpg', portrait: false }
   ];
 
   const SHOWCASES = {
@@ -178,16 +179,21 @@
     setTimeout(tickTypewriter, 2200);
   }
 
-  /* Scroll Progress Bar */
+  /* Scroll Progress Bar & Transparent Header Morph */
   const progressBar = document.getElementById('scroll-progress-bar');
-  const updateScrollProgress = () => {
-    if (!progressBar) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+  const siteHeader = document.getElementById('site-header');
+  const handleScroll = () => {
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    }
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+    }
   };
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  updateScrollProgress();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
 
   /* Scroll Reveal Observer */
   const revealBlocks = document.querySelectorAll('.reveal-block');
@@ -208,7 +214,7 @@
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Full-Bleed Dual-Layer Hero Project Backdrop (Auto + Tap Anywhere to Cycle, Zero Buttons/Badges) */
+  /* Full-Bleed Dual-Layer Hero Project Backdrop (3D + Pevita Workspace + Pevita Hub) */
   const heroSection = document.getElementById('top');
   const heroBgA = document.getElementById('hero-bg-a');
   const heroBgB = document.getElementById('hero-bg-b');
@@ -216,18 +222,20 @@
     let frontIsA = true;
     let autoTimer = null;
 
-    HERO_DECK.slice(1).forEach((src) => {
+    HERO_DECK.slice(1).forEach((slide) => {
       const preloadImg = new Image();
-      preloadImg.src = src;
+      preloadImg.src = slide.src;
     });
 
     const showNextHeroBg = () => {
       heroDeckIndex = (heroDeckIndex + 1) % HERO_DECK.length;
+      const slide = HERO_DECK[heroDeckIndex];
       const incoming = frontIsA ? heroBgB : heroBgA;
       const outgoing = frontIsA ? heroBgA : heroBgB;
       frontIsA = !frontIsA;
 
-      incoming.src = HERO_DECK[heroDeckIndex];
+      incoming.src = slide.src;
+      incoming.classList.toggle('is-portrait-ui', Boolean(slide.portrait));
       incoming.classList.remove('is-animating');
       void incoming.offsetWidth;
       incoming.classList.add('is-active', 'is-animating');

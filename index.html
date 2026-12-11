@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261211k" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211m" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -29,15 +29,15 @@
     <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Sleek Sticky Navbar -->
-  <header class="site-header">
+  <!-- Transparent Architectural Overlay Header (Morphs smoothly on scroll) -->
+  <header id="site-header" class="site-header">
     <div class="wrap">
       <div class="nav-bar">
         <a class="brand-link" href="#top" aria-label="Hekaall home">
-          <span class="brand-mark" aria-hidden="true">H</span>
-          <span class="brand-text">
-            <strong>Hekaall</strong>
-            <small>hekaall.my.id</small>
+          <span class="brand-live-dot" aria-hidden="true"></span>
+          <span class="brand-wordmark">
+            <strong>HEKAALL</strong>
+            <small>STUDIO · 3D &amp; TECH</small>
           </span>
         </a>
 
@@ -52,7 +52,7 @@
           <button
             type="button"
             id="theme-toggle"
-            class="icon-pill-btn"
+            class="icon-ghost-btn"
             aria-label="Switch to light mode"
             aria-pressed="false"
           >
@@ -65,19 +65,21 @@
             </svg>
           </button>
 
-          <button type="button" class="btn btn-outline btn-nav open-cv-modal">
+          <button type="button" class="nav-action-link open-cv-modal">
             ATS CV
           </button>
-          <a class="btn btn-cyan btn-nav" href="#showcase">Projects</a>
 
           <button
             type="button"
             id="open-nav-sheet"
-            class="mobile-menu-btn"
+            class="mobile-burger-btn"
+            aria-label="Open menu"
             aria-expanded="false"
             aria-controls="nav-sheet"
           >
-            Menu
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M9 17h11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
           </button>
         </div>
       </div>
@@ -85,7 +87,7 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section (Full-Bleed Tap-to-Switch Project Backdrop + Remotion Motion) -->
+    <!-- Hero Section (Full-Bleed Tap-to-Switch 3D + Pevita Workspace + Pevita Hub Backdrop) -->
     <section id="top" class="hero-section hero-cinema" aria-label="Introduction and tap-to-switch project backdrop">
       <div class="hero-bg-stage" aria-hidden="true">
         <img
@@ -98,7 +100,7 @@
         <img
           id="hero-bg-b"
           class="hero-bg-layer"
-          src="assets/images/projects/dancow-indoor-stage.jpg"
+          src="assets/images/pevita-workspace/02-main-menu.jpg"
           alt=""
         />
         <div class="hero-scrim"></div>
@@ -106,19 +108,19 @@
 
       <div class="wrap hero-cinema-inner">
         <div class="hero-copy">
-          <p class="hero-meta-line seq-in" style="--seq-delay: 0ms;">MOJOKERTO, ID · 3D &amp; TECH BUILDER</p>
+          <p class="hero-meta-line seq-in" style="--seq-delay: 0ms;">MOJOKERTO, ID · 3D &amp; DIGITAL PRODUCT</p>
 
           <h1 class="hero-title hero-title-display seq-in" style="--seq-delay: 80ms;">
             M. HAEQAL<br />HAESYI
           </h1>
 
           <p class="hero-role-line seq-in" style="--seq-delay: 140ms;">
-            <span id="typed-role">3D Event Layout Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
+            <span id="typed-role">3D Event Designer</span><span class="typed-cursor" aria-hidden="true">|</span>
           </p>
 
           <p class="hero-lead hero-lead-cinema seq-in" style="--seq-delay: 200ms;">
-            A multidisciplinary practice across 3D event architecture, 6-city festival production,
-            and mobile utility products built for domestic &amp; international users.
+            A multidisciplinary practice across 3D venue architecture, Pevita Workspace &amp; Pevita
+            Hub product ops, and 6-city festival production.
           </p>
 
           <div class="btn-row seq-in" style="--seq-delay: 260ms;">
@@ -774,6 +776,6 @@
     </div>
   </div>
 
-  <script src="assets/js/main.js?v=20261211k"></script>
+  <script src="assets/js/main.js?v=20261211m"></script>
 </body>
 </html>
