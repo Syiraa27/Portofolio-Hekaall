@@ -2,8 +2,9 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { MotionConfig, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
-import ReceiptsSection from './components/ReceiptsSection.jsx';
+import SkillsDeck from './components/SkillsDeck.jsx';
 import WorkShowcase from './components/WorkShowcase.jsx';
+import ReceiptsSection from './components/ReceiptsSection.jsx';
 import AboutAndServices from './components/AboutAndServices.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
@@ -54,7 +55,6 @@ export default function App() {
     } catch (_e) {}
   }, [theme]);
 
-  // Keep dedicated project tab synced with browser hash & Android Back button
   useEffect(() => {
     const syncHash = () => {
       setActiveProject(getProjectFromHash());
@@ -133,21 +133,15 @@ export default function App() {
             />
           ) : (
             <div key="home-main">
-              <HeroSection
-                lang={lang}
-                onOpenShowcase={openProjectTab}
-                onOpenCv={() => setCvOpen(true)}
-              />
+              <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+
+              <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
 
               <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
 
-              <AboutAndServices
-                lang={lang}
-                onOpenCv={() => setCvOpen(true)}
-                onOpenProject={openProjectTab}
-              />
-
               <ReceiptsSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+
+              <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
 
               <ContactSection lang={lang} />
             </div>

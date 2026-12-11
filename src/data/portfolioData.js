@@ -1,13 +1,40 @@
 export const SHOWCASES = {
   spatial: {
     id: 'spatial',
+    caseNumber: '01',
     category: '3D Spatial & POSM',
     categoryId: '3D Tata Ruang & POSM',
     filterGroup: 'spatial',
     kicker: '01 · Spatial & POSM',
+    titleLines: {
+      en: ['3D Event', 'Spatial'],
+      id: ['Tata Ruang', '3D Event']
+    },
     title: {
-      en: '3D Layouts, Stages & Specs',
-      id: 'Layout 3D, Panggung & Gambar Kerja'
+      en: '3D Event & Spatial Design',
+      id: 'Desain 3D Event & Tata Ruang'
+    },
+    tagline: {
+      en: { prefix: 'Full-scale venue layouts and centimeter shop drawings built to go straight into', italic: 'fabrication.' },
+      id: { prefix: 'Tata ruang venue skala penuh dan gambar kerja sentimeter yang siap langsung masuk', italic: 'produksi.' }
+    },
+    meta: {
+      client: 'Hartaka Indonesia (Dancow & Pilihan Nikmat)',
+      role: { en: '3D Event Layout & Graphic Artist', id: 'Desainer 3D Event & Grafis' },
+      deliverables: { en: 'SketchUp 3D, Zoning Plans, POSM cm Specs', id: 'SketchUp 3D, Peta Zoning, Gambar Kerja cm' },
+      year: '2024 – 2025'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'THE BRIEF', text: 'National roadshows across 6 Indonesian cities needed clear entrance gates, indoor arena stages, and partner booth layouts that contractors could actually build on tight load-in schedules.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Modeled every structure in SketchUp from bird-eye site circulation and annotated zoning down to 3-tier Pilihan Nikmat display stands with exact centimeter orthographic elevations.' },
+        { num: '03', label: 'THE RESULT', text: '12 approved spatial renders and shop drawings paired with branded merchandise mockups, guiding real fabrication and field setup across 6 Dancow Indonesia Cerdas cities.' }
+      ],
+      id: [
+        { num: '01', label: 'BRIEF PROYEK', text: 'Roadshow nasional di 6 kota Indonesia membutuhkan gerbang masuk, panggung arena indoor, dan tata letak booth yang bisa langsung dieksekusi kontraktor dengan jadwal load-in ketat.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Memodelkan seluruh area di SketchUp mulai dari sirkulasi bird-eye dan peta zoning beranotasi, hingga display stand 3 tingkat Pilihan Nikmat dengan ukuran ortografik sentimeter.' },
+        { num: '03', label: 'HASIL', text: '12 render tata ruang dan gambar kerja disetujui bersama mockup merchandise resmi, menjadi acuan fabrikasi nyata di 6 kota Dancow Indonesia Cerdas.' }
+      ]
     },
     cardDesc: {
       en: 'Dancow Indonesia Cerdas (6 cities) entrance gates, indoor arena stages, booth zoning, merch mockups, and Pilihan Nikmat centimeter elevation specs.',
@@ -17,32 +44,9 @@ export const SHOWCASES = {
       en: 'All 12 spatial renders and SketchUp dimension sheets from my 3D design portfolio, paired with the official 6-city Dancow roadshow schedule.',
       id: 'Seluruh 12 render tata ruang dan lembar ukuran SketchUp dari portofolio 3D saya, beserta jadwal resmi roadshow 6 kota Dancow.'
     },
-    highlights: {
-      en: [
-        'Dancow Indonesia Cerdas: open-book entrance gate, arena main stage & exterior booths',
-        'Bird-eye site plans, traffic circulation, and annotated partner zoning maps',
-        'Pilihan Nikmat 3-tier display stand render + exact centimeter technical specs',
-        '3D merchandise mockups (stationery boxes, insulated tumblers, canvas tote bag)'
-      ],
-      id: [
-        'Dancow Indonesia Cerdas: gerbang masuk buku terbuka, panggung arena indoor & booth eksterior',
-        'Denah lokasi bird-eye, alur sirkulasi, dan peta zoning booth partner beranotasi',
-        'Render display stand 3 tingkat Pilihan Nikmat + spesifikasi gambar kerja sentimeter',
-        'Mockup 3D merchandise resmi (kotak alat tulis, tumbler insulated, tote bag kanvas)'
-      ]
-    },
     portrait: false,
     accent: 'cobalt',
     countLabel: { en: '13 visuals', id: '13 visual' },
-    ctaLabel: { en: 'Inspect 13 Renders', id: 'Lihat 13 Render' },
-    quickTabs: [
-      { label: 'Gate', index: 0 },
-      { label: 'Stage', index: 2 },
-      { label: 'Booths', index: 3 },
-      { label: 'Zoning', index: 7 },
-      { label: 'Display', index: 10 },
-      { label: 'Spec cm', index: 11 }
-    ],
     defaultIndex: 0,
     items: [
       { type: 'image', label: 'Gate Front', src: 'assets/images/projects/dancow-gate-front.jpg', alt: '3D render of the Dancow Indonesia Cerdas open-book entrance archway' },
@@ -62,48 +66,52 @@ export const SHOWCASES = {
   },
   workspace: {
     id: 'workspace',
+    caseNumber: '02',
     category: 'Consumer Mobile App',
     categoryId: 'Aplikasi Mobile',
     filterGroup: 'apps',
     kicker: '02 · Consumer Mobile App',
+    titleLines: {
+      en: ['Pevita', 'Workspace'],
+      id: ['Pevita', 'Workspace']
+    },
     title: {
       en: 'Pevita Workspace',
       id: 'Pevita Workspace'
+    },
+    tagline: {
+      en: { prefix: 'A commercial game-utility workspace built for fast daily workflows, shipped to buyers', italic: 'worldwide.' },
+      id: { prefix: 'Aplikasi utilitas game komersial untuk alur kerja harian yang cepat, dipasarkan hingga', italic: 'mancanegara.' }
+    },
+    meta: {
+      client: 'Independent Commercial Product (ID & Global Buyers)',
+      role: { en: 'Product Builder, UI/UX & Bilingual Support', id: 'Product Builder, UI/UX & Support ID/EN' },
+      deliverables: { en: 'Mobile App UI, 57+ Modules, HTML Invoicing, DNS', id: 'UI Aplikasi Mobile, 57+ Modul, Invoice HTML, DNS' },
+      year: '2025 – 2026'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'THE BRIEF', text: 'Game boost sellers and players needed one organized mobile workspace instead of scattered scripts, manual notes, and slow back-and-forth messaging.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Built through AI-assisted workflows into a searchable 57+ feature suite with 309+ skin unlocks, local city save databases, custom HTML invoicing, and Cloudflare-backed endpoints.' },
+        { num: '03', label: 'THE RESULT', text: 'Sold directly to domestic Indonesian and international buyers, backed by routine release updates, server upkeep, and responsive bilingual (ID/EN) onboarding.' }
+      ],
+      id: [
+        { num: '01', label: 'BRIEF PROYEK', text: 'Penjual jasa boost dan pemain membutuhkan satu aplikasi mobile yang rapi menggantikan skrip terpisah, catatan manual, dan proses transaksi yang lambat.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Dibangun lewat alur kerja berbantuan AI menjadi katalog 57+ fitur yang bisa dicari cepat, 309+ skin unlock, database save kota lokal, invoice HTML kustom, dan endpoint Cloudflare.' },
+        { num: '03', label: 'HASIL', text: 'Terjual langsung ke pelanggan Indonesia dan luar negeri, lengkap dengan pembaruan rilis berkala, perawatan server, serta layanan pelanggan dwibahasa (ID/EN).' }
+      ]
     },
     cardDesc: {
       en: 'Game utility & boost app sold across Indonesia and abroad: 57+ modular features, 309+ skin library, local database, HTML invoicing, and bilingual care.',
       id: 'Aplikasi utilitas & boost game terjual di Indonesia dan luar negeri: 57+ fitur modular, 309+ pustaka skin, database lokal, invoice HTML, dan layanan dwibahasa.'
     },
     modalDesc: {
-      en: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad. I handled product UI/UX, domain and endpoint connections, release updates, invoicing, and bilingual support.',
-      id: 'Produk utilitas mobile yang dibangun dengan alur kerja berbantuan AI dan terjual ke pelanggan Indonesia maupun luar negeri. Saya menangani UI/UX, domain & endpoint, rilis update, invoice, serta dukungan dwibahasa.'
-    },
-    highlights: {
-      en: [
-        '57+ modular game-boost and account utility feature catalog',
-        '309+ skin unlock library, perks/buff presets, and Top Up By ID workflow',
-        'Local city database & customer save archive with custom HTML invoicing',
-        'Multi-cloud endpoint setup and bilingual ID/EN support for global buyers'
-      ],
-      id: [
-        'Katalog 57+ fitur modular utilitas dan boost akun yang dapat dicari cepat',
-        'Pustaka 309+ unlock skin, preset perks/buff, dan alur Top Up By ID',
-        'Database kota lokal & arsip save pelanggan lengkap dengan invoice HTML kustom',
-        'Konfigurasi endpoint multi-cloud serta layanan pelanggan ID/EN untuk pembeli global'
-      ]
+      en: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad.',
+      id: 'Produk utilitas mobile yang dibangun dengan alur kerja berbantuan AI dan terjual ke pelanggan Indonesia maupun luar negeri.'
     },
     portrait: true,
     accent: 'lime',
     countLabel: { en: '9 screens', id: '9 layar' },
-    ctaLabel: { en: 'Inspect 9 App Screens', id: 'Lihat 9 Layar App' },
-    quickTabs: [
-      { label: 'Broadcast', index: 0 },
-      { label: 'Main Menu', index: 1 },
-      { label: 'Catalog 57+', index: 2 },
-      { label: 'Skins', index: 3 },
-      { label: 'Multi-Cloud', index: 6 },
-      { label: 'Perks', index: 8 }
-    ],
     defaultIndex: 1,
     items: [
       { type: 'image', label: '01 Broadcast', src: 'assets/images/pevita-workspace/01-broadcast.jpg', alt: 'Official broadcast and changelog popup inside Pevita Workspace' },
@@ -119,47 +127,52 @@ export const SHOWCASES = {
   },
   hub: {
     id: 'hub',
+    caseNumber: '03',
     category: 'Admin Console',
     categoryId: 'Konsol Admin',
     filterGroup: 'apps',
     kicker: '03 · Admin & Server Console',
+    titleLines: {
+      en: ['Pevita', 'Hub'],
+      id: ['Pevita', 'Hub']
+    },
     title: {
       en: 'Pevita Hub (Explicator Hub)',
       id: 'Pevita Hub (Explicator Hub)'
+    },
+    tagline: {
+      en: { prefix: 'A pocket admin console to register buyer licenses, push broadcasts, and watch latency', italic: 'live.' },
+      id: { prefix: 'Konsol admin genggam untuk mengatur lisensi pembeli, kirim broadcast, dan pantau latensi', italic: 'langsung.' }
+    },
+    meta: {
+      client: 'Pevita Operations (Internal Admin Suite)',
+      role: { en: 'Product Builder & Server Operations', id: 'Product Builder & Operasional Server' },
+      deliverables: { en: 'License Manager, Raw Editor, Live Telemetry, Alerts', id: 'Manajer Lisensi, Editor Raw, Telemetri Live, Alert' },
+      year: '2025 – 2026'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'THE BRIEF', text: 'Managing VIP and trial buyer EXIDs manually on desktop slowed down international customer support across different time zones.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Created a separate mobile operator console with instant VIP/trial EXID registration, a raw repository config editor, remote maintenance toggles, and Cloudflare/GitHub latency pings.' },
+        { num: '03', label: 'THE RESULT', text: 'Full license control and real-time login alerts from one phone screen, cutting response time for global buyers and simplifying release maintenance.' }
+      ],
+      id: [
+        { num: '01', label: 'BRIEF PROYEK', text: 'Mengelola lisensi VIP dan trial EXID pembeli secara manual di laptop memperlambat layanan pelanggan internasional yang berbeda zona waktu.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Membangun aplikasi konsol admin terpisah berisi registrasi EXID VIP/trial cepat, editor config raw terhubung ke repo, tombol maintenance jarak jauh, serta cek ping Cloudflare/GitHub.' },
+        { num: '03', label: 'HASIL', text: 'Kontrol penuh lisensi dan notifikasi login real-time langsung dari HP, mempercepat layanan buyer global serta perawatan update.' }
+      ]
     },
     cardDesc: {
       en: 'Companion operator console for buyer license & EXID registration, raw config sync, remote maintenance broadcast toggles, and Cloudflare/GitHub latency checks.',
       id: 'Konsol operator terpisah untuk registrasi lisensi & EXID pembeli, sinkronisasi config raw, tombol maintenance broadcast, serta cek latensi Cloudflare/GitHub.'
     },
     modalDesc: {
-      en: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency and login alerts.',
-      id: 'Aplikasi konsol admin terpisah untuk mengelola lisensi pembeli, mengedit konfigurasi key langsung, mengirim broadcast maintenance jarak jauh, serta memantau latensi Cloudflare dan alert login.'
-    },
-    highlights: {
-      en: [
-        'VIP & trial license registration mapped to buyer EXIDs',
-        'Direct raw config editor synced straight to the hosted repository',
-        'Remote maintenance mode toggle and popup announcement broadcast',
-        'Live latency monitor (GitHub API, Cloudflare Gateway, Telegram) & login alerts'
-      ],
-      id: [
-        'Pendaftaran lisensi VIP & trial yang terhubung langsung ke EXID pembeli',
-        'Editor konfigurasi raw yang langsung tersinkronisasi ke repositori server',
-        'Tombol mode maintenance jarak jauh dan broadcast pengumuman pop-up',
-        'Monitor latensi langsung (GitHub API, Cloudflare Gateway, Telegram) & alert login'
-      ]
+      en: 'Separate mobile admin application built to manage licenses, edit raw key configs, push remote maintenance broadcasts, and inspect Cloudflare latency.',
+      id: 'Aplikasi konsol admin terpisah untuk mengelola lisensi pembeli, mengedit konfigurasi key langsung, mengirim broadcast maintenance, serta memantau latensi.'
     },
     portrait: true,
     accent: 'coral',
     countLabel: { en: '5 screens', id: '5 layar' },
-    ctaLabel: { en: 'Inspect 5 Admin Screens', id: 'Lihat 5 Layar Admin' },
-    quickTabs: [
-      { label: 'Licenses', index: 0 },
-      { label: 'Raw Editor', index: 1 },
-      { label: 'Controls', index: 2 },
-      { label: 'Traffic', index: 3 },
-      { label: 'Alerts', index: 4 }
-    ],
     defaultIndex: 0,
     items: [
       { type: 'image', label: '01 Licenses', src: 'assets/images/pevita-hub/01-licenses.jpg', alt: 'Explicator Hub license counters and registration form' },
@@ -171,49 +184,52 @@ export const SHOWCASES = {
   },
   reels: {
     id: 'reels',
+    caseNumber: '04',
     category: 'Field Production',
     categoryId: 'Produksi Lapangan',
     filterGroup: 'reels',
     kicker: '04 · Live Field Reels',
+    titleLines: {
+      en: ['Field', 'Production'],
+      id: ['Produksi', 'Lapangan']
+    },
     title: {
       en: 'Field Production & Roadshows',
       id: 'Produksi Lapangan & Roadshow'
+    },
+    tagline: {
+      en: { prefix: 'On-site logistics, FOH control, and live crowd moments captured across six cities', italic: 'in motion.' },
+      id: { prefix: 'Logistik lapangan, kontrol FOH, dan momen panggung live yang terekam langsung di', italic: 'enam kota.' }
+    },
+    meta: {
+      client: 'Djarum 76, Nestle Dancow, Samsung (#GalaxyS25), Himbara',
+      role: { en: 'PIC Logistic, Manpower & FOH Stage Support', id: 'PIC Logistik, Manpower & Dukungan FOH' },
+      deliverables: { en: '6-City Ops, Stage Load-In, 9 Mobile-Encoded Reels', id: 'Ops 6 Kota, Load-In Panggung, 9 Reel Lapangan' },
+      year: '2024 – 2025'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'THE BRIEF', text: 'Multi-city festivals and corporate galas demand disciplined crew coordination from daytime truss load-in through peak-crowd night show control.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Served as Logistics & Manpower PIC across 6 cities for Festival 76 Indonesia Adalah Kita, 6 cities for Dancow Indonesia Cerdas, 2 cities for Samsung Quest, and Himbara Back to 80s Gala.' },
+        { num: '03', label: 'THE RESULT', text: 'Every show delivered on schedule across Jakarta, Yogyakarta, Surabaya, and regional stops, documented in 9 mobile-ready H.264 event reels and load-in photography.' }
+      ],
+      id: [
+        { num: '01', label: 'BRIEF PROYEK', text: 'Festival multi-kota dan gala korporat menuntut koordinasi kru yang presisi dari tahap load-in panggung siang hari hingga show malam di puncak keramaian.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Bertugas sebagai PIC Logistik & Manpower di 6 kota untuk Festival 76 Indonesia Adalah Kita, 6 kota Dancow Indonesia Cerdas, 2 kota Samsung Quest, dan Himbara Back to 80s Gala.' },
+        { num: '03', label: 'HASIL', text: 'Seluruh acara berjalan tepat jadwal di Jakarta, Yogyakarta, Surabaya, dan kota regional lain, terdokumentasi dalam 9 reel H.264 siap putar dan foto load-in.' }
+      ]
     },
     cardDesc: {
       en: 'FOH control & field logistics across Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Gala.',
       id: 'Kontrol FOH & logistik lapangan di Djarum 76 Festival IAK (6 kota), Dancow Indonesia Cerdas (6 kota), Samsung Quest (#GalaxyS25), dan Himbara Gala.'
     },
     modalDesc: {
-      en: 'All 9 event clips encoded in mobile-compatible Baseline H.264 30fps alongside field photography from Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Back to 80s Gala Dinner.',
-      id: 'Seluruh 9 video dokumentasi lapangan berformat Baseline H.264 30fps beserta foto produksi dari Djarum 76 Festival IAK (6 kota), Dancow Indonesia Cerdas (6 kota), Samsung Quest (#GalaxyS25), dan Himbara Gala Dinner.'
-    },
-    highlights: {
-      en: [
-        'Djarum 76 Festival IAK: FOH show control desk, night stage rig, and Surabaya crowd',
-        'Dancow Indonesia Cerdas: GOR Cipulir Jakarta, UPN Yogyakarta & arena parade',
-        'Samsung Quest (#GalaxyS25): commercial behind-the-scenes shoot across 2 cities',
-        'Himbara Gala Dinner: corporate stage supporting BRI, Bank Mandiri, and BNI'
-      ],
-      id: [
-        'Djarum 76 Festival IAK: meja kontrol FOH, tata lampu panggung malam, dan keramaian Surabaya',
-        'Dancow Indonesia Cerdas: GOR Cipulir Jakarta, UPN Yogyakarta & parade arena',
-        'Samsung Quest (#GalaxyS25): dokumentasi produksi komersial di 2 kota',
-        'Himbara Gala Dinner: dukungan panggung korporat BRI, Bank Mandiri, dan BNI'
-      ]
+      en: 'All 9 event clips encoded in mobile-compatible Baseline H.264 30fps alongside field photography from multi-city activations.',
+      id: 'Seluruh 9 video dokumentasi lapangan berformat Baseline H.264 30fps beserta foto produksi dari aktivasi multi-kota.'
     },
     portrait: false,
     accent: 'midnight',
     countLabel: { en: '9 reels + still', id: '9 reel + foto' },
-    ctaLabel: { en: 'Watch 9 Field Reels', id: 'Tonton 9 Reel' },
-    quickTabs: [
-      { label: '76 FOH', index: 0 },
-      { label: '76 Crowd', index: 1 },
-      { label: '76 Stage', index: 2 },
-      { label: 'Dancow JKT', index: 4 },
-      { label: 'Dancow YK', index: 5 },
-      { label: 'Samsung', index: 7 },
-      { label: 'Himbara', index: 8 }
-    ],
     defaultIndex: 0,
     items: [
       { type: 'video', label: '76 FOH Desk', src: 'assets/videos/djarum76-foh.mp4', poster: 'assets/images/field/djarum76-foh-poster.jpg', alt: 'Festival 76 Surabaya FOH desk and live stage' },
@@ -229,37 +245,6 @@ export const SHOWCASES = {
     ]
   }
 };
-
-export const HERO_REEL_TILES = [
-  {
-    key: 'spatial',
-    src: 'assets/images/projects/dancow-gate-front.jpg',
-    tag: '01 · 3D Gate',
-    dim: '1200 × 675',
-    caption: { en: 'Dancow 6-city open-book archway', id: 'Gerbang buku terbuka Dancow 6 kota' }
-  },
-  {
-    key: 'workspace',
-    src: 'assets/images/pevita-workspace/02-main-menu.jpg',
-    tag: '02 · Pevita App',
-    dim: '57+ Modules',
-    caption: { en: 'Utility & boost app for ID & global buyers', id: 'Aplikasi utilitas untuk pembeli ID & global' }
-  },
-  {
-    key: 'hub',
-    src: 'assets/images/pevita-hub/01-licenses.jpg',
-    tag: '03 · Admin Hub',
-    dim: 'EXID & DNS',
-    caption: { en: 'License console & Cloudflare telemetry', id: 'Konsol lisensi & telemetri Cloudflare' }
-  },
-  {
-    key: 'spatial',
-    src: 'assets/images/projects/display-stand-spec.jpg',
-    tag: '04 · POSM cm',
-    dim: 'Shop Spec',
-    caption: { en: 'Pilihan Nikmat centimeter elevation spec', id: 'Gambar kerja sentimeter Pilihan Nikmat' }
-  }
-];
 
 export const RECEIPT_ITEMS = [
   { qty: '1×', name: 'Dancow Indonesia Cerdas', meta: '3D Layouts & Field PIC', result: '6 CITIES' },
@@ -362,21 +347,6 @@ export const SKILL_CARDS = [
     image: 'assets/images/pevita-workspace/07-multi-cloud.jpg',
     portrait: true
   }
-];
-
-export const CAPABILITIES = [
-  { num: '01', tag: 'Spatial', title: 'SketchUp 3D Layout', note: 'Entrance gates, arena stages & tent zoning' },
-  { num: '02', tag: 'POSM', title: 'Technical Specs (cm)', note: 'Orthographic elevation & fabrication sheets' },
-  { num: '03', tag: 'Visual', title: '2D & 3D Merch Mockups', note: 'Branded booth & product display renders' },
-  { num: '04', tag: 'Web', title: 'HTML5, CSS3 & React', note: 'Interactive web interfaces & responsive UI' },
-  { num: '05', tag: 'Product', title: 'AI-Assisted Shipping', note: 'Mobile utility workflows & rapid releases' },
-  { num: '06', tag: 'Edge', title: 'Cloudflare Endpoints', note: 'Gateway routing & live latency monitoring' },
-  { num: '07', tag: 'Infra', title: 'Custom Domain & SSL', note: 'Exabytes DNS & GitHub Pages HTTPS setup' },
-  { num: '08', tag: 'Billing', title: 'HTML Invoicing & Keys', note: 'Buyer billing, EXID mapping & licensing' },
-  { num: '09', tag: 'Field', title: 'Event Logistics PIC', note: '6-city roadshow manpower & load-in ops' },
-  { num: '10', tag: 'Stage', title: 'FOH & Show Support', note: 'Festival 76, Dancow arena & gala dinners' },
-  { num: '11', tag: 'Care', title: 'Bilingual Support (ID/EN)', note: 'Domestic & international buyer onboarding' },
-  { num: '12', tag: 'Ops', title: 'Briefing & Docs', note: 'Crew coordination, public speaking & Word' }
 ];
 
 export const TIMELINE = [

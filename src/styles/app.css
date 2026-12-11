@@ -2941,3 +2941,616 @@ html[data-theme="dark"] .skills-cobalt-band {
     height: clamp(320px, 52dvh, 450px);
   }
 }
+
+/* =========================================================
+   Clean Hero Alignment (without preview box)
+   ========================================================= */
+.hero-stage-clean {
+  align-items: center;
+}
+
+/* =========================================================
+   True Sticky Vertical Scroll-Stacking Folder Cards (Juno)
+   NOTE: overflow: clip preserves position: sticky across all mobile browsers!
+   ========================================================= */
+.skills-cobalt-band {
+  overflow: clip !important;
+}
+
+.skills-stack-wrap {
+  max-width: 720px;
+}
+
+.sticky-folder-rail {
+  position: sticky;
+  top: 74px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding-inline: 0.15rem;
+  margin-bottom: -44px;
+  pointer-events: auto;
+}
+
+.rail-slot-btn {
+  min-height: 44px;
+  border-radius: 13px 13px 0 0;
+  border: 1.5px dashed rgba(246, 240, 228, 0.42);
+  border-bottom: 0;
+  background: rgba(12, 14, 43, 0.14);
+  color: rgba(246, 240, 228, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sticky-folder-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 8svh, 5rem);
+  padding-bottom: 1.5rem;
+}
+
+.stack-folder-unit {
+  position: sticky;
+  top: 74px;
+  z-index: calc(var(--stack-index, 1) + 2);
+  scroll-margin-top: 76px;
+}
+
+.folder-tab-row-single {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding-inline: 0.15rem;
+}
+
+.attached-folder-tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 13px 13px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.stack-folder-body {
+  border-radius: 0 20px 20px 20px;
+  padding: clamp(1.15rem, 3vw, 1.65rem);
+  box-shadow: 0 -8px 28px rgba(12, 14, 43, 0.22), 0 22px 48px rgba(12, 14, 43, 0.3);
+}
+
+.stack-folder-unit:not(:first-child) .stack-folder-body {
+  border-radius: 20px;
+}
+
+.attached-folder-tab.is-lime,
+.stack-folder-body.is-lime {
+  background: #D9F65B;
+  color: #0C0E2B;
+}
+
+.attached-folder-tab.is-coral,
+.stack-folder-body.is-coral {
+  background: #FF6B2C;
+  color: #0C0E2B;
+}
+
+.attached-folder-tab.is-cream,
+.stack-folder-body.is-cream {
+  background: #F6F0E4;
+  color: #0C0E2B;
+}
+
+.attached-folder-tab.is-midnight,
+.stack-folder-body.is-midnight {
+  background: #0C0E2B;
+  color: #F6F0E4;
+}
+
+.attached-folder-tab.is-sand,
+.stack-folder-body.is-sand {
+  background: #EDE5D5;
+  color: #0C0E2B;
+}
+
+.stack-folder-body.is-cream .folder-copy h3 .serif-italic {
+  color: #2B36F2;
+}
+
+.stack-folder-body.is-midnight .folder-copy h3 .serif-italic {
+  color: #D9F65B;
+}
+
+.stack-folder-body.is-midnight .folder-card-foot {
+  border-top-color: rgba(246, 240, 228, 0.2);
+}
+
+.stack-folder-body.is-midnight .folder-go-btn {
+  background: #D9F65B;
+  color: #0C0E2B;
+}
+
+/* =========================================================
+   Editorial Juno-Style Case Study Page (#project/*)
+   ========================================================= */
+.cs-hero-band {
+  background: var(--bg);
+  color: var(--ink);
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.cs-narrow {
+  max-width: 820px;
+}
+
+.cs-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.cs-case-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.cs-all-work-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.cs-mega-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9.5vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.cs-rule {
+  height: 1px;
+  background: var(--border-strong);
+  margin-block: clamp(1.4rem, 3vw, 2.15rem);
+}
+
+.cs-tagline {
+  margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.cs-tagline .serif-italic {
+  font-size: 1.08em;
+  color: var(--cobalt);
+}
+
+html[data-theme="dark"] .cs-tagline .serif-italic {
+  color: var(--lime);
+}
+
+.cs-meta-table {
+  margin: 0 0 clamp(2rem, 4.5vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+
+.cs-meta-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.cs-meta-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.cs-meta-row dd {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cs-hero-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 4px solid #0C0E2B;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #0C0E2B;
+  cursor: pointer;
+  box-shadow: var(--shadow-pass);
+}
+
+html[data-theme="dark"] .cs-hero-frame {
+  border-color: rgba(246, 240, 228, 0.25);
+}
+
+.cs-hero-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cs-hero-frame.is-portrait-hero {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 50% 42%, #242964 0%, #0C0E2B 100%);
+}
+
+.cs-hero-frame.is-portrait-hero img {
+  width: auto;
+  max-height: clamp(340px, 60svh, 540px);
+  aspect-ratio: auto;
+  border-radius: 14px;
+  border: 1.5px solid rgba(246, 240, 228, 0.22);
+}
+
+.cs-video-frame {
+  cursor: default;
+}
+
+.cs-video-frame video {
+  width: 100%;
+  max-height: 62svh;
+  object-fit: contain;
+}
+
+.cs-zoom-tag {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: rgba(12, 14, 43, 0.88);
+  border: 1px solid rgba(246, 240, 228, 0.25);
+  color: #F6F0E4;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Band 2: Midnight Editorial Story Band */
+.cs-story-band {
+  background: #0C0E2B;
+  color: #F6F0E4;
+  padding-block: clamp(3.25rem, 7vw, 5.5rem);
+}
+
+.cs-story-h2 {
+  margin: 0.35rem 0 clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #F6F0E4;
+}
+
+.cs-story-h2 .serif-italic {
+  color: #D9F65B;
+}
+
+.cs-chapters {
+  border-top: 1px solid rgba(246, 240, 228, 0.16);
+}
+
+.cs-chapter-row {
+  padding-block: clamp(1.65rem, 3.5vw, 2.35rem);
+  border-bottom: 1px solid rgba(246, 240, 228, 0.16);
+}
+
+.cs-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+}
+
+.cs-chapter-num {
+  color: #D9F65B;
+  font-weight: 500;
+}
+
+.cs-chapter-label {
+  color: #A3A7CC;
+}
+
+.cs-chapter-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #F6F0E4;
+}
+
+/* Band 3: Complete Visual Gallery & Reels Theater */
+.cs-gallery-band {
+  background: var(--bg);
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.cs-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.cs-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cs-gallery-grid.is-portrait-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cs-gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.cs-gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobalt);
+}
+
+.cs-gallery-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0C0E2B;
+}
+
+.cs-gallery-card.is-phone-card .cs-gallery-img-wrap {
+  aspect-ratio: 9 / 17;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #242964 0%, #0C0E2B 100%);
+}
+
+.cs-gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-gallery-card.is-phone-card .cs-gallery-img-wrap img {
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cs-gallery-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.35rem 0.2rem;
+}
+
+.cs-gallery-cap strong {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cs-gallery-cap span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Reels Theater inside Case Study 04 */
+.cs-reels-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cs-reel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cs-reel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.cs-reel-pill.is-active {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--cobalt-ink);
+}
+
+.cs-active-reel-box {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid #0C0E2B;
+  background: #0C0E2B;
+  color: #F6F0E4;
+}
+
+.cs-reel-player video {
+  width: 100%;
+  max-height: 62svh;
+  object-fit: contain;
+  background: #07081B;
+}
+
+.cs-reel-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+}
+
+.cs-reel-caption-bar strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.cs-reel-caption-bar span {
+  font-size: 0.84rem;
+  color: #A3A7CC;
+}
+
+.cs-still-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 480px);
+}
+
+/* Footer Case Study Switcher & Next Banner */
+.cs-footer-nav {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cs-quick-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cs-next-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border-radius: 24px;
+  border: 0;
+  background: #0C0E2B;
+  color: #F6F0E4;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.cs-next-banner:hover {
+  transform: translateY(-2px);
+}
+
+.cs-next-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.6vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cs-next-arrow {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #D9F65B;
+  color: #0C0E2B;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 820px) {
+  .cs-gallery-grid,
+  .cs-gallery-grid.is-portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-meta-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+  }
+
+  .cs-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-gallery-grid.is-portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}

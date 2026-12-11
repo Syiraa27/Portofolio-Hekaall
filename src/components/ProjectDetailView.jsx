@@ -6,36 +6,19 @@ const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'reels'];
 
 export default function ProjectDetailView({ projectKey, lang, onSelectProject, onBack }) {
   const suite = SHOWCASES[projectKey];
-  const [index, setIndex] = useState(suite ? suite.defaultIndex : 0);
-  const [videoStatus, setVideoStatus] = useState('');
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [activeReelIdx, setActiveReelIdx] = useState(0);
+  const [lightboxIdx, setLightboxIdx] = useState(null);
   const [zoomed, setZoomed] = useState(false);
 
-  const videoRef = useRef(null);
-  const thumbsRef = useRef(null);
   const canvasRef = useRef(null);
-  const touchRef = useRef({ x: 0, y: 0 });
   const lbTouchRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (!suite) return;
-    setIndex(suite.defaultIndex || 0);
-    setLightboxOpen(false);
+    setActiveReelIdx(0);
+    setLightboxIdx(null);
     setZoomed(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [projectKey, suite]);
-
-  // Horizontal-only centering on active thumbnail strip
-  useEffect(() => {
-    const container = thumbsRef.current;
-    if (!container) return;
-    const activeBtn = container.children[index];
-    if (activeBtn) {
-      const targetLeft = activeBtn.offsetLeft - (container.clientWidth - activeBtn.clientWidth) / 2;
-      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-    }
-  }, [index, projectKey]);
+  }, [projectKey]);
 
   useEffect(() => {
     if (zoomed && canvasRef.current) {
@@ -50,274 +33,332 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
   useEffect(() => {
     if (!suite) return;
-    const len = suite.items.length;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (lightboxOpen) {
-          setLightboxOpen(false);
+        if (lightboxIdx !== null) {
+          setLightboxIdx(null);
           setZoomed(false);
         } else {
           onBack();
         }
-      } else if (e.key === 'ArrowRight') {
-        if (lightboxOpen) stepLightbox(1);
-        else setIndex((i) => (i + 1) % len);
-      } else if (e.key === 'ArrowLeft') {
-        if (lightboxOpen) stepLightbox(-1);
-        else setIndex((i) => (i - 1 + len) % len);
+      } else if (lightboxIdx !== null && e.key === 'ArrowRight') {
+        stepLightbox(1);
+      } else if (lightboxIdx !== null && e.key === 'ArrowLeft') {
+        stepLightbox(-1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [suite, lightboxOpen, index, onBack]);
+  }, [suite, lightboxIdx, onBack]);
 
   if (!suite) return null;
 
-  const item = suite.items[index] || suite.items[0];
-  const isPortrait = suite.portrait;
-  const imageCount = suite.items.filter((e) => e.type === 'image').length;
+  const isReels = suite.id === 'reels';
+  const heroItem = suite.items[suite.defaultIndex] || suite.items[0];
+  const imageItems = suite.items
+    .map((entry, idx) => ({ ...entry, origIdx: idx }))
+    .filter((entry) => entry.type === 'image');
+  const videoItems = suite.items.filter((entry) => entry.type === 'video');
+  const currentReel = videoItems[activeReelIdx] || videoItems[0];
+
   const currentPos = SUITE_KEYS.indexOf(projectKey);
   const nextSuiteKey = SUITE_KEYS[(currentPos + 1) % SUITE_KEYS.length];
   const nextSuite = SHOWCASES[nextSuiteKey];
 
-  const stepItem = (dir) => {
-    const len = suite.items.length;
-    setIndex((prev) => (prev + dir + len) % len);
+  const openImageAt = (origIdx) => {
+    const pos = imageItems.findIndex((entry) => entry.origIdx === origIdx);
+    if (pos >= 0) {
+      setZoomed(false);
+      setLightboxIdx(pos);
+    }
   };
 
   const stepLightbox = (dir) => {
-    const len = suite.items.length;
-    for (let s = 1; s <= len; s += 1) {
-      const next = (index + dir * s + len * 2) % len;
-      if (suite.items[next].type === 'image') {
-        setIndex(next);
-        setZoomed(false);
-        return;
-      }
-    }
+    if (!imageItems.length || lightboxIdx === null) return;
+    setLightboxIdx((prev) => (prev + dir + imageItems.length) % imageItems.length);
+    setZoomed(false);
   };
 
-  const handleExpandAction = () => {
-    if (item.type === 'video' && videoRef.current) {
-      if (videoRef.current.requestFullscreen) {
-        videoRef.current.requestFullscreen().catch(() => {});
-      } else if (videoRef.current.webkitEnterFullscreen) {
-        videoRef.current.webkitEnterFullscreen();
-      }
-      return;
-    }
-    setZoomed(false);
-    setLightboxOpen(true);
-  };
+  const activeLbItem = lightboxIdx !== null ? imageItems[lightboxIdx] : null;
 
   return (
     <motion.div
-      className="project-page-view"
-      initial={{ opacity: 0, y: 16 }}
+      className="case-study-page"
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* Dedicated Project Page Sub-Header + Tab Switcher */}
-      <div className="project-subbar">
-        <div className="wrap project-subbar-inner">
-          <button type="button" className="back-pill-btn" onClick={onBack}>
-            <span>←</span>
-            <span>{lang === 'id' ? 'Kembali ke Karya' : 'All Projects'}</span>
-          </button>
+      {/* BAND 1: Warm Editorial Cream Case Study Header & Metadata Table */}
+      <section className="cs-hero-band">
+        <div className="wrap cs-narrow">
+          <div className="cs-top-row">
+            <span className="cs-case-code">( CASE STUDY {suite.caseNumber} )</span>
+            <button type="button" className="cs-all-work-btn" onClick={onBack}>
+              <span>←</span>
+              <span>{lang === 'id' ? 'SEMUA KARYA' : 'ALL WORK'}</span>
+            </button>
+          </div>
 
-          <div className="project-switch-tabs" role="tablist" aria-label="Switch project tab">
-            {SUITE_KEYS.map((key, idx) => {
-              const s = SHOWCASES[key];
-              const isAct = key === projectKey;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isAct}
-                  className={`proj-tab-pill${isAct ? ' is-active' : ''}`}
-                  onClick={() => onSelectProject(key)}
-                >
-                  <span>0{idx + 1}</span>
-                  <span>
-                    {key === 'spatial'
-                      ? '3D'
-                      : key === 'workspace'
-                        ? 'Workspace'
-                        : key === 'hub'
-                          ? 'Hub'
-                          : 'Reels'}
-                  </span>
-                </button>
-              );
-            })}
+          <h1 className="cs-mega-title">
+            <span>{suite.titleLines[lang][0]}</span>
+            <span>{suite.titleLines[lang][1]}</span>
+          </h1>
+
+          <div className="cs-rule" />
+
+          <p className="cs-tagline">
+            {suite.tagline[lang].prefix}{' '}
+            <em className="serif-italic">{suite.tagline[lang].italic}</em>
+          </p>
+
+          <dl className="cs-meta-table">
+            <div className="cs-meta-row">
+              <dt>{lang === 'id' ? 'KLIEN' : 'CLIENT'}</dt>
+              <dd>{suite.meta.client}</dd>
+            </div>
+            <div className="cs-meta-row">
+              <dt>{lang === 'id' ? 'PERAN' : 'ROLE'}</dt>
+              <dd>{suite.meta.role[lang]}</dd>
+            </div>
+            <div className="cs-meta-row">
+              <dt>{lang === 'id' ? 'CAKUPAN' : 'DELIVERABLES'}</dt>
+              <dd>{suite.meta.deliverables[lang]}</dd>
+            </div>
+            <div className="cs-meta-row">
+              <dt>{lang === 'id' ? 'TAHUN' : 'YEAR'}</dt>
+              <dd>{suite.meta.year}</dd>
+            </div>
+          </dl>
+
+          {/* Framed Flagship Visual */}
+          {isReels && currentReel ? (
+            <div className="cs-hero-frame cs-video-frame">
+              <video
+                key={currentReel.src}
+                src={currentReel.src}
+                poster={currentReel.poster}
+                controls
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={currentReel.alt}
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={`cs-hero-frame${suite.portrait ? ' is-portrait-hero' : ''}`}
+              onClick={() => openImageAt(suite.defaultIndex)}
+              aria-label="Open flagship visual fullscreen"
+            >
+              <img src={heroItem.src} alt={heroItem.alt} />
+              <span className="cs-zoom-tag">
+                {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
+              </span>
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* BAND 2: Deep Midnight Editorial Story Band (01 THE BRIEF / 02 THE EXECUTION / 03 THE RESULT) */}
+      <section className="cs-story-band">
+        <div className="wrap cs-narrow">
+          <span className="midnight-mono">
+            {lang === 'id' ? '( CERITA PROYEK )' : '( THE STORY )'}
+          </span>
+          <h2 className="cs-story-h2">
+            {lang === 'id' ? (
+              <>
+                Bagaimana ini <em className="serif-italic">dikerjakan.</em>
+              </>
+            ) : (
+              <>
+                How it came <em className="serif-italic">together.</em>
+              </>
+            )}
+          </h2>
+
+          <div className="cs-chapters">
+            {suite.story[lang].map((chapter) => (
+              <article key={chapter.num} className="cs-chapter-row">
+                <div className="cs-chapter-head">
+                  <span className="cs-chapter-num">{chapter.num}</span>
+                  <span className="cs-chapter-label">{chapter.label}</span>
+                </div>
+                <p className="cs-chapter-text">{chapter.text}</p>
+              </article>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="wrap project-page-body">
-        <header className="project-page-header">
-          <div className="project-page-meta">
-            <span className={`work-cat-badge is-${suite.accent}`}>
-              {lang === 'id' ? suite.categoryId : suite.category}
-            </span>
-            <span className="mono-label">{suite.kicker}</span>
-            <span className="mono-label">{suite.countLabel[lang]}</span>
-          </div>
-          <h1 className="project-page-title">{suite.title[lang]}</h1>
-          <p className="project-page-lead">{suite.modalDesc[lang]}</p>
-        </header>
-
-        <div className="project-page-grid">
-          <div className="project-viewer-pane">
-            <div
-              className={`viewer-stage project-stage-lg${isPortrait ? ' is-portrait-stage' : ''}`}
-              onTouchStart={(e) => {
-                if (e.target.closest('video, button') || !e.changedTouches[0]) {
-                  touchRef.current.x = 0;
-                  return;
-                }
-                touchRef.current = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-              }}
-              onTouchEnd={(e) => {
-                if (!touchRef.current.x || !e.changedTouches[0]) return;
-                const dx = e.changedTouches[0].clientX - touchRef.current.x;
-                const dy = e.changedTouches[0].clientY - touchRef.current.y;
-                touchRef.current.x = 0;
-                if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                  stepItem(dx < 0 ? 1 : -1);
-                }
-              }}
-            >
-              {item.type === 'video' ? (
-                <video
-                  key={item.src}
-                  ref={videoRef}
-                  src={item.src}
-                  poster={item.poster || ''}
-                  controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-label={item.alt}
-                  onLoadStart={() => setVideoStatus('Loading video...')}
-                  onCanPlay={() => setVideoStatus('')}
-                  onPlaying={() => {
-                    setVideoStatus('');
-                    setVideoPlaying(true);
-                  }}
-                  onPause={() => setVideoPlaying(false)}
-                  onError={() => setVideoStatus('Stream error: open MP4 link below')}
-                />
-              ) : (
-                <img key={item.src} src={item.src} alt={item.alt} onClick={handleExpandAction} />
-              )}
-
-              {item.type === 'video' && videoStatus && (
-                <div className="viewer-status-pill">{videoStatus}</div>
-              )}
-
-              <button
-                type="button"
-                className="viewer-full-btn"
-                onClick={handleExpandAction}
-                aria-label="Open fullscreen detail"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="15 3 21 3 21 9" />
-                  <polyline points="9 21 3 21 3 15" />
-                  <line x1="21" y1="3" x2="14" y2="10" />
-                  <line x1="3" y1="21" x2="10" y2="14" />
-                </svg>
-                <span>Full</span>
-              </button>
+      {/* BAND 3: Complete Visual Gallery (All Renders / Screens / Reels with 2x Fullscreen Lightbox) */}
+      <section className="cs-gallery-band">
+        <div className="wrap">
+          <div className="cs-gallery-head">
+            <div>
+              <span className="mono-label">
+                {lang === 'id'
+                  ? `( GALERI LENGKAP · ${suite.items.length} ASET )`
+                  : `( COMPLETE ARCHIVE · ${suite.items.length} ASSETS )`}
+              </span>
+              <h2 className="editorial-h2">
+                {isReels ? (
+                  lang === 'id' ? (
+                    <>
+                      Semua <em className="serif-italic">reel lapangan.</em>
+                    </>
+                  ) : (
+                    <>
+                      All <em className="serif-italic">field reels.</em>
+                    </>
+                  )
+                ) : lang === 'id' ? (
+                  <>
+                    Inspeksi <em className="serif-italic">setiap detail.</em>
+                  </>
+                ) : (
+                  <>
+                    Inspect <em className="serif-italic">every frame.</em>
+                  </>
+                )}
+              </h2>
             </div>
-
-            <div className="viewer-stepper-bar">
-              <button type="button" className="stepper-icon-btn" onClick={() => stepItem(-1)} aria-label="Previous item">
-                ‹
-              </button>
-              <div className="viewer-caption">
-                <strong>{item.label}</strong>
-                <span>{index + 1} / {suite.items.length}</span>
-              </div>
-              <button type="button" className="stepper-icon-btn" onClick={() => stepItem(1)} aria-label="Next item">
-                ›
-              </button>
-            </div>
-
-            {item.type === 'video' && (
-              <div className="viewer-video-bar">
-                <button
-                  type="button"
-                  className="quick-chip is-active"
-                  onClick={() => {
-                    const v = videoRef.current;
-                    if (!v) return;
-                    if (v.paused) v.play().catch(() => {});
-                    else v.pause();
-                  }}
-                >
-                  {videoPlaying ? 'Pause Video' : 'Play Video'}
-                </button>
-                <a className="quick-chip link-chip" href={item.src} target="_blank" rel="noopener noreferrer">
-                  Open MP4 File ↗
-                </a>
-              </div>
+            {!isReels && (
+              <span className="mono-label">
+                {lang === 'id' ? 'Ketuk foto mana saja untuk Zoom 2x' : 'Tap any frame for Fullscreen 2x Zoom'}
+              </span>
             )}
+          </div>
 
-            <div
-              ref={thumbsRef}
-              className={`viewer-filmstrip${isPortrait ? ' is-portrait-strip' : ''}`}
-              role="group"
-              aria-label="Select item in showcase"
-            >
+          {isReels ? (
+            <div className="cs-reels-showcase">
+              <div className="cs-reel-pills" role="tablist" aria-label="Select event reel">
+                {videoItems.map((vid, vIdx) => (
+                  <button
+                    key={vid.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={vIdx === activeReelIdx}
+                    className={`cs-reel-pill${vIdx === activeReelIdx ? ' is-active' : ''}`}
+                    onClick={() => setActiveReelIdx(vIdx)}
+                  >
+                    <span>0{vIdx + 1}</span>
+                    <span>{vid.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              {currentReel && (
+                <div className="cs-active-reel-box">
+                  <div className="cs-reel-player">
+                    <video
+                      key={currentReel.src}
+                      src={currentReel.src}
+                      poster={currentReel.poster}
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      aria-label={currentReel.alt}
+                    />
+                  </div>
+                  <div className="cs-reel-caption-bar">
+                    <div>
+                      <strong>{currentReel.label}</strong>
+                      <span>{currentReel.alt}</span>
+                    </div>
+                    <a className="btn-editorial btn-ink-outline btn-sm" href={currentReel.src} target="_blank" rel="noopener noreferrer">
+                      Open MP4 ↗
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {imageItems.length > 0 && (
+                <div className="cs-still-grid">
+                  {imageItems.map((still) => (
+                    <button
+                      key={still.src}
+                      type="button"
+                      className="cs-gallery-card"
+                      onClick={() => openImageAt(still.origIdx)}
+                    >
+                      <div className="cs-gallery-img-wrap">
+                        <img src={still.src} alt={still.alt} loading="lazy" />
+                      </div>
+                      <div className="cs-gallery-cap">
+                        <strong>{still.label}</strong>
+                        <span>Fullscreen ↗</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className={`cs-gallery-grid${suite.portrait ? ' is-portrait-grid' : ''}`}>
               {suite.items.map((entry, idx) => (
                 <button
                   key={entry.src}
                   type="button"
-                  className={`filmstrip-thumb${idx === index ? ' is-active' : ''}`}
-                  onClick={() => setIndex(idx)}
-                  aria-label={`${entry.label} (${idx + 1} of ${suite.items.length})`}
-                  aria-pressed={idx === index}
+                  className={`cs-gallery-card${suite.portrait ? ' is-phone-card' : ''}`}
+                  onClick={() => openImageAt(idx)}
                 >
-                  <img src={entry.type === 'video' ? entry.poster : entry.src} alt="" loading="lazy" />
+                  <div className="cs-gallery-img-wrap">
+                    <img src={entry.src} alt={entry.alt} loading="lazy" />
+                  </div>
+                  <div className="cs-gallery-cap">
+                    <strong>{entry.label}</strong>
+                    <span>{String(idx + 1).padStart(2, '0')} / {String(suite.items.length).padStart(2, '0')} ↗</span>
+                  </div>
                 </button>
               ))}
             </div>
-          </div>
+          )}
 
-          <aside className="project-spec-pane">
-            <span className="mono-label">
-              {lang === 'id' ? '( ringkasan & cakupan )' : '( scope & highlights )'}
-            </span>
-            <ul className="showcase-brief-list">
-              {suite.highlights[lang].map((point) => (
-                <li key={point}>{point}</li>
+          {/* Bottom Case-Study Switcher & Next Project Banner */}
+          <div className="cs-footer-nav">
+            <div className="cs-quick-switch" role="tablist" aria-label="Switch case study">
+              {SUITE_KEYS.map((key, idx) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`proj-tab-pill${key === projectKey ? ' is-active' : ''}`}
+                  onClick={() => onSelectProject(key)}
+                >
+                  <span>0{idx + 1}</span>
+                  <span>
+                    {key === 'spatial' ? '3D' : key === 'workspace' ? 'Workspace' : key === 'hub' ? 'Hub' : 'Reels'}
+                  </span>
+                </button>
               ))}
-            </ul>
+            </div>
 
             <button
               type="button"
-              className="next-project-card"
+              className="cs-next-banner"
               onClick={() => onSelectProject(nextSuiteKey)}
             >
-              <span className="mono-label">
-                {lang === 'id' ? 'PROYEK BERIKUTNYA →' : 'NEXT PROJECT →'}
-              </span>
-              <strong>{nextSuite.title[lang]}</strong>
-              <small>{nextSuite.countLabel[lang]}</small>
+              <div>
+                <span className="midnight-mono">
+                  {lang === 'id' ? 'STUDI KASUS BERIKUTNYA' : 'NEXT CASE STUDY'}
+                </span>
+                <strong>{nextSuite.title[lang]}</strong>
+              </div>
+              <span className="cs-next-arrow" aria-hidden="true">↗</span>
             </button>
-          </aside>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Fullscreen Detail Lightbox + 2x Zoom */}
       <AnimatePresence>
-        {lightboxOpen && item.type === 'image' && (
+        {activeLbItem && (
           <motion.div
             className="lightbox-overlay"
             initial={{ opacity: 0 }}
@@ -329,8 +370,8 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
           >
             <div className="lightbox-top">
               <div className="lightbox-meta">
-                <strong>{item.label}</strong>
-                <span>{index + 1} / {suite.items.length}</span>
+                <strong>{activeLbItem.label}</strong>
+                <span>{lightboxIdx + 1} / {imageItems.length}</span>
               </div>
               <div className="lightbox-actions">
                 <button
@@ -341,14 +382,14 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 >
                   {zoomed ? 'Fit 1x' : 'Zoom 2x'}
                 </button>
-                <a className="lb-pill link-chip" href={item.src} target="_blank" rel="noopener noreferrer">
+                <a className="lb-pill link-chip" href={activeLbItem.src} target="_blank" rel="noopener noreferrer">
                   Original
                 </a>
                 <button
                   type="button"
                   className="lb-close-btn"
                   onClick={() => {
-                    setLightboxOpen(false);
+                    setLightboxIdx(null);
                     setZoomed(false);
                   }}
                   aria-label="Close fullscreen"
@@ -378,14 +419,14 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 }
               }}
             >
-              <img src={item.src} alt={item.alt} onClick={() => setZoomed((z) => !z)} />
+              <img src={activeLbItem.src} alt={activeLbItem.alt} onClick={() => setZoomed((z) => !z)} />
             </div>
 
             <div className="lightbox-bottom">
               <button
                 type="button"
                 className="lb-step-btn"
-                disabled={imageCount <= 1}
+                disabled={imageItems.length <= 1}
                 onClick={() => stepLightbox(-1)}
                 aria-label="Previous image"
               >
@@ -393,13 +434,13 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               </button>
               <span className="lb-hint">
                 {lang === 'id'
-                  ? 'Tap gambar atau tombol Zoom untuk melihat detail'
+                  ? 'Tap gambar atau Zoom untuk melihat detail'
                   : 'Tap image or press Zoom to inspect details'}
               </span>
               <button
                 type="button"
                 className="lb-step-btn"
-                disabled={imageCount <= 1}
+                disabled={imageItems.length <= 1}
                 onClick={() => stepLightbox(1)}
                 aria-label="Next image"
               >
