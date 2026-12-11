@@ -14,10 +14,10 @@ export default function WorkShowcase({ lang, onOpenProject }) {
   const videoRef = useRef(null);
 
   const filters = [
-    { id: 'all', label: lang === 'id' ? 'Semua (4)' : 'All (4)' },
+    { id: 'all', label: lang === 'id' ? 'Semua' : 'All (4)' },
     { id: 'spatial', label: '3D Spatial' },
-    { id: 'apps', label: lang === 'id' ? 'Aplikasi (2)' : 'Apps (2)' },
-    { id: 'reels', label: lang === 'id' ? 'Reel Lapangan' : 'Field Reels' }
+    { id: 'apps', label: lang === 'id' ? 'Aplikasi' : 'Apps (2)' },
+    { id: 'reels', label: 'Reels' }
   ];
 
   const visible = SUITE_META.filter((m) => {
@@ -103,19 +103,17 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                 layout
                 key={meta.id}
                 className="juno-project-card"
-                style={{ '--card-tilt': `${meta.tilt}deg` }}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                whileHover={{ y: -6, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 26 }}
                 onClick={() => onOpenProject(meta.id)}
               >
-                <div className={`starburst-badge is-${meta.stickerTone}`} aria-hidden="true">
-                  <span>{meta.sticker}</span>
-                </div>
-
                 <div className={`juno-card-media${suite.portrait ? ' is-phone-media' : ''}`}>
+                  <span className={`card-corner-badge is-${meta.stickerTone}`}>
+                    {meta.sticker}
+                  </span>
                   {isReels ? (
                     <video
                       ref={videoRef}

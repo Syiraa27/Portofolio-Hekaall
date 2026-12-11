@@ -72,7 +72,7 @@ export default function BackstagePass({ lang }) {
           <div className="pass-face pass-front">
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
-              <span className="pass-badge-lime">ALL ACCESS</span>
+              <span className="pass-badge-lime">ABOUT ME</span>
               <span className="pass-num">NO. 026</span>
             </div>
 
@@ -84,7 +84,6 @@ export default function BackstagePass({ lang }) {
                 height="786"
                 draggable={false}
               />
-              <span className="pass-status-sticker">ON SITE · 6 CITIES</span>
             </div>
 
             <div className="pass-identity">

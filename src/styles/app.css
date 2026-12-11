@@ -3554,3 +3554,102 @@ html[data-theme="dark"] .cs-hero-frame {
     gap: 0.75rem;
   }
 }
+
+/* =========================================================
+   Scroll Auto-Hide Floating Header + Clean Fullscreen Stacking
+   ========================================================= */
+.floating-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  padding-block: 0.65rem 0;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.floating-nav-wrap.is-hidden {
+  transform: translate3d(0, -125%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-nav-wrap.is-hidden .floating-pill-nav {
+  pointer-events: none;
+}
+
+#main-content {
+  padding-top: 74px;
+}
+
+/* Sticky folder deck uses clean top offset when header hides on scroll down */
+.sticky-folder-rail,
+.stack-folder-unit {
+  top: 14px;
+  scroll-margin-top: 16px;
+}
+
+/* =========================================================
+   Selected Work Precision Alignment & Contained Corner Badge
+   ========================================================= */
+.work-filter-bar {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.work-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.work-filter-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0 0.85rem;
+}
+
+.juno-work-grid {
+  padding-top: 0;
+  gap: 1.5rem;
+}
+
+.juno-project-card {
+  transform: none !important;
+  border-radius: 22px;
+  padding: 0.85rem;
+}
+
+.juno-card-media {
+  position: relative;
+  border-radius: 15px;
+}
+
+.card-corner-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 3;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(12, 14, 43, 0.28);
+  pointer-events: none;
+}
+
+.card-corner-badge.is-lime {
+  background: #D9F65B;
+  color: #0C0E2B;
+}
+
+.card-corner-badge.is-coral {
+  background: #FF6B2C;
+  color: #0C0E2B;
+}

@@ -1,8 +1,34 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpenCv, onNavigateSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Auto-hide navbar when scrolling down for fullscreen reading; reveal on scroll up or near top
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        const delta = y - lastScrollY.current;
+        if (y <= 64) {
+          setNavHidden(false);
+        } else if (delta > 6) {
+          setNavHidden(true);
+        } else if (delta < -6) {
+          setNavHidden(false);
+        }
+        lastScrollY.current = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('nav-drawer-open', menuOpen);
@@ -10,8 +36,8 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
   }, [menuOpen]);
 
   const navItems = [
-    { href: '#work', label: lang === 'id' ? 'Karya' : 'Work' },
     { href: '#services', label: lang === 'id' ? 'Keahlian' : 'Skills' },
+    { href: '#work', label: lang === 'id' ? 'Karya' : 'Work' },
     { href: '#receipts', label: lang === 'id' ? 'Bukti' : 'Receipts' },
     { href: '#contact', label: lang === 'id' ? 'Kontak' : 'Contact' }
   ];
@@ -19,12 +45,13 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
   const handleJump = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
+    setNavHidden(false);
     onNavigateSection(href);
   };
 
   return (
     <>
-      <header className="floating-nav-wrap">
+      <header className={`floating-nav-wrap${navHidden && !menuOpen ? ' is-hidden' : ''}`}>
         <div className="wrap">
           <div className="floating-pill-nav">
             <a href="#top" className="pill-brand" onClick={(e) => handleJump(e, '#top')} aria-label="Hekaall home">
@@ -68,7 +95,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
               </button>
 
               <button type="button" className="pill-lime-cta desktop-only" onClick={onOpenCv}>
-                <span>{lang === 'id' ? 'ats cv' : 'ats cv'}</span>
+                <span>ats cv</span>
                 <span aria-hidden="true">↗</span>
               </button>
 
