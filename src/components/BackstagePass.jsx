@@ -7,8 +7,9 @@ export default function BackstagePass({ lang }) {
 
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
-  const tiltZ = useTransform(dragX, [-160, 160], [-11, 11]);
-  const lanyardStretch = useTransform(dragY, [-40, 140], [0.85, 1.45]);
+  const tiltZ = useTransform(dragX, [-160, 160], [-10, 10]);
+  const strapEndX = useTransform(dragX, (x) => 1 + x);
+  const strapEndY = useTransform(dragY, (y) => Math.max(10, 48 + y));
   const pointerShift = useMotionValue(0);
   const sheenX = useTransform([dragX, pointerShift], ([dx, px]) => {
     const combined = Math.max(-180, Math.min(180, dx + px));
@@ -16,7 +17,7 @@ export default function BackstagePass({ lang }) {
   });
   const sheenOpacity = useTransform([dragX, pointerShift], ([dx, px]) => {
     const mag = Math.min(1, (Math.abs(dx) + Math.abs(px)) / 130);
-    return 0.14 + mag * 0.24;
+    return 0.14 + mag * 0.22;
   });
 
   const rules =
@@ -36,16 +37,38 @@ export default function BackstagePass({ lang }) {
 
   return (
     <div className="pass-rig">
-      <motion.div className="lanyard-strap" style={{ scaleY: lanyardStretch }} aria-hidden="true">
-        <span className="lanyard-clip" />
-      </motion.div>
+      {/* Elastic SVG lanyard always anchored at top (0,0) and locked into card clasp (dragX, 48 + dragY) */}
+      <div className="lanyard-anchor-stage" aria-hidden="true">
+        <span className="lanyard-top-pin" />
+        <svg className="lanyard-svg" width="2" height="2" viewBox="0 0 2 2" overflow="visible">
+          <motion.line
+            x1={1}
+            y1={0}
+            x2={strapEndX}
+            y2={strapEndY}
+            className="lanyard-ribbon-outer"
+            strokeWidth={18}
+            strokeLinecap="round"
+          />
+          <motion.line
+            x1={1}
+            y1={0}
+            x2={strapEndX}
+            y2={strapEndY}
+            className="lanyard-ribbon-inner"
+            strokeWidth={6}
+            strokeDasharray="6 6"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
 
       <motion.div
         className="pass-drag-shell"
         drag
         dragSnapToOrigin
-        dragElastic={0.26}
-        dragTransition={{ bounceStiffness: 280, bounceDamping: 18 }}
+        dragElastic={0.28}
+        dragTransition={{ bounceStiffness: 260, bounceDamping: 19 }}
         style={{ x: dragX, y: dragY, rotate: tiltZ }}
         whileTap={{ scale: 0.985 }}
         onDragStart={() => {
@@ -82,6 +105,8 @@ export default function BackstagePass({ lang }) {
           }
         }}
       >
+        <span className="lanyard-attached-clasp" aria-hidden="true" />
+
         <motion.div
           className="pass-card-3d"
           animate={{ rotateY: flipped ? 180 : 0 }}

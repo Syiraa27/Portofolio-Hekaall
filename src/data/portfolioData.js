@@ -503,7 +503,7 @@ export const SKILL_CARDS = [
   },
   {
     num: '06',
-    theme: 'lime',
+    theme: 'sky',
     projectKey: 'explicator',
     kicker: { en: 'Team Web & Bilingual Care', id: 'Web Tim & Layanan ID/EN' },
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },

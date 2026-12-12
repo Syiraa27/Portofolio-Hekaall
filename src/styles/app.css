@@ -1,52 +1,52 @@
 :root,
 html[data-theme="light"] {
-  --bg: #F6F0E4;
-  --bg-card: #FFFDF8;
-  --bg-muted: #EDE5D5;
-  --bg-stage: #0C0E2B;
-  --ink: #0C0E2B;
-  --ink-body: #25284A;
-  --ink-muted: #4A4E74;
-  --border: rgba(12, 14, 43, 0.14);
-  --border-strong: rgba(12, 14, 43, 0.28);
+  --bg: #F7F4EE;
+  --bg-card: #FFFDF9;
+  --bg-muted: #EFEAE0;
+  --bg-stage: #1B2034;
+  --ink: #1B2034;
+  --ink-body: #343A52;
+  --ink-muted: #5F6680;
+  --border: rgba(27, 32, 52, 0.12);
+  --border-strong: rgba(27, 32, 52, 0.24);
 
-  --cobalt: #2B36F2;
-  --cobalt-ink: #FFFDF8;
-  --lime: #D9F65B;
-  --lime-ink: #0C0E2B;
-  --coral: #FF6B2C;
-  --coral-ink: #0C0E2B;
-  --midnight: #0C0E2B;
-  --midnight-ink: #F6F0E4;
+  --cobalt: #55669C;
+  --cobalt-ink: #FFFDF9;
+  --lime: #D8E7BC;
+  --lime-ink: #1D2434;
+  --coral: #F3D0C0;
+  --coral-ink: #251C19;
+  --midnight: #1B2034;
+  --midnight-ink: #F7F4EE;
 
-  --header-bg: rgba(246, 240, 228, 0.9);
-  --shadow-card: 0 14px 36px rgba(12, 14, 43, 0.08);
-  --shadow-pass: 0 22px 48px rgba(12, 14, 43, 0.18);
+  --header-bg: rgba(247, 244, 238, 0.92);
+  --shadow-card: 0 12px 32px rgba(27, 32, 52, 0.06);
+  --shadow-pass: 0 20px 44px rgba(27, 32, 52, 0.14);
 }
 
 html[data-theme="dark"] {
-  --bg: #0C0E2B;
-  --bg-card: #14173D;
-  --bg-muted: #1D2150;
-  --bg-stage: #07081B;
-  --ink: #F6F0E4;
-  --ink-body: #D6D8EC;
-  --ink-muted: #A3A7CC;
-  --border: rgba(246, 240, 228, 0.14);
-  --border-strong: rgba(246, 240, 228, 0.3);
+  --bg: #1B2034;
+  --bg-card: #232942;
+  --bg-muted: #2B3250;
+  --bg-stage: #141829;
+  --ink: #F5F2EB;
+  --ink-body: #D6D9E8;
+  --ink-muted: #A4AAC6;
+  --border: rgba(245, 242, 235, 0.14);
+  --border-strong: rgba(245, 242, 235, 0.28);
 
-  --cobalt: #D9F65B;
-  --cobalt-ink: #0C0E2B;
-  --lime: #D9F65B;
-  --lime-ink: #0C0E2B;
-  --coral: #FF6B2C;
-  --coral-ink: #0C0E2B;
-  --midnight: #F6F0E4;
-  --midnight-ink: #0C0E2B;
+  --cobalt: #C7DBAC;
+  --cobalt-ink: #1B2034;
+  --lime: #D8E7BC;
+  --lime-ink: #1B2034;
+  --coral: #F3D0C0;
+  --coral-ink: #1B2034;
+  --midnight: #F5F2EB;
+  --midnight-ink: #1B2034;
 
-  --header-bg: rgba(12, 14, 43, 0.9);
-  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.36);
-  --shadow-pass: 0 26px 56px rgba(0, 0, 0, 0.52);
+  --header-bg: rgba(27, 32, 52, 0.92);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.32);
+  --shadow-pass: 0 24px 50px rgba(0, 0, 0, 0.44);
 }
 
 :root {
@@ -4706,6 +4706,451 @@ body,
   cursor: ew-resize;
   z-index: 6;
 }
+
+/* =========================================================
+   SOFT PASTEL EDITORIAL PALETTE, TOP-ONLY HEADER,
+   CONNECTED ELASTIC LANYARD & CLEAN STEPPED SKILL DECK
+   ========================================================= */
+
+/* 1. Top-Only Static Header (Never floats over content while scrolling) */
+.floating-nav-wrap {
+  position: relative !important;
+  top: auto !important;
+  z-index: 90;
+  padding-block: 0.85rem 0.25rem;
+  pointer-events: auto;
+}
+
+.floating-pill-nav {
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid rgba(27, 32, 52, 0.12);
+  box-shadow: 0 8px 24px rgba(27, 32, 52, 0.06);
+  color: #1B2034;
+}
+
+.pill-lime-cta,
+.pill-lime-burger {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+html[data-theme="dark"] .floating-pill-nav {
+  background: rgba(35, 41, 66, 0.96);
+  border: 1.5px solid rgba(245, 242, 235, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  color: #F5F2EB;
+}
+
+/* 2. Always-Connected Elastic Pastel SVG Lanyard */
+.pass-rig {
+  position: relative;
+  padding-top: 46px;
+}
+
+.lanyard-anchor-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lanyard-top-pin {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 10px;
+  border-radius: 99px;
+  background: #D5DCEB;
+  border: 1.5px solid #8E9BBE;
+}
+
+html[data-theme="dark"] .lanyard-top-pin {
+  background: #3A4366;
+  border-color: #7D8BB5;
+}
+
+.lanyard-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lanyard-ribbon-outer {
+  stroke: #8A98BD;
+}
+
+.lanyard-ribbon-inner {
+  stroke: #E9EEF8;
+}
+
+html[data-theme="dark"] .lanyard-ribbon-outer {
+  stroke: #6E7CA6;
+}
+
+html[data-theme="dark"] .lanyard-ribbon-inner {
+  stroke: #C8D2EA;
+}
+
+.pass-drag-shell {
+  position: relative;
+  z-index: 3;
+}
+
+.lanyard-attached-clasp {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #EAE4D7;
+  border: 2px solid #7C89AE;
+  box-shadow: 0 3px 8px rgba(27, 32, 52, 0.16);
+  z-index: 6;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .lanyard-attached-clasp {
+  background: #D8E7BC;
+  border-color: #1B2034;
+}
+
+/* Soft Pastel Badges & Accents on Backstage Pass */
+.pass-badge-lime {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+.pass-badge-coral {
+  background: #F3D0C0;
+  color: #251C19;
+}
+
+.pass-front {
+  background: #FFFDF9;
+  color: #1B2034;
+  border: 1.5px solid rgba(27, 32, 52, 0.16);
+}
+
+.pass-front .pass-foot {
+  color: #55669C;
+}
+
+.pass-back {
+  background: #232942;
+  color: #F5F2EB;
+  border: 1.5px solid rgba(245, 242, 235, 0.18);
+}
+
+.pass-back .rule-num {
+  color: #D8E7BC;
+}
+
+html[data-theme="dark"] .pass-front {
+  background: #252C47;
+  border: 1.5px solid rgba(245, 242, 235, 0.2);
+}
+
+html[data-theme="dark"] .pass-front .pass-foot {
+  color: #D8E7BC;
+}
+
+html[data-theme="dark"] .pass-back {
+  background: #2D3554;
+}
+
+/* 3. Soft Periwinkle Mist Skills Band + Clean Stepped Card Stack */
+.skills-cobalt-band {
+  background: #DFE5F2 !important;
+  color: #1B2034 !important;
+  border-top: 1px solid rgba(27, 32, 52, 0.08);
+  border-bottom: 1px solid rgba(27, 32, 52, 0.08);
+}
+
+.skills-cobalt-band .cobalt-mono-label {
+  color: #525E82;
+}
+
+.skills-cobalt-band .cobalt-h2 {
+  color: #1B2034;
+}
+
+.skills-cobalt-band .cobalt-h2 .serif-italic {
+  color: #55669C;
+}
+
+html[data-theme="dark"] .skills-cobalt-band {
+  background: #1F253D !important;
+  color: #F5F2EB !important;
+  border-top: 1px solid rgba(245, 242, 235, 0.08);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+}
+
+html[data-theme="dark"] .skills-cobalt-band .cobalt-mono-label {
+  color: #A8B0CE;
+}
+
+html[data-theme="dark"] .skills-cobalt-band .cobalt-h2 {
+  color: #F5F2EB;
+}
+
+html[data-theme="dark"] .skills-cobalt-band .cobalt-h2 .serif-italic {
+  color: #D8E7BC;
+}
+
+.skills-jump-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 1.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.skill-jump-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(27, 32, 52, 0.14);
+  background: rgba(255, 253, 249, 0.82);
+  color: #1B2034;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.skill-jump-pill:hover {
+  background: #FFFDF9;
+  border-color: #55669C;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .skill-jump-pill {
+  border-color: rgba(245, 242, 235, 0.18);
+  background: rgba(35, 41, 66, 0.85);
+  color: #F5F2EB;
+}
+
+.stack-folder-unit {
+  top: calc(18px + (var(--stack-index, 1) - 1) * 12px) !important;
+  scroll-margin-top: 24px;
+}
+
+.stack-folder-body,
+.stack-folder-unit:not(:first-child) .stack-folder-body {
+  border-radius: 22px !important;
+  border: 1.5px solid rgba(27, 32, 52, 0.12);
+  box-shadow: 0 14px 36px rgba(27, 32, 52, 0.12);
+}
+
+.folder-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.folder-top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.folder-num-pill {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: rgba(27, 32, 52, 0.08);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.stack-folder-body.is-midnight .folder-num-pill {
+  background: rgba(245, 242, 235, 0.14);
+}
+
+/* 6 Harmonious Pastel Skill Card Themes */
+.stack-folder-body.is-lime {
+  background: #DCE8C8 !important;
+  color: #1B2034 !important;
+}
+
+.stack-folder-body.is-coral {
+  background: #F4D6C8 !important;
+  color: #251C19 !important;
+}
+
+.stack-folder-body.is-cream {
+  background: #FAF7F0 !important;
+  color: #1B2034 !important;
+}
+
+.stack-folder-body.is-midnight {
+  background: #242B42 !important;
+  color: #F5F2EB !important;
+  border-color: rgba(245, 242, 235, 0.16);
+}
+
+.stack-folder-body.is-sand {
+  background: #EAE3D5 !important;
+  color: #1B2034 !important;
+}
+
+.stack-folder-body.is-sky {
+  background: #D8E4F2 !important;
+  color: #1B2034 !important;
+}
+
+.stack-folder-body.is-cream .folder-copy h3 .serif-italic,
+.stack-folder-body.is-sky .folder-copy h3 .serif-italic,
+.stack-folder-body.is-sand .folder-copy h3 .serif-italic {
+  color: #55669C;
+}
+
+.stack-folder-body.is-midnight .folder-copy h3 .serif-italic {
+  color: #D8E7BC;
+}
+
+.stack-folder-body .folder-go-btn {
+  background: #55669C;
+  color: #FFFDF9;
+}
+
+.stack-folder-body.is-midnight .folder-go-btn {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+/* 4. Global Soft Pastel Override for Work Band, Badges, Slider & Controls */
+.work-midnight-band,
+.cs-story-band {
+  background: #1D2338;
+  color: #F5F2EB;
+}
+
+html[data-theme="dark"] .work-midnight-band,
+html[data-theme="dark"] .cs-story-band {
+  background: #15192B;
+}
+
+.midnight-h2 .serif-italic,
+.cs-story-h2 .serif-italic {
+  color: #D8E7BC;
+}
+
+.work-filter-bg {
+  background: #D8E7BC;
+}
+
+.work-filter-pill.is-active {
+  color: #1B2034;
+}
+
+.card-corner-badge.is-lime {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+.card-corner-badge.is-coral {
+  background: #F3D0C0;
+  color: #251C19;
+}
+
+.juno-card-meta,
+.r-qty,
+.receipt-total strong,
+.ats-role,
+.cs-tagline .serif-italic,
+.hero-display-title .serif-italic {
+  color: #55669C;
+}
+
+html[data-theme="dark"] .r-qty,
+html[data-theme="dark"] .receipt-total strong,
+html[data-theme="dark"] .cs-tagline .serif-italic,
+html[data-theme="dark"] .hero-display-title .serif-italic {
+  color: #D8E7BC;
+}
+
+.cert-row-btn:hover .cert-row-badge {
+  background: #55669C;
+  color: #FFFDF9;
+}
+
+html[data-theme="dark"] .cert-row-btn:hover .cert-row-badge {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+.cs-chapter-sweep {
+  background: #D8E7BC;
+}
+
+.scene-wipe-curtain {
+  background: #55669C;
+}
+
+html[data-theme="dark"] .scene-wipe-curtain {
+  background: #232942;
+}
+
+.opening-curtain {
+  background: #1B2034;
+}
+
+.opening-curtain-dot {
+  background: #D8E7BC;
+}
+
+.ba-divider {
+  background: #D8E7BC;
+}
+
+.ba-knob {
+  background: #55669C;
+  border-color: #D8E7BC;
+}
+
+.ba-pill-right {
+  background: rgba(216, 231, 188, 0.95);
+  color: #1B2034;
+}
+
+.cs-reel-thumb-num,
+.cs-reel-thumb-btn.is-active .cs-reel-thumb-play {
+  color: #D8E7BC;
+}
+
+.cs-reel-thumb-btn.is-active .cs-reel-thumb-play {
+  background: #D8E7BC;
+  color: #1B2034;
+}
+
+.remotion-scroll-bar {
+  background: #55669C;
+}
+
+html[data-theme="dark"] .remotion-scroll-bar {
+  background: #D8E7BC;
+}
+
 
 
 

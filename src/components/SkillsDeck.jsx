@@ -3,19 +3,19 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CARDS } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
-function StackFolderCard({ card, idx, lang, onOpenProject, scrollToFolder, cardRef, nextCardRef }) {
+function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef }) {
   const hasNext = Boolean(nextCardRef);
   const { scrollYProgress } = useScroll({
     target: hasNext ? nextCardRef : cardRef,
-    offset: ['start end', 'start 115px']
+    offset: ['start end', 'start 90px']
   });
 
-  const scale = useTransform(scrollYProgress, [0.15, 1], hasNext ? [1, 0.92] : [1, 1]);
-  const opacity = useTransform(scrollYProgress, [0.22, 1], hasNext ? [1, 0.52] : [1, 1]);
+  const scale = useTransform(scrollYProgress, [0.18, 1], hasNext ? [1, 0.945] : [1, 1]);
+  const opacity = useTransform(scrollYProgress, [0.25, 1], hasNext ? [1, 0.68] : [1, 1]);
   const filter = useTransform(
     scrollYProgress,
-    [0.25, 1],
-    hasNext ? ['blur(0px)', 'blur(4.5px)'] : ['blur(0px)', 'blur(0px)']
+    [0.28, 1],
+    hasNext ? ['blur(0px)', 'blur(2.4px)'] : ['blur(0px)', 'blur(0px)']
   );
 
   return (
@@ -29,21 +29,13 @@ function StackFolderCard({ card, idx, lang, onOpenProject, scrollToFolder, cardR
         className="stack-folder-depth"
         style={hasNext ? { scale, opacity, filter } : undefined}
       >
-        <div className="folder-tab-row-single">
-          <button
-            type="button"
-            className={`attached-folder-tab is-${card.theme}`}
-            style={{ gridColumn: `${idx + 1} / span 1` }}
-            onClick={() => scrollToFolder(card.num)}
-          >
-            {card.num}
-          </button>
-        </div>
-
         <div className={`stack-folder-body is-${card.theme}`}>
           <div className="folder-card-top">
-            <span className="folder-dot" aria-hidden="true" />
-            <span className="folder-kicker">{card.kicker[lang]}</span>
+            <div className="folder-top-left">
+              <span className="folder-dot" aria-hidden="true" />
+              <span className="folder-kicker">{card.kicker[lang]}</span>
+            </div>
+            <span className="folder-num-pill">Skill {card.num}</span>
           </div>
 
           <div className={`folder-media-box${card.portrait ? ' is-portrait' : ''}`}>
@@ -52,10 +44,6 @@ function StackFolderCard({ card, idx, lang, onOpenProject, scrollToFolder, cardR
               alt={`${card.titleMain[lang]} ${card.titleItalic[lang]}`}
               loading="lazy"
             />
-            <div className="folder-stamp" aria-hidden="true">
-              <span>Skill {card.num}</span>
-              <strong>·</strong>
-            </div>
           </div>
 
           <div className="folder-copy">
@@ -106,7 +94,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
         <div className="skills-cobalt-head">
           <div>
             <KineticSequenceItem as="span" index={0} y={10} className="cobalt-mono-label">
-              {lang === 'id' ? '( Keahlian · Scroll ke Bawah Menutup Kartu )' : '( Capabilities · Scroll to Stack Folders )'}
+              {lang === 'id' ? '( Keahlian · Scroll ke Bawah Menutup Kartu )' : '( Capabilities · Scroll to Stack Cards )'}
             </KineticSequenceItem>
             <KineticChars
               as="h2"
@@ -118,22 +106,23 @@ export default function SkillsDeck({ lang, onOpenProject }) {
           </div>
         </div>
 
-        {/* Sticky Dashed Folder Guide Rail (01 .. 06) */}
-        <div className="sticky-folder-rail" role="tablist" aria-label="Jump to skill folder">
+        {/* Clean static pill index above the deck (never collides with stacked cards) */}
+        <div className="skills-jump-pills" role="tablist" aria-label="Jump to skill card">
           {SKILL_CARDS.map((card) => (
             <button
               key={card.num}
               type="button"
-              className="rail-slot-btn"
+              className="skill-jump-pill"
               onClick={() => scrollToFolder(card.num)}
               aria-label={`Jump to skill ${card.num}: ${card.titleMain[lang]}`}
             >
-              {card.num}
+              <span>{card.num}</span>
+              <span>{card.titleMain[lang]}</span>
             </button>
           ))}
         </div>
 
-        {/* True Vertical Sticky Slide-In Stack with Real-Time Depth Blur & Scale */}
+        {/* Clean Stepped Vertical Stack with Gentle Depth Blur & Scale */}
         <div className="sticky-folder-stack">
           {SKILL_CARDS.map((card, idx) => (
             <StackFolderCard
@@ -142,7 +131,6 @@ export default function SkillsDeck({ lang, onOpenProject }) {
               idx={idx}
               lang={lang}
               onOpenProject={onOpenProject}
-              scrollToFolder={scrollToFolder}
               cardRef={cardRefs.current[idx]}
               nextCardRef={idx < SKILL_CARDS.length - 1 ? cardRefs.current[idx + 1] : null}
             />

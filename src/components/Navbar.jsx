@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Navbar({
@@ -11,66 +11,6 @@ export default function Navbar({
   activeView = null
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [navHidden, setNavHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-  const lastScrollY = useRef(0);
-
-  // Track which homepage section is currently in view for active navbar pill
-  useEffect(() => {
-    if (activeView) {
-      setActiveSection(activeView.type === 'certificates' ? '#certificates' : '#work');
-      return;
-    }
-    const ids = ['services', 'work', 'certificates', 'contact'];
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!els.length || typeof IntersectionObserver === 'undefined') return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(`#${visible[0].target.id}`);
-        }
-      },
-      { rootMargin: '-28% 0px -48% 0px', threshold: [0.05, 0.25, 0.5] }
-    );
-    els.forEach((el) => obs.observe(el));
-
-    const onTopReset = () => {
-      if ((window.scrollY || 0) < 260) setActiveSection('');
-    };
-    window.addEventListener('scroll', onTopReset, { passive: true });
-    return () => {
-      obs.disconnect();
-      window.removeEventListener('scroll', onTopReset);
-    };
-  }, [activeView]);
-
-  // Auto-hide navbar when scrolling down for fullscreen reading; reveal on scroll up or near top
-  useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        const delta = y - lastScrollY.current;
-        if (y <= 64) {
-          setNavHidden(false);
-        } else if (delta > 6) {
-          setNavHidden(true);
-        } else if (delta < -6) {
-          setNavHidden(false);
-        }
-        lastScrollY.current = y;
-        ticking = false;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('nav-drawer-open', menuOpen);
@@ -84,16 +24,22 @@ export default function Navbar({
     { href: '#contact', label: lang === 'id' ? 'Kontak' : 'Contact' }
   ];
 
+  const activeSection = activeView
+    ? activeView.type === 'certificates'
+      ? '#certificates'
+      : '#work'
+    : '';
+
   const handleJump = (e, href) => {
     e.preventDefault();
     setMenuOpen(false);
-    setNavHidden(false);
     onNavigateSection(href);
   };
 
   return (
     <>
-      <header className={`floating-nav-wrap${navHidden && !menuOpen ? ' is-hidden' : ''}`}>
+      {/* Static top-only header: stays strictly at top of page and never floats over content while scrolling */}
+      <header className="floating-nav-wrap">
         <div className="wrap">
           <div className="floating-pill-nav">
             <a href="#top" className="pill-brand" onClick={(e) => handleJump(e, '#top')} aria-label="Hekaall home">
@@ -110,13 +56,6 @@ export default function Navbar({
                     className={isActive ? 'is-active' : undefined}
                     onClick={(e) => handleJump(e, item.href)}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="navActivePill"
-                        className="nav-active-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      />
-                    )}
                     <span className="nav-link-txt">{item.label}</span>
                   </a>
                 );
@@ -137,7 +76,7 @@ export default function Navbar({
                 type="button"
                 className="pill-mini-btn"
                 onClick={onToggleTheme}
-                aria-label={theme === 'light' ? 'Switch to midnight mode' : 'Switch to warm daylight mode'}
+                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               >
                 {theme === 'light' ? (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

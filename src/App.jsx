@@ -91,7 +91,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0E2B' : '#F6F0E4');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1B2034' : '#F7F4EE');
     try {
       localStorage.setItem('hekaall_theme_v3', theme);
     } catch (_e) {}
