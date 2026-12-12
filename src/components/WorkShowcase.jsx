@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -94,21 +94,19 @@ export default function WorkShowcase({ lang, onOpenProject }) {
         </div>
 
         <motion.div layout className="juno-work-grid">
-          {visible.map((meta) => {
+          {visible.map((meta, idx) => {
             const suite = SHOWCASES[meta.id];
             const previewItem = suite.items[suite.defaultIndex] || suite.items[0];
             const isReels = meta.id === 'reels';
 
             return (
-              <motion.article
-                layout
-                key={meta.id}
+              <KineticMediaReveal
+                as="article"
+                key={`${meta.id}-${filter}`}
+                index={idx}
+                stagger={0.09}
+                immediate={filter !== 'all'}
                 className="juno-project-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                whileHover={{ y: -4 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 26 }}
                 onClick={() => onOpenProject(meta.id)}
               >
                 <div className={`juno-card-media${suite.portrait ? ' is-phone-media' : ''}`}>
@@ -168,7 +166,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>
-              </motion.article>
+              </KineticMediaReveal>
             );
           })}
         </motion.div>

@@ -6,9 +6,7 @@ import {
   KineticWordStream,
   KineticRule,
   KineticMediaReveal,
-  KineticSequenceItem,
-  REMOTION_EASE,
-  VIEWPORT_TRIGGER
+  KineticSequenceItem
 } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
@@ -184,14 +182,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               onClick={() => openImageAt(suite.defaultIndex)}
               aria-label="Open flagship visual fullscreen"
             >
-              <motion.img
-                src={heroItem.src}
-                alt={heroItem.alt}
-                initial={{ scale: 1.08 }}
-                whileInView={{ scale: 1 }}
-                viewport={VIEWPORT_TRIGGER}
-                transition={{ duration: 0.72, ease: REMOTION_EASE }}
-              />
+              <img src={heroItem.src} alt={heroItem.alt} />
               <span className="cs-zoom-tag">
                 {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
               </span>
@@ -217,27 +208,32 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
           <div className="cs-chapters">
             {suite.story[lang].map((chapter, cIdx) => (
-              <KineticSequenceItem
-                as="article"
-                key={chapter.num}
-                index={cIdx}
-                baseDelay={0.05}
-                stagger={0.08}
-                className="cs-chapter-row"
-              >
+              <article key={chapter.num} className="cs-chapter-row">
+                <KineticRule
+                  className="cs-chapter-sweep"
+                  delay={0.04}
+                  triggerKey={`cs-ch-rule-${suite.id}-${chapter.num}`}
+                />
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{chapter.num}</span>
-                  <span className="cs-chapter-label">{chapter.label}</span>
+                  <KineticChars
+                    as="span"
+                    className="cs-chapter-label"
+                    text={chapter.label}
+                    delay={0.08}
+                    stagger={0.032}
+                    triggerKey={`cs-ch-lbl-${suite.id}-${chapter.num}-${lang}`}
+                  />
                 </div>
                 <KineticWordStream
                   as="p"
                   className="cs-chapter-text"
                   text={chapter.text}
-                  delay={0.08 + cIdx * 0.05}
-                  stagger={0.022}
-                  triggerKey={`cs-ch-${suite.id}-${chapter.num}-${lang}`}
+                  delay={0.18}
+                  stagger={0.044}
+                  triggerKey={`cs-ch-${suite.id}-${chapter.num}-${lang}-${cIdx}`}
                 />
-              </KineticSequenceItem>
+              </article>
             ))}
           </div>
         </div>
@@ -335,15 +331,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                       onClick={() => openImageAt(still.origIdx)}
                     >
                       <div className="cs-gallery-img-wrap">
-                        <motion.img
-                          src={still.src}
-                          alt={still.alt}
-                          loading="lazy"
-                          initial={{ scale: 1.07 }}
-                          whileInView={{ scale: 1 }}
-                          viewport={VIEWPORT_TRIGGER}
-                          transition={{ duration: 0.65, ease: REMOTION_EASE }}
-                        />
+                        <img src={still.src} alt={still.alt} loading="lazy" />
                       </div>
                       <div className="cs-gallery-cap">
                         <strong>{still.label}</strong>
@@ -362,20 +350,12 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                   key={entry.src}
                   type="button"
                   index={idx}
-                  stagger={0.07}
+                  stagger={0.09}
                   className={`cs-gallery-card${suite.portrait ? ' is-phone-card' : ''}`}
                   onClick={() => openImageAt(idx)}
                 >
                   <div className="cs-gallery-img-wrap">
-                    <motion.img
-                      src={entry.src}
-                      alt={entry.alt}
-                      loading="lazy"
-                      initial={{ scale: 1.07 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={VIEWPORT_TRIGGER}
-                      transition={{ duration: 0.65, ease: REMOTION_EASE }}
-                    />
+                    <img src={entry.src} alt={entry.alt} loading="lazy" />
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{entry.label}</strong>

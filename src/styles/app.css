@@ -3898,6 +3898,14 @@ html[data-theme="dark"] .remotion-scroll-bar {
   will-change: transform, opacity;
 }
 
+.cs-chapter-sweep {
+  height: 2px;
+  width: 64px;
+  background: #D9F65B;
+  border-radius: 99px;
+  margin-bottom: 0.85rem;
+}
+
 .hero-display-title > span,
 .cs-mega-title > span {
   display: block;

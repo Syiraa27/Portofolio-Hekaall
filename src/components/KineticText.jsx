@@ -1,26 +1,46 @@
-import React from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useInView, useScroll, useSpring } from 'framer-motion';
 
 export const REMOTION_EASE = [0.16, 1, 0.3, 1];
 export const REMOTION_SPRING = {
   type: 'spring',
-  stiffness: 220,
-  damping: 17,
-  mass: 0.58
+  stiffness: 200,
+  damping: 16,
+  mass: 0.62
 };
 
-export const VIEWPORT_TRIGGER = {
+const INVIEW_OPTS = {
   once: true,
-  amount: 0.16,
-  margin: '0px 0px -8% 0px'
+  amount: 0.22,
+  margin: '0px 0px -10% 0px'
 };
+
+function useRemotionTrigger(ref, immediate, triggerKey) {
+  const inView = useInView(ref, INVIEW_OPTS);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (!immediate) return;
+    setMounted(false);
+    let r2 = 0;
+    const r1 = requestAnimationFrame(() => {
+      r2 = requestAnimationFrame(() => setMounted(true));
+    });
+    return () => {
+      cancelAnimationFrame(r1);
+      if (r2) cancelAnimationFrame(r2);
+    };
+  }, [immediate, triggerKey]);
+
+  return immediate ? mounted : inView;
+}
 
 const charVariants = {
   hidden: {
-    y: '125%',
+    y: '130%',
     opacity: 0,
-    scale: 0.82,
-    rotate: 3.5
+    scale: 0.78,
+    rotate: 5
   },
   visible: {
     y: '0%',
@@ -29,18 +49,18 @@ const charVariants = {
     rotate: 0,
     transition: {
       type: 'spring',
-      stiffness: 215,
-      damping: 17,
-      mass: 0.58
+      stiffness: 210,
+      damping: 16,
+      mass: 0.6
     }
   }
 };
 
 const streamWordVariants = {
   hidden: {
-    y: 16,
+    y: 20,
     opacity: 0,
-    scale: 0.94
+    scale: 0.9
   },
   visible: {
     y: 0,
@@ -48,9 +68,9 @@ const streamWordVariants = {
     scale: 1,
     transition: {
       type: 'spring',
-      stiffness: 240,
-      damping: 22,
-      mass: 0.52
+      stiffness: 210,
+      damping: 19,
+      mass: 0.56
     }
   }
 };
@@ -75,7 +95,7 @@ function renderCharWords(str, prefix) {
 
 /**
  * Remotion-style kinetic character-by-character display title.
- * Groups characters per word so line wrapping never splits a word mid-letter.
+ * Driven by explicit useInView / double-rAF mount so parent motion containers never swallow it.
  */
 export function KineticChars({
   as = 'h2',
@@ -85,9 +105,12 @@ export function KineticChars({
   italicClassName = 'serif-italic',
   immediate = false,
   delay = 0.06,
-  stagger = 0.036,
+  stagger = 0.04,
   triggerKey = ''
 }) {
+  const ref = useRef(null);
+  const fullKey = `${triggerKey}|${text}|${italicText}`;
+  const active = useRemotionTrigger(ref, immediate, fullKey);
   const Tag = motion[as] || motion.h2;
   const hasPlain = Boolean(text && text.trim());
   const hasItalic = Boolean(italicText && italicText.trim());
@@ -102,16 +125,14 @@ export function KineticChars({
     }
   };
 
-  const animProps = immediate
-    ? { initial: 'hidden', animate: 'visible' }
-    : { initial: 'hidden', whileInView: 'visible', viewport: VIEWPORT_TRIGGER };
-
   return (
     <Tag
-      key={`${triggerKey}|${text}|${italicText}`}
+      ref={ref}
+      key={fullKey}
       className={className}
       variants={containerVariants}
-      {...animProps}
+      initial="hidden"
+      animate={active ? 'visible' : 'hidden'}
     >
       {hasPlain && renderCharWords(text, 'p')}
       {hasPlain && hasItalic && ' '}
@@ -126,7 +147,6 @@ export function KineticChars({
 
 /**
  * Remotion-style word-by-word kinetic text stream for descriptions, taglines, chapters, and timeline copy.
- * Supports optional italicText suffix rendered in Instrument Serif.
  */
 export function KineticWordStream({
   as = 'p',
@@ -136,9 +156,12 @@ export function KineticWordStream({
   className = '',
   immediate = false,
   delay = 0.1,
-  stagger = 0.032,
+  stagger = 0.042,
   triggerKey = ''
 }) {
+  const ref = useRef(null);
+  const fullKey = `${triggerKey}|${text.slice(0, 28)}|${italicText}`;
+  const active = useRemotionTrigger(ref, immediate, fullKey);
   const Tag = motion[as] || motion.p;
   const words = text ? text.trim().split(/\s+/) : [];
   const italicWords = italicText ? italicText.trim().split(/\s+/) : [];
@@ -153,16 +176,14 @@ export function KineticWordStream({
     }
   };
 
-  const animProps = immediate
-    ? { initial: 'hidden', animate: 'visible' }
-    : { initial: 'hidden', whileInView: 'visible', viewport: VIEWPORT_TRIGGER };
-
   return (
     <Tag
-      key={`${triggerKey}|${text.slice(0, 24)}|${italicText}`}
+      ref={ref}
+      key={fullKey}
       className={className}
       variants={containerVariants}
-      {...animProps}
+      initial="hidden"
+      animate={active ? 'visible' : 'hidden'}
     >
       {words.map((word, idx) => (
         <React.Fragment key={`w-${idx}`}>
@@ -194,36 +215,34 @@ export function KineticWordStream({
 export function KineticRule({
   className = 'cs-rule',
   immediate = false,
-  delay = 0.28,
+  delay = 0.25,
   triggerKey = ''
 }) {
-  const animProps = immediate
-    ? { initial: { scaleX: 0, opacity: 0.4 }, animate: { scaleX: 1, opacity: 1 } }
-    : {
-        initial: { scaleX: 0, opacity: 0.4 },
-        whileInView: { scaleX: 1, opacity: 1 },
-        viewport: VIEWPORT_TRIGGER
-      };
+  const ref = useRef(null);
+  const active = useRemotionTrigger(ref, immediate, triggerKey);
 
   return (
     <motion.div
+      ref={ref}
       key={`rule-${triggerKey}`}
       className={className}
       style={{ transformOrigin: '0% 50%' }}
-      {...animProps}
-      transition={{ duration: 0.62, delay, ease: REMOTION_EASE }}
+      initial={{ scaleX: 0, opacity: 0.2 }}
+      animate={active ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.2 }}
+      transition={{ duration: 0.7, delay, ease: REMOTION_EASE }}
       aria-hidden="true"
     />
   );
 }
 
 /**
- * Remotion-style cinematic media & card reveal (curtain rise + smooth scale settle).
+ * Remotion-style cinematic media & gallery card reveal (curtain + spring lift + scale settle).
+ * Each image card observes its own scroll viewport independently so cards pop in one by one cleanly.
  */
 export function KineticMediaReveal({
   as = 'div',
   index = 0,
-  delay = 0,
+  delay = 0.04,
   stagger = 0.08,
   immediate = false,
   className = '',
@@ -231,30 +250,27 @@ export function KineticMediaReveal({
   children,
   ...rest
 }) {
+  const ref = useRef(null);
+  const active = useRemotionTrigger(ref, immediate, triggerKey);
   const Tag = motion[as] || motion.div;
-  const computedDelay = delay + (index % 3) * stagger;
-
-  const animProps = immediate
-    ? {
-        initial: { opacity: 0, y: 28, scale: 0.94 },
-        animate: { opacity: 1, y: 0, scale: 1 }
-      }
-    : {
-        initial: { opacity: 0, y: 30, scale: 0.94 },
-        whileInView: { opacity: 1, y: 0, scale: 1 },
-        viewport: VIEWPORT_TRIGGER
-      };
+  const computedDelay = immediate ? delay + (index % 3) * stagger : delay + (index % 2) * stagger;
 
   return (
     <Tag
+      ref={ref}
       key={triggerKey ? `media-${triggerKey}` : undefined}
       className={className}
-      {...animProps}
+      initial={{ opacity: 0, y: 44, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }}
+      animate={
+        active
+          ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+          : { opacity: 0, y: 44, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }
+      }
       transition={{
         type: 'spring',
-        stiffness: 170,
-        damping: 22,
-        mass: 0.65,
+        stiffness: 165,
+        damping: 19,
+        mass: 0.68,
         delay: computedDelay
       }}
       {...rest}
@@ -265,40 +281,33 @@ export function KineticMediaReveal({
 }
 
 /**
- * Deterministic sequence container for cards, rows, and metadata entries.
+ * Deterministic sequence container driven by explicit useInView / mount trigger.
  */
 export function KineticSequenceItem({
   as = 'div',
   index = 0,
-  baseDelay = 0.06,
-  stagger = 0.08,
-  y = 22,
+  baseDelay = 0.05,
+  stagger = 0.085,
+  y = 26,
   immediate = false,
   className = '',
   triggerKey = '',
   children,
   ...rest
 }) {
+  const ref = useRef(null);
+  const active = useRemotionTrigger(ref, immediate, triggerKey);
   const Tag = motion[as] || motion.div;
   const delay = baseDelay + Math.min(index, 8) * stagger;
 
-  const animProps = immediate
-    ? {
-        initial: { opacity: 0, y },
-        animate: { opacity: 1, y: 0 }
-      }
-    : {
-        initial: { opacity: 0, y },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: VIEWPORT_TRIGGER
-      };
-
   return (
     <Tag
+      ref={ref}
       key={triggerKey ? `seq-${triggerKey}` : undefined}
       className={className}
-      {...animProps}
-      transition={{ duration: 0.5, delay, ease: REMOTION_EASE }}
+      initial={{ opacity: 0, y, scale: 0.97 }}
+      animate={active ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y, scale: 0.97 }}
+      transition={{ duration: 0.52, delay, ease: REMOTION_EASE }}
       {...rest}
     >
       {children}

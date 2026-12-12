@@ -7,8 +7,7 @@ import {
   KineticRule,
   KineticMediaReveal,
   KineticSequenceItem,
-  REMOTION_EASE,
-  VIEWPORT_TRIGGER
+  REMOTION_EASE
 } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
@@ -306,27 +305,32 @@ export default function CertificatesDetailView({
 
           <div className="cs-chapters">
             {highlights.map((item, hIdx) => (
-              <KineticSequenceItem
-                as="article"
-                key={item.num}
-                index={hIdx}
-                baseDelay={0.05}
-                stagger={0.08}
-                className="cs-chapter-row"
-              >
+              <article key={item.num} className="cs-chapter-row">
+                <KineticRule
+                  className="cs-chapter-sweep"
+                  delay={0.04}
+                  triggerKey={`cert-hl-rule-${item.num}`}
+                />
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{item.num}</span>
-                  <span className="cs-chapter-label">{item.label}</span>
+                  <KineticChars
+                    as="span"
+                    className="cs-chapter-label"
+                    text={item.label}
+                    delay={0.08}
+                    stagger={0.032}
+                    triggerKey={`cert-hl-lbl-${item.num}-${lang}`}
+                  />
                 </div>
                 <KineticWordStream
                   as="p"
                   className="cs-chapter-text"
                   text={item.text}
-                  delay={0.08 + hIdx * 0.05}
-                  stagger={0.022}
-                  triggerKey={`cert-hl-${item.num}-${lang}`}
+                  delay={0.18}
+                  stagger={0.044}
+                  triggerKey={`cert-hl-${item.num}-${lang}-${hIdx}`}
                 />
-              </KineticSequenceItem>
+              </article>
             ))}
           </div>
         </div>
@@ -374,15 +378,7 @@ export default function CertificatesDetailView({
                   aria-label={`${lang === 'id' ? 'Perbesar' : 'Inspect'} ${cert.title[lang]}`}
                 >
                   <div className={`cs-gallery-img-wrap cert-img-wrap${cert.portrait ? ' is-portrait-doc' : ''}`}>
-                    <motion.img
-                      src={cert.src}
-                      alt={cert.alt}
-                      loading="lazy"
-                      initial={{ scale: 1.07 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={VIEWPORT_TRIGGER}
-                      transition={{ duration: 0.65, ease: REMOTION_EASE }}
-                    />
+                    <img src={cert.src} alt={cert.alt} loading="lazy" />
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{cert.title[lang]}</strong>

@@ -126,7 +126,7 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <RemotionScrollBar />
       <a className="skip-link" href="#main-content">
         Skip to content
