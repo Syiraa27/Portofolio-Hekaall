@@ -48,7 +48,7 @@ export default function App() {
 
   const [activeView, setActiveView] = useState(() => getViewFromHash());
   const [cvOpen, setCvOpen] = useState(false);
-  const [routeBarKey, setRouteBarKey] = useState(0);
+  const [routeOverlay, setRouteOverlay] = useState(null);
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !sessionStorage.getItem('hekaall_intro_seen_v1');
@@ -57,8 +57,9 @@ export default function App() {
     }
   });
 
-  const routeBarTimerRef = useRef(null);
-  const pendingScrollRef = useRef(null);
+  const routeSwapTimerRef = useRef(null);
+  const routeEndTimerRef = useRef(null);
+  const routeTickRef = useRef(0);
 
   useEffect(() => {
     if (!showIntro) return;
@@ -71,37 +72,29 @@ export default function App() {
 
   useEffect(() => {
     return () => {
-      if (routeBarTimerRef.current) clearTimeout(routeBarTimerRef.current);
+      if (routeSwapTimerRef.current) clearTimeout(routeSwapTimerRef.current);
+      if (routeEndTimerRef.current) clearTimeout(routeEndTimerRef.current);
     };
   }, []);
 
   /**
-   * Apple/Linear-style top editorial loading bar + soft crossfade-slide transition.
+   * Theme-matched frosted glass transition + visible top progress bar + minimalist pill:
+   * - Zero blank white flash and zero harsh blue fullscreen crash.
+   * - Swaps route & scroll position cleanly behind the frosted veil (~160ms), then reveals smoothly.
    */
-  const triggerRouteBar = useCallback(() => {
-    if (routeBarTimerRef.current) clearTimeout(routeBarTimerRef.current);
-    setRouteBarKey((n) => n + 1);
-    routeBarTimerRef.current = setTimeout(() => {
-      setRouteBarKey(0);
-    }, 520);
-  }, []);
+  const runFrostedTransition = useCallback((label, onMidSwap) => {
+    if (routeSwapTimerRef.current) clearTimeout(routeSwapTimerRef.current);
+    if (routeEndTimerRef.current) clearTimeout(routeEndTimerRef.current);
+    routeTickRef.current += 1;
+    setRouteOverlay({ tick: routeTickRef.current, label });
 
-  const flushPendingScroll = useCallback(() => {
-    const task = pendingScrollRef.current;
-    if (!task) return;
-    pendingScrollRef.current = null;
-    if (task.type === 'top') {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    } else if (task.type === 'selector') {
-      requestAnimationFrame(() => {
-        const target = document.querySelector(task.selector);
-        if (target) {
-          target.scrollIntoView({ behavior: 'auto' });
-        } else {
-          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        }
-      });
-    }
+    routeSwapTimerRef.current = setTimeout(() => {
+      onMidSwap();
+    }, 160);
+
+    routeEndTimerRef.current = setTimeout(() => {
+      setRouteOverlay(null);
+    }, 420);
   }, []);
 
   useEffect(() => {
@@ -133,99 +126,92 @@ export default function App() {
   }, []);
 
   const openProjectTab = useCallback((projectKey) => {
-    if (!SHOWCASES[projectKey]) return;
-    triggerRouteBar();
-    pendingScrollRef.current = { type: 'top' };
-    const targetHash = `#project/${projectKey}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    } else {
-      setActiveView({ type: 'project', key: projectKey });
-    }
-  }, [triggerRouteBar]);
+    const suite = SHOWCASES[projectKey];
+    if (!suite) return;
+    const label = suite.title?.[lang] || suite.title?.id || projectKey;
+    runFrostedTransition(label, () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const targetHash = `#project/${projectKey}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        setActiveView({ type: 'project', key: projectKey });
+      }
+    });
+  }, [lang, runFrostedTransition]);
 
   const openCertificatesTab = useCallback((certIndex = 0) => {
-    triggerRouteBar();
-    pendingScrollRef.current = { type: 'top' };
-    const targetHash = `#view/certificates/${certIndex}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    } else {
-      setActiveView({ type: 'certificates', index: certIndex });
-    }
-  }, [triggerRouteBar]);
+    const label = lang === 'id' ? 'Sertifikat & Kredensial' : 'Certificates & Credentials';
+    runFrostedTransition(label, () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const targetHash = `#view/certificates/${certIndex}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        setActiveView({ type: 'certificates', index: certIndex });
+      }
+    });
+  }, [lang, runFrostedTransition]);
 
   const backToHomeSection = useCallback((sectionId) => {
-    triggerRouteBar();
-    pendingScrollRef.current = { type: 'selector', selector: `#${sectionId}` };
-    setActiveView(null);
-    const hash = `#${sectionId}`;
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', hash);
-    } else {
-      window.location.hash = hash;
-    }
-  }, [triggerRouteBar]);
+    const label =
+      sectionId === 'certificates'
+        ? lang === 'id'
+          ? 'Sertifikat'
+          : 'Certificates'
+        : lang === 'id'
+          ? 'Karya Pilihan'
+          : 'Selected Work';
+    runFrostedTransition(label, () => {
+      setActiveView(null);
+      const hash = `#${sectionId}`;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', hash);
+      } else {
+        window.location.hash = hash;
+      }
+      requestAnimationFrame(() => {
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      });
+    });
+  }, [lang, runFrostedTransition]);
 
   const handleNavigateSection = useCallback((href) => {
-    if (activeView) {
-      triggerRouteBar();
-      pendingScrollRef.current = { type: 'selector', selector: href };
+    const jumpNow = () => {
       setActiveView(null);
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', href);
       } else {
         window.location.hash = href;
       }
-      return;
-    }
+      requestAnimationFrame(() => {
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: activeView ? 'auto' : 'smooth' });
+      });
+    };
 
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', href);
+    if (activeView) {
+      const labelMap = {
+        '#top': lang === 'id' ? 'Beranda' : 'Home',
+        '#services': lang === 'id' ? 'Keahlian' : 'Skills',
+        '#work': lang === 'id' ? 'Karya Pilihan' : 'Selected Work',
+        '#certificates': lang === 'id' ? 'Sertifikat' : 'Certificates',
+        '#contact': lang === 'id' ? 'Kontak' : 'Contact'
+      };
+      runFrostedTransition(labelMap[href] || 'hekaall', jumpNow);
     } else {
-      window.location.hash = href;
+      jumpNow();
     }
-    requestAnimationFrame(() => {
-      const target = document.querySelector(href);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
-  }, [activeView, triggerRouteBar]);
+  }, [activeView, lang, runFrostedTransition]);
 
   const handleCloseCv = useCallback(() => {
     setCvOpen(false);
   }, []);
 
-  const activeViewKey =
-    activeView?.type === 'project'
-      ? `project-${activeView.key}`
-      : activeView?.type === 'certificates'
-        ? `certificates-${activeView.index}`
-        : 'home-main';
-
   return (
     <MotionConfig reducedMotion="never">
       <RemotionScrollBar />
-
-      <AnimatePresence>
-        {routeBarKey > 0 && (
-          <motion.div
-            key={`route-bar-${routeBarKey}`}
-            className="route-progress-bar"
-            initial={{ scaleX: 0, opacity: 1 }}
-            animate={{
-              scaleX: [0, 0.72, 1],
-              opacity: [1, 1, 0]
-            }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: 0.48,
-              times: [0, 0.62, 1],
-              ease: [0.16, 1, 0.3, 1]
-            }}
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
 
       <a className="skip-link" href="#main-content">
         Skip to content
@@ -242,55 +228,77 @@ export default function App() {
       />
 
       <main id="main-content">
-        <AnimatePresence mode="wait" onExitComplete={flushPendingScroll}>
-          <motion.div
-            key={activeViewKey}
-            className="route-view-shell"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {activeView?.type === 'project' ? (
-              <ProjectDetailView
-                projectKey={activeView.key}
-                lang={lang}
-                onSelectProject={openProjectTab}
-                onBack={() => backToHomeSection('work')}
-              />
-            ) : activeView?.type === 'certificates' ? (
-              <CertificatesDetailView
-                lang={lang}
-                initialIndex={activeView.index}
-                onSelectProject={openProjectTab}
-                onBack={() => backToHomeSection('certificates')}
-              />
-            ) : (
-              <div>
-                <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+        {activeView?.type === 'project' ? (
+          <ProjectDetailView
+            key={`project-${activeView.key}`}
+            projectKey={activeView.key}
+            lang={lang}
+            onSelectProject={openProjectTab}
+            onBack={() => backToHomeSection('work')}
+          />
+        ) : activeView?.type === 'certificates' ? (
+          <CertificatesDetailView
+            key={`certificates-${activeView.index}`}
+            lang={lang}
+            initialIndex={activeView.index}
+            onSelectProject={openProjectTab}
+            onBack={() => backToHomeSection('certificates')}
+          />
+        ) : (
+          <div key="home-main">
+            <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-                <BrandTicker lang={lang} />
+            <BrandTicker lang={lang} />
 
-                <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
+            <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
 
-                <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
+            <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
 
-                <CertificatesSection
-                  lang={lang}
-                  onOpenCertificates={openCertificatesTab}
-                  onOpenCv={() => setCvOpen(true)}
-                />
+            <CertificatesSection
+              lang={lang}
+              onOpenCertificates={openCertificatesTab}
+              onOpenCv={() => setCvOpen(true)}
+            />
 
-                <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
+            <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-                <ContactSection lang={lang} />
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+            <ContactSection lang={lang} />
+          </div>
+        )}
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
+
+      <AnimatePresence>
+        {routeOverlay && (
+          <motion.div
+            key={`route-veil-${routeOverlay.tick}`}
+            className="route-frosted-veil"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            aria-hidden="true"
+          >
+            <motion.div
+              className="route-progress-bar"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: [0, 0.76, 1] }}
+              transition={{ duration: 0.44, times: [0, 0.6, 1], ease: [0.16, 1, 0.3, 1] }}
+            />
+            <motion.div
+              className="route-loading-pill"
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="route-spinner" />
+              <span className="route-pill-text">{routeOverlay.label}</span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {showIntro && (

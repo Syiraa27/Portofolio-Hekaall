@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const slideVariants = {
@@ -65,7 +66,9 @@ export default function EditorialLightbox({
 
   const padNum = (n) => String(n).padStart(2, '0');
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && activeItem && (
         <motion.div
@@ -208,6 +211,7 @@ export default function EditorialLightbox({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
