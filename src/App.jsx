@@ -56,7 +56,9 @@ export default function App() {
       return false;
     }
   });
-  const wipeTimerRef = useRef(null);
+
+  const wipeSwapTimerRef = useRef(null);
+  const wipeEndTimerRef = useRef(null);
 
   useEffect(() => {
     if (!showIntro) return;
@@ -67,18 +69,28 @@ export default function App() {
     return () => clearTimeout(t);
   }, [showIntro]);
 
-  const triggerSceneWipe = useCallback(() => {
-    setWipeTick((n) => n + 1);
-    if (wipeTimerRef.current) clearTimeout(wipeTimerRef.current);
-    wipeTimerRef.current = setTimeout(() => {
-      setWipeTick(0);
-    }, 460);
-  }, []);
-
   useEffect(() => {
     return () => {
-      if (wipeTimerRef.current) clearTimeout(wipeTimerRef.current);
+      if (wipeSwapTimerRef.current) clearTimeout(wipeSwapTimerRef.current);
+      if (wipeEndTimerRef.current) clearTimeout(wipeEndTimerRef.current);
     };
+  }, []);
+
+  /**
+   * Synchronized Curtain-Peak Transition:
+   * Curtain sweeps UP to 100% cover (0..185ms), swaps page & scroll behind cover (190ms),
+   * then sweeps OUT (245..460ms) so zero blank flash is ever visible.
+   */
+  const runCurtainTransition = useCallback((onMidSwap) => {
+    if (wipeSwapTimerRef.current) clearTimeout(wipeSwapTimerRef.current);
+    if (wipeEndTimerRef.current) clearTimeout(wipeEndTimerRef.current);
+    setWipeTick((n) => n + 1);
+    wipeSwapTimerRef.current = setTimeout(() => {
+      onMidSwap();
+    }, 185);
+    wipeEndTimerRef.current = setTimeout(() => {
+      setWipeTick(0);
+    }, 480);
   }, []);
 
   useEffect(() => {
@@ -111,53 +123,65 @@ export default function App() {
 
   const openProjectTab = useCallback((projectKey) => {
     if (!SHOWCASES[projectKey]) return;
-    triggerSceneWipe();
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    if (window.location.hash !== `#project/${projectKey}`) {
-      window.location.hash = `#project/${projectKey}`;
-    } else {
-      setActiveView({ type: 'project', key: projectKey });
-    }
-  }, [triggerSceneWipe]);
+    runCurtainTransition(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const targetHash = `#project/${projectKey}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        setActiveView({ type: 'project', key: projectKey });
+      }
+    });
+  }, [runCurtainTransition]);
 
   const openCertificatesTab = useCallback((certIndex = 0) => {
-    triggerSceneWipe();
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    const targetHash = `#view/certificates/${certIndex}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    } else {
-      setActiveView({ type: 'certificates', index: certIndex });
-    }
-  }, [triggerSceneWipe]);
+    runCurtainTransition(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const targetHash = `#view/certificates/${certIndex}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        setActiveView({ type: 'certificates', index: certIndex });
+      }
+    });
+  }, [runCurtainTransition]);
 
   const backToHomeSection = useCallback((sectionId) => {
-    triggerSceneWipe();
-    setActiveView(null);
-    const hash = `#${sectionId}`;
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', hash);
-    } else {
-      window.location.hash = hash;
-    }
-    requestAnimationFrame(() => {
-      const target = document.getElementById(sectionId);
-      if (target) target.scrollIntoView({ behavior: 'auto' });
+    runCurtainTransition(() => {
+      setActiveView(null);
+      const hash = `#${sectionId}`;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', hash);
+      } else {
+        window.location.hash = hash;
+      }
+      requestAnimationFrame(() => {
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      });
     });
-  }, [triggerSceneWipe]);
+  }, [runCurtainTransition]);
 
   const handleNavigateSection = useCallback((href) => {
-    setActiveView(null);
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', href);
+    const jumpNow = () => {
+      setActiveView(null);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', href);
+      } else {
+        window.location.hash = href;
+      }
+      requestAnimationFrame(() => {
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: activeView ? 'auto' : 'smooth' });
+      });
+    };
+
+    if (activeView) {
+      runCurtainTransition(jumpNow);
     } else {
-      window.location.hash = href;
+      jumpNow();
     }
-    requestAnimationFrame(() => {
-      const target = document.querySelector(href);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
-  }, []);
+  }, [activeView, runCurtainTransition]);
 
   const handleCloseCv = useCallback(() => {
     setCvOpen(false);
@@ -181,45 +205,43 @@ export default function App() {
       />
 
       <main id="main-content">
-        <AnimatePresence mode="wait">
-          {activeView?.type === 'project' ? (
-            <ProjectDetailView
-              key={`project-${activeView.key}`}
-              projectKey={activeView.key}
+        {activeView?.type === 'project' ? (
+          <ProjectDetailView
+            key={`project-${activeView.key}`}
+            projectKey={activeView.key}
+            lang={lang}
+            onSelectProject={openProjectTab}
+            onBack={() => backToHomeSection('work')}
+          />
+        ) : activeView?.type === 'certificates' ? (
+          <CertificatesDetailView
+            key={`certificates-${activeView.index}`}
+            lang={lang}
+            initialIndex={activeView.index}
+            onSelectProject={openProjectTab}
+            onBack={() => backToHomeSection('certificates')}
+          />
+        ) : (
+          <div key="home-main">
+            <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+
+            <BrandTicker lang={lang} />
+
+            <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
+
+            <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
+
+            <CertificatesSection
               lang={lang}
-              onSelectProject={openProjectTab}
-              onBack={() => backToHomeSection('work')}
+              onOpenCertificates={openCertificatesTab}
+              onOpenCv={() => setCvOpen(true)}
             />
-          ) : activeView?.type === 'certificates' ? (
-            <CertificatesDetailView
-              key={`certificates-${activeView.index}`}
-              lang={lang}
-              initialIndex={activeView.index}
-              onSelectProject={openProjectTab}
-              onBack={() => backToHomeSection('certificates')}
-            />
-          ) : (
-            <div key="home-main">
-              <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-              <BrandTicker lang={lang} />
+            <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-              <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
-
-              <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
-
-              <CertificatesSection
-                lang={lang}
-                onOpenCertificates={openCertificatesTab}
-                onOpenCv={() => setCvOpen(true)}
-              />
-
-              <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
-
-              <ContactSection lang={lang} />
-            </div>
-          )}
-        </AnimatePresence>
+            <ContactSection lang={lang} />
+          </div>
+        )}
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
@@ -258,7 +280,7 @@ export default function App() {
               scaleY: [0, 1, 1, 0],
               transformOrigin: ['50% 100%', '50% 100%', '50% 0%', '50% 0%']
             }}
-            transition={{ duration: 0.44, times: [0, 0.42, 0.56, 1], ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.46, times: [0, 0.38, 0.56, 1], ease: [0.16, 1, 0.3, 1] }}
             aria-hidden="true"
           />
         )}

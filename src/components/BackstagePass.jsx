@@ -3,6 +3,7 @@ import { motion, useMotionValue, useTransform } from 'framer-motion';
 
 export default function BackstagePass({ lang }) {
   const [flipped, setFlipped] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const draggingRef = useRef(false);
 
   const dragX = useMotionValue(0);
@@ -73,8 +74,10 @@ export default function BackstagePass({ lang }) {
         whileTap={{ scale: 0.985 }}
         onDragStart={() => {
           draggingRef.current = true;
+          setIsDragging(true);
         }}
         onDragEnd={() => {
+          setIsDragging(false);
           setTimeout(() => {
             draggingRef.current = false;
           }, 90);
@@ -107,75 +110,86 @@ export default function BackstagePass({ lang }) {
       >
         <span className="lanyard-attached-clasp" aria-hidden="true" />
 
+        {/* Subtle idle pendulum breathing sway anchored at top clasp; pauses instantly on drag */}
         <motion.div
-          className="pass-card-3d"
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          className="pass-sway-shell"
+          animate={isDragging ? { rotate: 0 } : { rotate: [-1.15, 1.15, -1.15] }}
+          transition={
+            isDragging
+              ? { duration: 0.18 }
+              : { duration: 5.4, repeat: Infinity, ease: 'easeInOut' }
+          }
         >
-          {/* FRONT FACE */}
-          <div className="pass-face pass-front">
-            <motion.span
-              className="pass-foil-sheen"
-              style={{ x: sheenX, opacity: sheenOpacity }}
-              aria-hidden="true"
-            />
-            <div className="pass-slot" aria-hidden="true" />
-            <div className="pass-top-bar">
-              <span className="pass-badge-lime">About Me</span>
-            </div>
-
-            <div className="pass-portrait-wrap">
-              <img
-                src="assets/images/hekaall-portrait.webp"
-                alt="Portrait of M. Haeqal Haesyi"
-                width="580"
-                height="786"
-                draggable={false}
+          <motion.div
+            className="pass-card-3d"
+            animate={{ rotateY: flipped ? 180 : 0 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          >
+            {/* FRONT FACE */}
+            <div className="pass-face pass-front">
+              <motion.span
+                className="pass-foil-sheen"
+                style={{ x: sheenX, opacity: sheenOpacity }}
+                aria-hidden="true"
               />
+              <div className="pass-slot" aria-hidden="true" />
+              <div className="pass-top-bar">
+                <span className="pass-badge-lime">About Me</span>
+              </div>
+
+              <div className="pass-portrait-wrap">
+                <img
+                  src="assets/images/hekaall-portrait.webp"
+                  alt="Portrait of M. Haeqal Haesyi"
+                  width="580"
+                  height="786"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="pass-identity">
+                <strong>M. Haeqal Haesyi</strong>
+                <span>3D Spatial · Field PIC · Digital Product</span>
+              </div>
+
+              <div className="pass-foot">
+                <span>Mojokerto, ID</span>
+                <span>hekaall.my.id</span>
+              </div>
             </div>
 
-            <div className="pass-identity">
-              <strong>M. Haeqal Haesyi</strong>
-              <span>3D Spatial · Field PIC · Digital Product</span>
-            </div>
+            {/* BACK FACE */}
+            <div className="pass-face pass-back">
+              <motion.span
+                className="pass-foil-sheen"
+                style={{ x: sheenX, opacity: sheenOpacity }}
+                aria-hidden="true"
+              />
+              <div className="pass-slot" aria-hidden="true" />
+              <div className="pass-top-bar">
+                <span className="pass-badge-coral">Backstage</span>
+                <span className="pass-num">Season ’26</span>
+              </div>
 
-            <div className="pass-foot">
-              <span>Mojokerto, ID</span>
-              <span>hekaall.my.id</span>
-            </div>
-          </div>
+              <div className="pass-rules-head">
+                <p>{lang === 'id' ? 'Prinsip kerja.' : 'Field rules.'}</p>
+              </div>
 
-          {/* BACK FACE */}
-          <div className="pass-face pass-back">
-            <motion.span
-              className="pass-foil-sheen"
-              style={{ x: sheenX, opacity: sheenOpacity }}
-              aria-hidden="true"
-            />
-            <div className="pass-slot" aria-hidden="true" />
-            <div className="pass-top-bar">
-              <span className="pass-badge-coral">Backstage</span>
-              <span className="pass-num">Season ’26</span>
-            </div>
+              <ul className="pass-rules-list">
+                {rules.map((r) => (
+                  <li key={r.num}>
+                    <span className="rule-num">{r.num}</span>
+                    <span>{r.text}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="pass-rules-head">
-              <p>{lang === 'id' ? 'Prinsip kerja.' : 'Field rules.'}</p>
+              <div className="pass-back-foot">
+                <span>hekaall.my.id</span>
+                <span>cemenkoi27@gmail.com</span>
+              </div>
             </div>
-
-            <ul className="pass-rules-list">
-              {rules.map((r) => (
-                <li key={r.num}>
-                  <span className="rule-num">{r.num}</span>
-                  <span>{r.text}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pass-back-foot">
-              <span>hekaall.my.id</span>
-              <span>cemenkoi27@gmail.com</span>
-            </div>
-          </div>
+          </motion.div>
         </motion.div>
       </motion.div>
 

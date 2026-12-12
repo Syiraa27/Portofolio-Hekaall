@@ -412,11 +412,51 @@ export function KineticCounter({
 }
 
 /**
+ * Soft blur-up progressive image reveal (zero flash for already-cached images).
+ */
+export function SmoothImg({ src, alt, className = '', loading = 'lazy', ...rest }) {
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  return (
+    <img
+      ref={imgRef}
+      src={src}
+      alt={alt}
+      loading={loading}
+      onLoad={() => setLoaded(true)}
+      onError={() => setLoaded(true)}
+      className={`img-progressive${loaded ? ' is-loaded' : ''}${className ? ` ${className}` : ''}`}
+      {...rest}
+    />
+  );
+}
+
+/**
  * Real-time scroll-linked micro-parallax image frame (Apple/Framer style).
  * Strictly GPU-composited transform; keeps subtle overscan so frame edges never reveal gaps.
  */
 export function ParallaxImg({ src, alt, className = '', distance = 16, loading = 'lazy' }) {
   const wrapRef = useRef(null);
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
   const { scrollYProgress } = useScroll({
     target: wrapRef,
     offset: ['start end', 'end start']
@@ -426,9 +466,13 @@ export function ParallaxImg({ src, alt, className = '', distance = 16, loading =
   return (
     <div ref={wrapRef} className={`parallax-img-shell ${className}`.trim()}>
       <motion.img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading={loading}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={`img-progressive${loaded ? ' is-loaded' : ''}`}
         style={{ y, scale: 1.09 }}
       />
     </div>

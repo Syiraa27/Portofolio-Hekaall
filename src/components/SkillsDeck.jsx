@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CARDS } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem, SmoothImg } from './KineticText.jsx';
 
 function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef }) {
   const hasNext = Boolean(nextCardRef);
@@ -10,13 +10,9 @@ function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef 
     offset: ['start end', 'start 90px']
   });
 
-  const scale = useTransform(scrollYProgress, [0.18, 1], hasNext ? [1, 0.945] : [1, 1]);
-  const opacity = useTransform(scrollYProgress, [0.25, 1], hasNext ? [1, 0.68] : [1, 1]);
-  const filter = useTransform(
-    scrollYProgress,
-    [0.28, 1],
-    hasNext ? ['blur(0px)', 'blur(2.4px)'] : ['blur(0px)', 'blur(0px)']
-  );
+  // Pure GPU compositor-only transforms (no per-frame CSS filter re-rasterization!)
+  const scale = useTransform(scrollYProgress, [0.16, 1], hasNext ? [1, 0.945] : [1, 1]);
+  const veilOpacity = useTransform(scrollYProgress, [0.22, 0.96], hasNext ? [0, 1] : [0, 0]);
 
   return (
     <article
@@ -27,9 +23,17 @@ function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef 
     >
       <motion.div
         className="stack-folder-depth"
-        style={hasNext ? { scale, opacity, filter } : undefined}
+        style={hasNext ? { scale } : undefined}
       >
         <div className={`stack-folder-body is-${card.theme}`}>
+          {hasNext && (
+            <motion.div
+              className="stack-blur-veil"
+              style={{ opacity: veilOpacity }}
+              aria-hidden="true"
+            />
+          )}
+
           <div className="folder-card-top">
             <div className="folder-top-left">
               <span className="folder-dot" aria-hidden="true" />
@@ -39,10 +43,9 @@ function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef 
           </div>
 
           <div className={`folder-media-box${card.portrait ? ' is-portrait' : ''}`}>
-            <img
+            <SmoothImg
               src={card.image}
               alt={`${card.titleMain[lang]} ${card.titleItalic[lang]}`}
-              loading="lazy"
             />
           </div>
 
@@ -106,7 +109,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
           </div>
         </div>
 
-        {/* Clean static pill index above the deck (never collides with stacked cards) */}
+        {/* Clean static pill index above the deck */}
         <div className="skills-jump-pills" role="tablist" aria-label="Jump to skill card">
           {SKILL_CARDS.map((card) => (
             <button
@@ -122,7 +125,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
           ))}
         </div>
 
-        {/* Clean Stepped Vertical Stack with Gentle Depth Blur & Scale */}
+        {/* GPU-Optimized Stepped Stack with Static Frosted Blur Veil */}
         <div className="sticky-folder-stack">
           {SKILL_CARDS.map((card, idx) => (
             <StackFolderCard

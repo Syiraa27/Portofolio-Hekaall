@@ -7,7 +7,8 @@ import {
   KineticRule,
   KineticMediaReveal,
   KineticSequenceItem,
-  ParallaxImg
+  ParallaxImg,
+  SmoothImg
 } from './KineticText.jsx';
 import BeforeAfterSlider from './BeforeAfterSlider.jsx';
 
@@ -188,7 +189,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               aria-label="Open flagship visual fullscreen"
             >
               {suite.portrait ? (
-                <img src={heroItem.src} alt={heroItem.alt} />
+                <SmoothImg src={heroItem.src} alt={heroItem.alt} loading="eager" />
               ) : (
                 <ParallaxImg src={heroItem.src} alt={heroItem.alt} distance={18} loading="eager" />
               )}
@@ -346,7 +347,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                       onClick={() => openImageAt(still.origIdx)}
                     >
                       <div className="cs-gallery-img-wrap">
-                        <img src={still.src} alt={still.alt} loading="lazy" />
+                        <SmoothImg src={still.src} alt={still.alt} />
                       </div>
                       <div className="cs-gallery-cap">
                         <strong>{still.label}</strong>
@@ -371,7 +372,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 >
                   <div className="cs-gallery-img-wrap">
                     {suite.portrait ? (
-                      <img src={entry.src} alt={entry.alt} loading="lazy" />
+                      <SmoothImg src={entry.src} alt={entry.alt} />
                     ) : (
                       <ParallaxImg src={entry.src} alt={entry.alt} distance={14} />
                     )}

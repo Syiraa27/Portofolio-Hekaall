@@ -7,6 +7,7 @@ import {
   KineticRule,
   KineticMediaReveal,
   KineticSequenceItem,
+  SmoothImg,
   REMOTION_EASE
 } from './KineticText.jsx';
 
@@ -381,7 +382,7 @@ export default function CertificatesDetailView({
                   aria-label={`${lang === 'id' ? 'Perbesar' : 'Inspect'} ${cert.title[lang]}`}
                 >
                   <div className={`cs-gallery-img-wrap cert-img-wrap${cert.portrait ? ' is-portrait-doc' : ''}`}>
-                    <img src={cert.src} alt={cert.alt} loading="lazy" />
+                    <SmoothImg src={cert.src} alt={cert.alt} />
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{cert.title[lang]}</strong>

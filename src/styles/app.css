@@ -5151,6 +5151,128 @@ html[data-theme="dark"] .remotion-scroll-bar {
   background: #D8E7BC;
 }
 
+/* =========================================================
+   60FPS FROSTED BLUR VEIL, IDLE SWAY, BLUR-UP IMAGES,
+   CLEAN BOTTOM SWITCHER & TACTILE BUTTON SHEEN
+   ========================================================= */
+
+/* 1. 60fps GPU-Composited Frosted Blur Veil on Stacked Skill Cards */
+.stack-folder-depth {
+  transform-origin: center top;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.stack-folder-body {
+  position: relative;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.stack-blur-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  border-radius: inherit;
+  background: rgba(223, 229, 242, 0.34);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
+  will-change: opacity;
+}
+
+.stack-folder-body.is-midnight .stack-blur-veil,
+html[data-theme="dark"] .stack-blur-veil {
+  background: rgba(27, 32, 52, 0.44);
+}
+
+/* 2. Gentle Idle Lanyard Pendulum Sway */
+.pass-sway-shell {
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+/* 3. Progressive Soft Blur-Up Image Reveal */
+.img-progressive {
+  opacity: 0.01;
+  filter: blur(6px);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-progressive.is-loaded {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* 4. Clean Single-Row Bottom Case-Study Switcher + Pastel Next Arrow */
+.cs-quick-switch {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.45rem;
+  padding-bottom: 0.3rem;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.proj-tab-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cs-next-banner {
+  background: #1D2338;
+  color: #F5F2EB;
+}
+
+.cs-next-arrow {
+  background: #D8E7BC !important;
+  color: #1B2034 !important;
+}
+
+/* 5. Tactile Sheen Sweep & Spring Tap on Primary Buttons and Pills */
+.btn-editorial,
+.juno-view-btn,
+.cs-all-work-btn,
+.proj-tab-pill,
+.skill-jump-pill {
+  position: relative;
+  overflow: hidden;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-editorial::after,
+.juno-view-btn::after,
+.cs-all-work-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+  pointer-events: none;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial:hover::after,
+.juno-view-btn:hover::after,
+.cs-all-work-btn:hover::after,
+.btn-editorial:active::after,
+.juno-view-btn:active::after,
+.cs-all-work-btn:active::after {
+  transform: translateX(340%);
+}
+
+.btn-editorial:active,
+.juno-view-btn:active,
+.cs-all-work-btn:active,
+.proj-tab-pill:active,
+.skill-jump-pill:active {
+  transform: scale(0.965);
+}
+
+
 
 
 
