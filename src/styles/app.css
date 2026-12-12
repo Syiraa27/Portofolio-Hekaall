@@ -3921,7 +3921,7 @@ html[data-theme="dark"] .remotion-scroll-bar {
    THEME HARMONY OVERHAUL (LIGHT PAPER vs ELEVATED DARK)
    ========================================================= */
 
-/* 1. Floating Pill Navbar — Light Mode (Warm Paper) & Dark Mode (Elevated Navy) */
+/* 1. Floating Pill Navbar - Light Mode (Warm Paper) & Dark Mode (Elevated Navy) */
 .floating-pill-nav {
   background: rgba(255, 253, 248, 0.94);
   border: 1.5px solid rgba(12, 14, 43, 0.14);
@@ -3983,7 +3983,7 @@ html[data-theme="dark"] .pill-mini-btn:hover {
   background: rgba(246, 240, 228, 0.16);
 }
 
-/* 2. Backstage Pass ID Card — Light Mode (Ivory Front / Midnight Back) & Dark Mode (Elevated Slate) */
+/* 2. Backstage Pass ID Card - Light Mode (Ivory Front / Midnight Back) & Dark Mode (Elevated Slate) */
 .pass-front {
   background: #FFFDF8;
   color: #0C0E2B;
@@ -4090,7 +4090,7 @@ html[data-theme="dark"] .pass-back .pass-slot {
   border: 1px solid rgba(246, 240, 228, 0.24);
 }
 
-/* 3. Certificates Manifest Card — Elevated Dark Surface in Dark Mode */
+/* 3. Certificates Manifest Card - Elevated Dark Surface in Dark Mode */
 html[data-theme="dark"] .receipt-paper {
   background: #161A42;
   color: #F6F0E4;

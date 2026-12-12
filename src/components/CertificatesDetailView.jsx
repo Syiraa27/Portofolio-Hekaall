@@ -216,7 +216,7 @@ export default function CertificatesDetailView({
             ))}
           </KineticSequenceItem>
 
-          {/* Featured Certificate Preview Frame — animates cleanly on every tab switch */}
+          {/* Featured Certificate Preview Frame: animates cleanly on every tab switch */}
           <div className="cert-featured-stage">
             <AnimatePresence mode="wait">
               <motion.button
