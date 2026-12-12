@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem, ParallaxImg } from './KineticText.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D Spatial', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -129,7 +129,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                       <img src={previewItem.src} alt={previewItem.alt} loading="lazy" />
                     </div>
                   ) : (
-                    <img src={previewItem.src} alt={previewItem.alt} loading="lazy" />
+                    <ParallaxImg src={previewItem.src} alt={previewItem.alt} distance={14} />
                   )}
                 </div>
 

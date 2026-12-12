@@ -1,10 +1,52 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpenCv, onNavigateSection }) {
+export default function Navbar({
+  lang,
+  onToggleLang,
+  theme,
+  onToggleTheme,
+  onOpenCv,
+  onNavigateSection,
+  activeView = null
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const lastScrollY = useRef(0);
+
+  // Track which homepage section is currently in view for active navbar pill
+  useEffect(() => {
+    if (activeView) {
+      setActiveSection(activeView.type === 'certificates' ? '#certificates' : '#work');
+      return;
+    }
+    const ids = ['services', 'work', 'certificates', 'contact'];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!els.length || typeof IntersectionObserver === 'undefined') return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-28% 0px -48% 0px', threshold: [0.05, 0.25, 0.5] }
+    );
+    els.forEach((el) => obs.observe(el));
+
+    const onTopReset = () => {
+      if ((window.scrollY || 0) < 260) setActiveSection('');
+    };
+    window.addEventListener('scroll', onTopReset, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onTopReset);
+    };
+  }, [activeView]);
 
   // Auto-hide navbar when scrolling down for fullscreen reading; reveal on scroll up or near top
   useEffect(() => {
@@ -59,11 +101,26 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
             </a>
 
             <nav className="pill-desktop-links" aria-label="Primary navigation">
-              {navItems.map((item) => (
-                <a key={item.href} href={item.href} onClick={(e) => handleJump(e, item.href)}>
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={isActive ? 'is-active' : undefined}
+                    onClick={(e) => handleJump(e, item.href)}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActivePill"
+                        className="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      />
+                    )}
+                    <span className="nav-link-txt">{item.label}</span>
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="pill-nav-actions">
@@ -144,7 +201,12 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
               </div>
               <div className="drawer-links">
                 {navItems.map((item) => (
-                  <a key={item.href} href={item.href} onClick={(e) => handleJump(e, item.href)}>
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={activeSection === item.href ? 'is-active' : undefined}
+                    onClick={(e) => handleJump(e, item.href)}
+                  >
                     {item.label}
                   </a>
                 ))}

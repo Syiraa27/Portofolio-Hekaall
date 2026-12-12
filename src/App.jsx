@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
+import BrandTicker from './components/BrandTicker.jsx';
 import SkillsDeck from './components/SkillsDeck.jsx';
 import WorkShowcase from './components/WorkShowcase.jsx';
 import CertificatesSection from './components/CertificatesSection.jsx';
@@ -10,6 +11,7 @@ import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
 import CertificatesDetailView from './components/CertificatesDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
+import ScrollProgressFab from './components/ScrollProgressFab.jsx';
 import { RemotionScrollBar } from './components/KineticText.jsx';
 import { SHOWCASES } from './data/portfolioData.js';
 
@@ -48,7 +50,23 @@ export default function App() {
   const [activeView, setActiveView] = useState(() => getViewFromHash());
   const [cvOpen, setCvOpen] = useState(false);
   const [wipeTick, setWipeTick] = useState(0);
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem('hekaall_intro_seen_v1');
+    } catch (_e) {
+      return false;
+    }
+  });
   const wipeTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (!showIntro) return;
+    try {
+      sessionStorage.setItem('hekaall_intro_seen_v1', '1');
+    } catch (_e) {}
+    const t = setTimeout(() => setShowIntro(false), 740);
+    return () => clearTimeout(t);
+  }, [showIntro]);
 
   const triggerSceneWipe = useCallback(() => {
     setWipeTick((n) => n + 1);
@@ -160,6 +178,7 @@ export default function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         onOpenCv={() => setCvOpen(true)}
         onNavigateSection={handleNavigateSection}
+        activeView={activeView}
       />
 
       <main id="main-content">
@@ -184,6 +203,8 @@ export default function App() {
             <div key="home-main">
               <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
 
+              <BrandTicker lang={lang} />
+
               <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
 
               <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
@@ -203,6 +224,32 @@ export default function App() {
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
+
+      <ScrollProgressFab lang={lang} />
+
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            key="studio-opening-curtain"
+            className="opening-curtain"
+            initial={{ y: '0%' }}
+            animate={{ y: ['0%', '0%', '-100%'] }}
+            exit={{ y: '-100%' }}
+            transition={{ duration: 0.72, times: [0, 0.42, 1], ease: [0.16, 1, 0.3, 1] }}
+            aria-hidden="true"
+          >
+            <motion.div
+              className="opening-curtain-brand"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: [0, 1, 1, 0], y: [14, 0, 0, -10] }}
+              transition={{ duration: 0.68, times: [0, 0.28, 0.62, 1], ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span>hekaall</span>
+              <span className="opening-curtain-dot" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {wipeTick > 0 && (

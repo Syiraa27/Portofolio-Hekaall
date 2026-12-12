@@ -6,8 +6,10 @@ import {
   KineticWordStream,
   KineticRule,
   KineticMediaReveal,
-  KineticSequenceItem
+  KineticSequenceItem,
+  ParallaxImg
 } from './KineticText.jsx';
+import BeforeAfterSlider from './BeforeAfterSlider.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -185,7 +187,11 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               onClick={() => openImageAt(suite.defaultIndex)}
               aria-label="Open flagship visual fullscreen"
             >
-              <img src={heroItem.src} alt={heroItem.alt} />
+              {suite.portrait ? (
+                <img src={heroItem.src} alt={heroItem.alt} />
+              ) : (
+                <ParallaxImg src={heroItem.src} alt={heroItem.alt} distance={18} loading="eager" />
+              )}
               <span className="cs-zoom-tag">
                 {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
               </span>
@@ -276,6 +282,8 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
             )}
           </div>
 
+          {suite.id === 'spatial' && <BeforeAfterSlider lang={lang} />}
+
           {isReels ? (
             <div className="cs-reels-showcase">
               <div className="cs-reel-thumbs" role="tablist" aria-label="Select event reel">
@@ -362,7 +370,11 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                   onClick={() => openImageAt(idx)}
                 >
                   <div className="cs-gallery-img-wrap">
-                    <img src={entry.src} alt={entry.alt} loading="lazy" />
+                    {suite.portrait ? (
+                      <img src={entry.src} alt={entry.alt} loading="lazy" />
+                    ) : (
+                      <ParallaxImg src={entry.src} alt={entry.alt} distance={14} />
+                    )}
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{entry.label}</strong>

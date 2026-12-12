@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 export const REMOTION_EASE = [0.16, 1, 0.3, 1];
 export const REMOTION_SPRING = {
@@ -408,6 +408,30 @@ export function KineticCounter({
       {formatted}
       {suffix}
     </span>
+  );
+}
+
+/**
+ * Real-time scroll-linked micro-parallax image frame (Apple/Framer style).
+ * Strictly GPU-composited transform; keeps subtle overscan so frame edges never reveal gaps.
+ */
+export function ParallaxImg({ src, alt, className = '', distance = 16, loading = 'lazy' }) {
+  const wrapRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: wrapRef,
+    offset: ['start end', 'end start']
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-distance, distance]);
+
+  return (
+    <div ref={wrapRef} className={`parallax-img-shell ${className}`.trim()}>
+      <motion.img
+        src={src}
+        alt={alt}
+        loading={loading}
+        style={{ y, scale: 1.09 }}
+      />
+    </div>
   );
 }
 
