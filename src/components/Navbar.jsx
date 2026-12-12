@@ -95,7 +95,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
               </button>
 
               <button type="button" className="pill-lime-cta desktop-only" onClick={onOpenCv}>
-                <span>ats cv</span>
+                <span>{lang === 'id' ? 'cv ats' : 'ats cv'}</span>
                 <span aria-hidden="true">↗</span>
               </button>
 
@@ -157,7 +157,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
                   onOpenCv();
                 }}
               >
-                {lang === 'id' ? 'Buka ATS CV (2026) ↗' : 'Read ATS Resume (2026) ↗'}
+                {lang === 'id' ? 'Buka CV ATS ↗' : 'Open ATS CV ↗'}
               </button>
             </motion.div>
           </motion.div>

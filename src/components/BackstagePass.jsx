@@ -15,12 +15,14 @@ export default function BackstagePass({ lang }) {
       ? [
           { num: '01', text: 'desain 3D yang detail, kreatif, dan tetap proper' },
           { num: '02', text: 'rilis produk yang benar-benar dibutuhkan user' },
-          { num: '03', text: 'menerima laporan & menjaga server tetap hidup' }
+          { num: '03', text: 'menerima laporan & menjaga server tetap berfungsi' },
+          { num: '04', text: 'suka mencoba experience yang baru' }
         ]
       : [
           { num: '01', text: 'detailed, creative, and proper 3D design' },
           { num: '02', text: 'ship products users genuinely need' },
-          { num: '03', text: 'handle bug reports & keep servers online' }
+          { num: '03', text: 'handle bug reports & keep servers running' },
+          { num: '04', text: 'always eager to try new experiences' }
         ];
 
   return (
@@ -73,7 +75,6 @@ export default function BackstagePass({ lang }) {
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
               <span className="pass-badge-lime">ABOUT ME</span>
-              <span className="pass-num">NO. 026</span>
             </div>
 
             <div className="pass-portrait-wrap">
@@ -119,7 +120,7 @@ export default function BackstagePass({ lang }) {
             </ul>
 
             <div className="pass-back-foot">
-              <span>{lang === 'id' ? 'valid musim ’26 · hekaall.my.id' : 'valid season ’26 · hekaall.my.id'}</span>
+              <span>hekaall.my.id</span>
               <span>cemenkoi27@gmail.com</span>
             </div>
           </div>

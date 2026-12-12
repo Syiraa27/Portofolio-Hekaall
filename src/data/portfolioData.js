@@ -19,26 +19,26 @@ export const SHOWCASES = {
       id: { prefix: 'Tata ruang venue skala penuh serta gambar kerja detail dan presisi yang siap langsung masuk', italic: 'produksi.' }
     },
     meta: {
-      client: 'Hartaka Indonesia (Dancow & Pilihan Nikmat)',
+      client: 'Dancow Indonesia & Sukun Indonesia',
       role: { en: '3D Event Layout & Graphic Artist', id: 'Desainer 3D Event & Grafis' },
       deliverables: { en: 'SketchUp 3D, Zoning Plans, POSM cm Specs', id: 'SketchUp 3D, Peta Zoning, Gambar Kerja cm' },
       year: '2024 – 2025'
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'National roadshows across 6 Indonesian cities needed clear entrance gates, indoor arena stages, and partner booth layouts that contractors could actually build on tight load-in schedules.' },
+        { num: '01', label: 'THE BRIEF', text: 'National roadshows across 6 Indonesian cities needed clear entrance gates, indoor arena stages, and partner booth layouts that vendors could execute on tight load-in schedules.' },
         { num: '02', label: 'THE EXECUTION', text: 'Modeled every structure in SketchUp from bird-eye site circulation and annotated zoning down to 3-tier Pilihan Nikmat display stands with exact centimeter orthographic elevations.' },
-        { num: '03', label: 'THE RESULT', text: '12 approved spatial renders and shop drawings paired with branded merchandise mockups, guiding real fabrication and field setup across 6 Dancow Indonesia Cerdas cities.' }
+        { num: '03', label: 'THE RESULT', text: '12 approved spatial renders and shop drawings paired with branded merchandise mockups, guiding real on-site implementation across 6 Dancow Indonesia Cerdas cities.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Roadshow nasional di 6 kota Indonesia membutuhkan gerbang masuk, panggung arena indoor, dan tata letak booth yang bisa langsung dieksekusi kontraktor dengan jadwal load-in ketat.' },
+        { num: '01', label: 'BRIEF PROYEK', text: 'Roadshow nasional di 6 kota Indonesia membutuhkan gerbang masuk, panggung arena indoor, dan tata letak booth yang bisa langsung dieksekusi vendor dengan jadwal load-in yang ketat.' },
         { num: '02', label: 'EKSEKUSI', text: 'Memodelkan seluruh area di SketchUp mulai dari sirkulasi bird-eye dan peta zoning beranotasi, hingga display stand 3 tingkat Pilihan Nikmat dengan ukuran ortografik sentimeter.' },
-        { num: '03', label: 'HASIL', text: '12 render tata ruang dan gambar kerja disetujui bersama mockup merchandise resmi, menjadi acuan fabrikasi nyata di 6 kota Dancow Indonesia Cerdas.' }
+        { num: '03', label: 'HASIL', text: '12 render tata ruang dan gambar kerja disetujui bersama mockup merchandise resmi, menjadi acuan implementasi nyata di 6 kota Dancow Indonesia Cerdas.' }
       ]
     },
     cardDesc: {
-      en: 'Dancow Indonesia Cerdas (6 cities) entrance gates, indoor arena stages, booth zoning, merch mockups, and detailed POSM elevation specs.',
-      id: 'Gerbang masuk Dancow Indonesia Cerdas (6 kota), panggung arena indoor, zoning booth, mockup merch, serta gambar kerja detail POSM.'
+      en: 'Dancow Indonesia Cerdas (6 cities) gate design, indoor arena stages, booth zoning, merch mockups, and detailed POSM elevation specs.',
+      id: 'Desain gate Dancow Indonesia Cerdas (6 kota), panggung arena indoor, zoning booth, mockup merch, serta gambar kerja detail POSM.'
     },
     modalDesc: {
       en: 'All 12 spatial renders and SketchUp dimension sheets from my 3D design portfolio, paired with the official 6-city Dancow roadshow schedule.',
@@ -80,30 +80,30 @@ export const SHOWCASES = {
       id: 'Pevita Workspace'
     },
     tagline: {
-      en: { prefix: 'A commercial game-utility workspace built for fast rental workflows, shipped to buyers', italic: 'worldwide.' },
-      id: { prefix: 'Aplikasi utilitas game komersial untuk sistem sewa yang cepat, dipasarkan hingga', italic: 'mancanegara.' }
+      en: { prefix: 'A commercial game-utility app built for monthly rental workflows, shipped to buyers', italic: 'worldwide.' },
+      id: { prefix: 'Aplikasi utilitas game komersial untuk sistem sewa bulanan, dipasarkan hingga', italic: 'mancanegara.' }
     },
     meta: {
       client: 'Independent Commercial Product (ID & Global Buyers)',
       role: { en: 'Product Builder, UI/UX & Bilingual Support', id: 'Product Builder, UI/UX & Support ID/EN' },
-      deliverables: { en: 'Mobile App UI, 57+ Modules, HTML Invoicing, Server Logic', id: 'UI Aplikasi Mobile, 57+ Modul, Invoice HTML, Logic Server' },
+      deliverables: { en: 'Mobile App UI, 57+ Modules, Customer Invoice, Server Logic', id: 'UI Aplikasi Mobile, 57+ Modul, Customer Invoice, Logic Server' },
       year: '2025 – 2026'
     },
     story: {
       en: [
         { num: '01', label: 'THE BRIEF', text: 'Built for players and top-up or boost users who needed one reliable, practical mobile workspace that genuinely solves daily gameplay needs.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Built through AI-assisted workflows into a searchable 57+ feature suite with skin, decoration, and item collections, a local save database, and custom HTML invoicing.' },
-        { num: '03', label: 'THE RESULT', text: 'Sold directly to Indonesian and international buyers, backed by routine release updates, server upkeep, and responsive customer support.' }
+        { num: '02', label: 'THE EXECUTION', text: 'Built through AI-assisted workflows into a searchable 57+ feature catalog covering logic building, server bridging, UI customization, app rebuilds, and custom invoicing.' },
+        { num: '03', label: 'THE RESULT', text: 'Sold directly to Indonesian and international buyers, backed by routine release updates, server upkeep, and responsive customer care.' }
       ],
       id: [
         { num: '01', label: 'BRIEF PROYEK', text: 'Menyediakan aplikasi untuk kebutuhan top up dan boost pemain agar pelanggan memiliki satu aplikasi mobile yang praktis, stabil, dan benar-benar dibutuhkan banyak orang.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Dibangun lewat alur kerja berbantuan AI menjadi katalog 57+ fitur yang bisa dicari cepat dengan koleksi skin, dekorasi, item, database save lokal, dan invoice HTML kustom.' },
-        { num: '03', label: 'HASIL', text: 'Terjual langsung ke pelanggan Indonesia dan luar negeri, lengkap dengan pembaruan rilis berkala, perawatan server, serta layanan pelanggan.' }
+        { num: '02', label: 'EKSEKUSI', text: 'Dibangun lewat alur kerja berbantuan AI menjadi katalog 57+ fitur yang bisa dicari cepat, pembuatan logic, bridge ke server, penyesuaian UI, rebuild app, dan invoice kustom.' },
+        { num: '03', label: 'HASIL', text: 'Terjual langsung ke pelanggan Indonesia dan luar negeri, lengkap dengan pembaruan rilis berkala, perawatan server, serta pelayanan pelanggan.' }
       ]
     },
     cardDesc: {
-      en: 'Game utility & boost app sold across Indonesia and abroad: 57+ core features, skin/decoration/item collections, local database, and bug log tracking.',
-      id: 'Aplikasi utilitas & boost game terjual di Indonesia dan luar negeri: 57+ fitur utama, koleksi skin, dekorasi, item, database lokal, serta pencatatan log bug.'
+      en: 'Game utility & boost app sold across Indonesia and abroad: 57+ core features, logic building, server bridging, UI crafting, app rebuilds, and bug fixes.',
+      id: 'Aplikasi utilitas & boost game terjual di Indonesia dan luar negeri: 57+ fitur utama, pembuatan logic, bridge server, pembuatan UI, rebuild app, serta perbaikan bug.'
     },
     modalDesc: {
       en: 'Mobile utility product built via AI-assisted workflows and sold to customers across Indonesia and abroad.',
@@ -152,19 +152,19 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'Managing VIP and trial buyer EXIDs manually on a laptop while supporting international customers across different time zones.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Built a separate mobile admin access app with quick VIP/trial EXID registration, a server-connected raw config editor, maintenance controls, and server ping checks.' },
+        { num: '01', label: 'THE BRIEF', text: 'Managing VIP and trial buyer EXID licenses routinely while supporting both domestic and international customers.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Built a separate mobile admin access app with quick VIP/trial EXID registration, a server-connected raw config editor, maintenance controls, and server traffic checks.' },
         { num: '03', label: 'THE RESULT', text: 'Full control over user licenses and real-time login notifications directly from a phone, simplifying ongoing update maintenance.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Mengelola lisensi VIP dan trial EXID pembeli secara manual di laptop sambil melayani pelanggan internasional yang berbeda zona waktu.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Membangun aplikasi akses admin terpisah berisi registrasi EXID VIP/trial cepat, editor config raw yang terhubung ke server, fitur maintenance, serta cek ping server.' },
+        { num: '01', label: 'BRIEF PROYEK', text: 'Mengelola lisensi VIP dan trial EXID pembeli secara berkala serta melayani pelanggan domestik maupun internasional.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Membangun aplikasi akses admin terpisah berisi registrasi EXID VIP/trial cepat, editor config raw yang terhubung ke server, fitur maintenance, serta cek traffic server.' },
         { num: '03', label: 'HASIL', text: 'Kontrol penuh lisensi user dan notifikasi login real-time langsung dari HP, sekaligus memudahkan perawatan update.' }
       ]
     },
     cardDesc: {
-      en: 'Separate admin access app for buyer license & EXID registration, config sync, maintenance controls, broadcasts, and server latency checks.',
-      id: 'Akses admin terpisah untuk registrasi lisensi & EXID pembeli, sinkronisasi config, fitur maintenance, broadcast, serta cek latensi server.'
+      en: 'Separate admin access app for buyer license & EXID registration, logic sync, maintenance controls, broadcasts, and server traffic checks.',
+      id: 'Akses admin terpisah untuk registrasi lisensi & EXID pembeli, sinkronisasi logic, fitur maintenance, broadcast, serta cek traffic server.'
     },
     modalDesc: {
       en: 'Separate mobile admin application built to manage licenses, edit server logic & key configs, push maintenance broadcasts, and check server latency.',
@@ -202,7 +202,7 @@ export const SHOWCASES = {
       id: { prefix: 'Platform web kolaborasi tim yang membawa tool utilitas game dan panel akun langsung ke', italic: 'browser.' }
     },
     meta: {
-      client: 'Explicator Team (ex-tools & ex-panel.explicator.web.id)',
+      client: 'Explicator Team (ex-tools.web.id)',
       role: { en: 'Team Product Contributor, Web Flows & Operations', id: 'Kontributor Tim Produk, Alur Web & Operasional' },
       deliverables: { en: 'Member Gateway, Web Dashboard, Changelog, Admin Panel', id: 'Gateway Login, Dashboard Web, Changelog, Panel Admin' },
       year: '2025 – 2026'
@@ -210,18 +210,18 @@ export const SHOWCASES = {
     story: {
       en: [
         { num: '01', label: 'THE BRIEF', text: 'Alongside the mobile app, our team provided a browser-based platform so users can access game utilities from any device without installing an APK.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Collaborated with the team to ship two web apps under explicator.web.id: ex-tools (member access gateway, modular game-utility dashboard, and release updates) and ex-panel for managing user license keys.' },
+        { num: '02', label: 'THE EXECUTION', text: 'Collaborated with the team to ship web services under explicator.web.id: ex-tools (member access gateway, modular game-utility dashboard, and release updates) and ex-panel for managing user license keys.' },
         { num: '03', label: 'THE RESULT', text: 'A unified team web suite running v0.27.5 with active member utilities, structured changelogs, and an admin account provisioning panel that speeds up daily operations.' }
       ],
       id: [
         { num: '01', label: 'BRIEF PROYEK', text: 'Selain versi aplikasi mobile, tim kami menghadirkan platform berbasis web agar pengguna bisa mengakses utilitas game dari perangkat apa saja tanpa perlu instalasi APK.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Berkolaborasi bersama tim menghadirkan dua layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel untuk mengatur License Key user.' },
+        { num: '02', label: 'EKSEKUSI', text: 'Berkolaborasi bersama tim menghadirkan layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel untuk mengatur License Key user.' },
         { num: '03', label: 'HASIL', text: 'Suite web tim versi v0.27.5 yang rapi dengan utilitas aktif, timeline pembaruan terstruktur, serta panel provisioning akun admin yang mempercepat operasional harian.' }
       ]
     },
     cardDesc: {
-      en: 'Collaborative team web platform (ex-tools & ex-panel.explicator.web.id) featuring a membership gateway, modular game-utility dashboard, release changelog, and admin account panel.',
-      id: 'Platform web kolaborasi tim (ex-tools & ex-panel.explicator.web.id) berisi akses member, dashboard utilitas game modular, changelog rilis, dan panel akun admin.'
+      en: 'Collaborative team web platform (ex-tools) featuring member access, a modular game-utility dashboard, release changelog, and admin account panel.',
+      id: 'Platform web kolaborasi tim (ex-tools) berisi akses member, dashboard utilitas game modular, changelog rilis, dan panel akun admin.'
     },
     modalDesc: {
       en: 'Team-built web version of our game-utility ecosystem split across a member workspace (ex-tools) and an admin provisioning console (ex-panel).',
@@ -254,8 +254,8 @@ export const SHOWCASES = {
       id: 'Produksi Lapangan & Roadshow'
     },
     tagline: {
-      en: { prefix: 'On-site logistics, FOH team support, and live concert moments delivered on roadshows across', italic: 'six cities.' },
-      id: { prefix: 'Logistik lapangan, support tim FOH, dan momen konser yang dilaksanakan secara roadshow di', italic: 'enam kota.' }
+      en: { prefix: 'On-site logistics, FOH team support, and live concert moments delivered on roadshows across', italic: 'six different cities.' },
+      id: { prefix: 'Logistik lapangan, support tim FOH, dan momen konser yang dilaksanakan secara roadshow di', italic: 'enam kota berbeda.' }
     },
     meta: {
       client: 'Djarum 76, Nestle Dancow, Samsung (#GalaxyS25), Himbara',
@@ -434,8 +434,8 @@ export const SKILL_CARDS = [
     titleMain: { en: '3D Event', id: 'Tata Ruang' },
     titleItalic: { en: 'Spatial', id: '3D Event' },
     desc: {
-      en: 'Exhibition entrance gates, indoor arena stages, visitor flow, and booth zoning modeled in SketchUp.',
-      id: 'Gerbang masuk pengunjung pameran, panggung arena indoor, alur pengunjung, dan zoning booth yang dimodelkan di SketchUp.'
+      en: 'Exhibition entrance gate design, indoor arena stages, visitor flow, and booth zoning modeled in SketchUp.',
+      id: 'Desain gate pengunjung pameran, panggung arena indoor, alur pengunjung, dan zoning booth yang dimodelkan di SketchUp.'
     },
     tags: 'SKETCHUP · ARENA STAGES · ZONING',
     image: 'assets/images/projects/dancow-gate-front.jpg',
@@ -464,8 +464,8 @@ export const SKILL_CARDS = [
     titleMain: { en: 'Mobile App', id: 'Produk App' },
     titleItalic: { en: 'Shipping', id: 'Mobile' },
     desc: {
-      en: 'AI-assisted utility apps with 57+ modular features, skin, decoration, and item collections, local save archives, and HTML invoicing.',
-      id: 'Aplikasi utilitas berbantuan AI dengan 57+ fitur modular, koleksi skin, dekorasi, item, arsip database lokal, dan invoice HTML.'
+      en: 'AI-assisted utility apps with 57+ modular features, skin, decoration, and item collections, local save archives, and customer invoicing.',
+      id: 'Aplikasi utilitas berbantuan AI dengan 57+ fitur modular, koleksi skin, dekorasi, item, arsip database lokal, dan invoice customer.'
     },
     tags: 'PEVITA WORKSPACE · UI/UX · INVOICING',
     image: 'assets/images/pevita-workspace/02-main-menu.jpg',
@@ -479,8 +479,8 @@ export const SKILL_CARDS = [
     titleMain: { en: 'Server Logic &', id: 'Logic Server &' },
     titleItalic: { en: 'Admin Access', id: 'Akses Admin' },
     desc: {
-      en: 'Building server-side logic, monitoring server latency, registering buyer EXID licenses, and pushing maintenance broadcasts.',
-      id: 'Pembuatan logic di server, pantau latensi server, registrasi lisensi EXID pembeli, dan broadcast maintenance.'
+      en: 'Server-side logic building, server traffic monitoring, buyer EXID licensing, broadcasts, and maintenance handling.',
+      id: 'Pembuatan logic di server, pantau traffic server, registrasi lisensi EXID pembeli, broadcast, serta handling maintenance.'
     },
     tags: 'SERVER LOGIC · ADMIN ACCESS · EXID KEYS',
     image: 'assets/images/pevita-hub/04-traffic.jpg',
@@ -491,11 +491,11 @@ export const SKILL_CARDS = [
     theme: 'sand',
     projectKey: 'reels',
     kicker: { en: 'ON-SITE EXECUTION', id: 'EKSEKUSI LAPANGAN' },
-    titleMain: { en: 'Multi-City', id: 'Logistik' },
-    titleItalic: { en: 'Logistics', id: 'Multi-Kota' },
+    titleMain: { en: 'Field', id: 'Logistik' },
+    titleItalic: { en: 'Logistics', id: 'Lapangan' },
     desc: {
-      en: 'General Affair, PIC Logistic, and FOH stage support across Djarum 76 Festival IAK (6 cities), Dancow (6 cities), and Samsung Quest.',
-      id: 'General Affair, PIC Logistik, dan dukungan tim panggung FOH di Djarum 76 Festival IAK (6 kota), Dancow (6 kota), dan Samsung Quest.'
+      en: 'General Affair, PIC Logistic, and FOH stage support across Djarum 76 Festival IAK (6 cities), Dancow (6 cities), Samsung Quest, and Himbara Gala Dinner.',
+      id: 'General Affair, PIC Logistik, dan dukungan tim panggung FOH di Djarum 76 Festival IAK (6 kota), Dancow (6 kota), Samsung Quest, serta Gala Dinner Himbara.'
     },
     tags: '6 CITIES · FOH STAGE · MANPOWER PIC',
     image: 'assets/images/field/djarum76-loadin.jpg',
@@ -509,8 +509,8 @@ export const SKILL_CARDS = [
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },
     titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
     desc: {
-      en: 'Collaborative team web utility platform (Explicator Web) built to support gamers and reach international customers.',
-      id: 'Platform utilitas web kolaborasi tim (Explicator Web) sebagai penunjang game yang berfokus menjangkau customer luar negeri.'
+      en: 'Collaborative team web utility platform (Explicator Web) built as a game-utility suite focused on reaching international customers.',
+      id: 'Platform utilitas web kolaborasi tim (Explicator Web) sebagai penunjang utilitas game yang berfokus menjangkau customer luar negeri.'
     },
     tags: 'EXPLICATOR WEB · REACT · ID/EN',
     image: 'assets/images/explicator-web/02-dashboard.jpg',

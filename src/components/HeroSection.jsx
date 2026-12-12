@@ -21,11 +21,10 @@ export default function HeroSection({ lang, onOpenCv }) {
             triggerKey={`meta-${lang}`}
             text={
               lang === 'id'
-                ? 'desainer 3d & produk digital, vibe coding · mojokerto, id'
-                : '3d spatial, digital product, vibe coding · mojokerto, id'
+                ? 'desainer 3d & produk digital, agentic coding · mojokerto, id'
+                : '3d spatial & digital product, agentic coding · mojokerto, id'
             }
           />
-          <span className="mono-label">( portfolio ’26 )</span>
         </div>
 
         <div className="hero-stage-grid hero-stage-clean">
@@ -65,7 +64,7 @@ export default function HeroSection({ lang, onOpenCv }) {
                 <span aria-hidden="true">↓</span>
               </a>
               <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
-                <span>{lang === 'id' ? 'Buka ATS CV 2026' : 'Read ATS CV 2026'}</span>
+                <span>{lang === 'id' ? 'Buka CV ATS' : 'Open ATS CV'}</span>
               </button>
             </KineticSequenceItem>
           </div>
