@@ -3856,3 +3856,252 @@ html[data-theme="dark"] .cs-hero-frame {
   }
 }
 
+/* =========================================================
+   KINETIC TEXT MOTION (REMOTION-INSPIRED MASKED REVEAL)
+   ========================================================= */
+.kw-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.kw-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-display-title .kw-mask,
+.cs-mega-title .kw-mask {
+  display: block;
+}
+
+/* =========================================================
+   THEME HARMONY OVERHAUL (LIGHT PAPER vs ELEVATED DARK)
+   ========================================================= */
+
+/* 1. Floating Pill Navbar — Light Mode (Warm Paper) & Dark Mode (Elevated Navy) */
+.floating-pill-nav {
+  background: rgba(255, 253, 248, 0.94);
+  border: 1.5px solid rgba(12, 14, 43, 0.14);
+  box-shadow: 0 10px 28px rgba(12, 14, 43, 0.08);
+  color: #0C0E2B;
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+
+.pill-brand-name {
+  color: #0C0E2B;
+}
+
+.pill-desktop-links a {
+  color: rgba(12, 14, 43, 0.78);
+}
+
+.pill-desktop-links a:hover {
+  background: rgba(12, 14, 43, 0.07);
+  color: #0C0E2B;
+}
+
+.pill-mini-btn {
+  border: 1px solid rgba(12, 14, 43, 0.18);
+  background: rgba(12, 14, 43, 0.05);
+  color: #0C0E2B;
+}
+
+.pill-mini-btn:hover {
+  background: rgba(12, 14, 43, 0.1);
+}
+
+html[data-theme="dark"] .floating-pill-nav {
+  background: rgba(24, 28, 74, 0.94);
+  border: 1.5px solid rgba(246, 240, 228, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .pill-brand-name {
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .pill-desktop-links a {
+  color: rgba(246, 240, 228, 0.84);
+}
+
+html[data-theme="dark"] .pill-desktop-links a:hover {
+  background: rgba(246, 240, 228, 0.12);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .pill-mini-btn {
+  border: 1px solid rgba(246, 240, 228, 0.24);
+  background: rgba(246, 240, 228, 0.08);
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .pill-mini-btn:hover {
+  background: rgba(246, 240, 228, 0.16);
+}
+
+/* 2. Backstage Pass ID Card — Light Mode (Ivory Front / Midnight Back) & Dark Mode (Elevated Slate) */
+.pass-front {
+  background: #FFFDF8;
+  color: #0C0E2B;
+  border: 1.5px solid rgba(12, 14, 43, 0.2);
+}
+
+.pass-front .pass-slot {
+  background: #EDE5D5;
+  border: 1px solid rgba(12, 14, 43, 0.22);
+}
+
+.pass-front .pass-num {
+  color: #4A4E74;
+  opacity: 1;
+}
+
+.pass-front .pass-portrait-wrap {
+  border: 1px solid rgba(12, 14, 43, 0.14);
+}
+
+.pass-front .pass-identity strong {
+  color: #0C0E2B;
+}
+
+.pass-front .pass-identity span {
+  color: #4A4E74;
+}
+
+.pass-front .pass-foot {
+  border-top: 1px dashed rgba(12, 14, 43, 0.2);
+  color: #2B36F2;
+  font-weight: 500;
+}
+
+.pass-back {
+  background: #0C0E2B;
+  color: #F6F0E4;
+  border: 2px solid #262A64;
+}
+
+.pass-back .pass-slot {
+  background: #F6F0E4;
+  border: 1px solid rgba(246, 240, 228, 0.28);
+}
+
+.pass-back .pass-rules-head p {
+  color: #F6F0E4;
+}
+
+.pass-back .pass-rules-list li {
+  color: #F6F0E4;
+  border-bottom: 1px solid rgba(246, 240, 228, 0.16);
+}
+
+.pass-back .rule-num {
+  color: #D9F65B;
+}
+
+.pass-back .pass-back-foot {
+  color: #A3A7CC;
+}
+
+html[data-theme="dark"] .pass-front {
+  background: #181C4A;
+  color: #F6F0E4;
+  border: 1.5px solid rgba(246, 240, 228, 0.22);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.56);
+}
+
+html[data-theme="dark"] .pass-front .pass-slot {
+  background: #0C0E2B;
+  border: 1px solid rgba(246, 240, 228, 0.24);
+}
+
+html[data-theme="dark"] .pass-front .pass-num {
+  color: #C4C8E8;
+}
+
+html[data-theme="dark"] .pass-front .pass-portrait-wrap {
+  border: 1px solid rgba(246, 240, 228, 0.16);
+}
+
+html[data-theme="dark"] .pass-front .pass-identity strong {
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .pass-front .pass-identity span {
+  color: #B9BCDD;
+}
+
+html[data-theme="dark"] .pass-front .pass-foot {
+  border-top: 1px dashed rgba(246, 240, 228, 0.22);
+  color: #D9F65B;
+}
+
+html[data-theme="dark"] .pass-back {
+  background: #1F245C;
+  color: #F6F0E4;
+  border: 1.5px solid rgba(246, 240, 228, 0.24);
+}
+
+html[data-theme="dark"] .pass-back .pass-slot {
+  background: #0C0E2B;
+  border: 1px solid rgba(246, 240, 228, 0.24);
+}
+
+/* 3. Certificates Manifest Card — Elevated Dark Surface in Dark Mode */
+html[data-theme="dark"] .receipt-paper {
+  background: #161A42;
+  color: #F6F0E4;
+  border: 1.5px solid rgba(246, 240, 228, 0.18);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] .receipt-header strong,
+html[data-theme="dark"] .r-info strong,
+html[data-theme="dark"] .receipt-total {
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .receipt-header span,
+html[data-theme="dark"] .receipt-meta-row,
+html[data-theme="dark"] .r-info small,
+html[data-theme="dark"] .receipt-foot-note {
+  color: #B0B5D8;
+}
+
+html[data-theme="dark"] .receipt-divider {
+  border-top-color: rgba(246, 240, 228, 0.2);
+}
+
+html[data-theme="dark"] .r-qty,
+html[data-theme="dark"] .receipt-total strong {
+  color: #D9F65B;
+}
+
+html[data-theme="dark"] .r-res {
+  background: #242964;
+  color: #F6F0E4;
+}
+
+html[data-theme="dark"] .cert-row-btn:hover,
+html[data-theme="dark"] .cert-row-btn:focus-visible {
+  background: #21265C;
+  border-color: rgba(217, 246, 91, 0.35);
+}
+
+html[data-theme="dark"] .cert-row-btn:hover .cert-row-badge {
+  background: #D9F65B;
+  color: #0C0E2B;
+}
+
+/* 4. Selected Work & Story Band Separation in Dark Mode */
+html[data-theme="dark"] .work-midnight-band,
+html[data-theme="dark"] .cs-story-band {
+  background: #080A20;
+  border-top: 1px solid rgba(246, 240, 228, 0.1);
+  border-bottom: 1px solid rgba(246, 240, 228, 0.1);
+}
+
+

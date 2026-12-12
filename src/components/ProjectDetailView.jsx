@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
+import { KineticWords, KineticSequenceItem, REMOTION_EASE } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -100,10 +101,27 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
             </button>
           </div>
 
-          <h1 className="cs-mega-title">
-            <span>{suite.titleLines[lang][0]}</span>
-            <span>{suite.titleLines[lang][1]}</span>
-          </h1>
+          <motion.h1
+            key={`cs-title-${suite.id}-${lang}`}
+            className="cs-mega-title"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+          >
+            {suite.titleLines[lang].map((line, i) => (
+              <span key={i} className="kw-mask">
+                <motion.span
+                  className="kw-word"
+                  variants={{
+                    hidden: { y: '108%', opacity: 0 },
+                    visible: { y: '0%', opacity: 1, transition: { duration: 0.54, ease: REMOTION_EASE } }
+                  }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
 
           <div className="cs-rule" />
 
@@ -165,30 +183,32 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
       {/* BAND 2: Deep Midnight Editorial Story Band (01 THE BRIEF / 02 THE EXECUTION / 03 THE RESULT) */}
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
-          <span className="midnight-mono">
+          <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
             {lang === 'id' ? '( CERITA PROYEK )' : '( THE STORY )'}
-          </span>
-          <h2 className="cs-story-h2">
-            {lang === 'id' ? (
-              <>
-                Bagaimana ini <em className="serif-italic">dikerjakan.</em>
-              </>
-            ) : (
-              <>
-                How it came <em className="serif-italic">together.</em>
-              </>
-            )}
-          </h2>
+          </KineticSequenceItem>
+          <KineticWords
+            as="h2"
+            className="cs-story-h2"
+            text={lang === 'id' ? 'Bagaimana ini' : 'How it came'}
+            italicText={lang === 'id' ? 'dikerjakan.' : 'together.'}
+          />
 
           <div className="cs-chapters">
-            {suite.story[lang].map((chapter) => (
-              <article key={chapter.num} className="cs-chapter-row">
+            {suite.story[lang].map((chapter, cIdx) => (
+              <KineticSequenceItem
+                as="article"
+                key={chapter.num}
+                index={cIdx}
+                baseDelay={0.05}
+                stagger={0.07}
+                className="cs-chapter-row"
+              >
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{chapter.num}</span>
                   <span className="cs-chapter-label">{chapter.label}</span>
                 </div>
                 <p className="cs-chapter-text">{chapter.text}</p>
-              </article>
+              </KineticSequenceItem>
             ))}
           </div>
         </div>

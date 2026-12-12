@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import BackstagePass from './BackstagePass.jsx';
+import { KineticSequenceItem, REMOTION_EASE } from './KineticText.jsx';
 
 export default function HeroSection({ lang, onOpenCv }) {
   return (
@@ -19,20 +20,38 @@ export default function HeroSection({ lang, onOpenCv }) {
           <div className="hero-left-col">
             <motion.h1
               className="hero-display-title"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.09 } }
+              }}
             >
-              <span>M. Haeqal</span>
-              <span className="serif-italic">Haesyi</span>
+              <span className="kw-mask">
+                <motion.span
+                  className="kw-word"
+                  variants={{
+                    hidden: { y: '108%', opacity: 0 },
+                    visible: { y: '0%', opacity: 1, transition: { duration: 0.56, ease: REMOTION_EASE } }
+                  }}
+                >
+                  M. Haeqal
+                </motion.span>
+              </span>
+              <span className="kw-mask">
+                <motion.span
+                  className="kw-word serif-italic"
+                  variants={{
+                    hidden: { y: '108%', opacity: 0 },
+                    visible: { y: '0%', opacity: 1, transition: { duration: 0.58, ease: REMOTION_EASE } }
+                  }}
+                >
+                  Haesyi
+                </motion.span>
+              </span>
             </motion.h1>
 
-            <motion.p
-              className="hero-statement"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <KineticSequenceItem as="p" immediate index={1} baseDelay={0.14} className="hero-statement">
               {lang === 'id' ? (
                 <>
                   Merancang <em className="serif-inline">ruang event 3D</em>, menjadi bagian dari
@@ -46,14 +65,9 @@ export default function HeroSection({ lang, onOpenCv }) {
                   apps used by buyers in Indonesia and abroad.
                 </>
               )}
-            </motion.p>
+            </KineticSequenceItem>
 
-            <motion.div
-              className="hero-cta-row"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <KineticSequenceItem immediate index={2} baseDelay={0.18} className="hero-cta-row">
               <a href="#work" className="btn-editorial btn-cobalt">
                 <span>{lang === 'id' ? 'Lihat Karya' : 'Explore Work'}</span>
                 <span aria-hidden="true">↓</span>
@@ -61,7 +75,7 @@ export default function HeroSection({ lang, onOpenCv }) {
               <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
                 <span>{lang === 'id' ? 'Buka ATS CV 2026' : 'Read ATS CV 2026'}</span>
               </button>
-            </motion.div>
+            </KineticSequenceItem>
           </div>
 
           <div className="hero-right-col">

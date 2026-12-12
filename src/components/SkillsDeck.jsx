@@ -1,5 +1,6 @@
 import React from 'react';
 import { SKILL_CARDS } from '../data/portfolioData.js';
+import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
 
 export default function SkillsDeck({ lang, onOpenProject }) {
   const scrollToFolder = (num) => {
@@ -12,20 +13,15 @@ export default function SkillsDeck({ lang, onOpenProject }) {
       <div className="wrap skills-stack-wrap">
         <div className="skills-cobalt-head">
           <div>
-            <span className="cobalt-mono-label">
+            <KineticSequenceItem as="span" index={0} y={10} className="cobalt-mono-label">
               {lang === 'id' ? '( keahlian · scroll ke bawah menutup kartu )' : '( capabilities · scroll to stack folders )'}
-            </span>
-            <h2 className="cobalt-h2">
-              {lang === 'id' ? (
-                <>
-                  Apa yang saya <em className="serif-italic">kerjakan.</em>
-                </>
-              ) : (
-                <>
-                  What I <em className="serif-italic">build &amp; run.</em>
-                </>
-              )}
-            </h2>
+            </KineticSequenceItem>
+            <KineticWords
+              as="h2"
+              className="cobalt-h2"
+              text={lang === 'id' ? 'Apa yang saya' : 'What I'}
+              italicText={lang === 'id' ? 'kerjakan.' : 'build & run.'}
+            />
           </div>
         </div>
 

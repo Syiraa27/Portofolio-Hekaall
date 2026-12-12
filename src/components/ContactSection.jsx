@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
 
 export default function ContactSection({ lang }) {
   const [name, setName] = useState('');
@@ -68,27 +69,22 @@ export default function ContactSection({ lang }) {
         <div className="wrap">
           <div className="contact-panel">
             <div className="contact-left">
-              <span className="mono-label">
+              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id' ? '( mulai proyek bersama )' : '( let’s work together )'}
-              </span>
-              <h2 className="editorial-h2">
-                {lang === 'id' ? (
-                  <>
-                    Punya brief event atau <em className="serif-italic">produk digital?</em>
-                  </>
-                ) : (
-                  <>
-                    Got an event brief or <em className="serif-italic">digital product?</em>
-                  </>
-                )}
-              </h2>
-              <p className="editorial-body">
+              </KineticSequenceItem>
+              <KineticWords
+                as="h2"
+                className="editorial-h2"
+                text={lang === 'id' ? 'Punya brief event atau' : 'Got an event brief or'}
+                italicText={lang === 'id' ? 'produk digital?' : 'digital product?'}
+              />
+              <KineticSequenceItem as="p" index={1} baseDelay={0.08} className="editorial-body">
                 {lang === 'id'
                   ? 'Tersedia untuk layout 3D event, logistik produksi multi-kota, web HTML/React responsif, atau kolaborasi aplikasi utilitas.'
                   : 'Available for 3D event spatial planning, multi-city production logistics, responsive web builds, or utility product collaborations.'}
-              </p>
+              </KineticSequenceItem>
 
-              <div className="contact-meta-list">
+              <KineticSequenceItem index={2} baseDelay={0.12} className="contact-meta-list">
                 <div className="contact-meta-item">
                   <span className="mono-label">EMAIL</span>
                   <div className="inline-email-row">
@@ -119,7 +115,7 @@ export default function ContactSection({ lang }) {
                   <span className="mono-label">{lang === 'id' ? 'DOMISILI' : 'BASE'}</span>
                   <span>Mojoanyar, Mojokerto, East Java, Indonesia</span>
                 </div>
-              </div>
+              </KineticSequenceItem>
             </div>
 
             <form className="contact-form-col" onSubmit={handleWhatsApp} noValidate>
@@ -181,7 +177,7 @@ export default function ContactSection({ lang }) {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <div className="footer-wordmark">hekaall</div>
+          <KineticWords as="div" className="footer-wordmark" text="hekaall" />
           <div className="footer-bottom">
             <span>© 2026 M. Haeqal Haesyi · hekaall.my.id · Mojokerto, ID</span>
             <a href="#top" className="footer-top-btn">

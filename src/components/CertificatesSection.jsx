@@ -1,39 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CERTIFICATES } from '../data/portfolioData.js';
+import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
 
 export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv }) {
   return (
     <section id="certificates" className="section-pad receipts-band">
       <div className="wrap receipts-grid">
         <div className="receipts-copy">
-          <span className="mono-label">
+          <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
             {lang === 'id' ? '( sertifikat & kredensial )' : '( certificates & credentials )'}
-          </span>
-          <h2 className="editorial-h2">
-            {lang === 'id' ? (
-              <>
-                Sertifikat &amp; <em className="serif-italic">kredensial.</em>
-              </>
-            ) : (
-              <>
-                Verified <em className="serif-italic">credentials.</em>
-              </>
-            )}
-          </h2>
-          <p className="editorial-body">
+          </KineticSequenceItem>
+          <KineticWords
+            as="h2"
+            className="editorial-h2"
+            text={lang === 'id' ? 'Sertifikat &' : 'Verified'}
+            italicText={lang === 'id' ? 'kredensial.' : 'credentials.'}
+          />
+          <KineticSequenceItem as="p" index={1} baseDelay={0.08} className="editorial-body">
             {lang === 'id'
               ? 'Arsip piagam Praktik Profesi Mahasiswa di BNN Kab. Trenggalek, sertifikat workshop & KKN Nilai A, SK Kepengurusan HMJ BKI (Bidang Infokom), serta akreditasi BAN-PT prodi.'
               : 'Verified archive covering Student Professional Practice at BNN Trenggalek, Microexpression workshop, Grade A KKN service, HMJ BKI Infokom decree, and BAN-PT program accreditation.'}
-          </p>
+          </KineticSequenceItem>
 
-          <div className="receipts-tags">
+          <KineticSequenceItem index={2} baseDelay={0.1} className="receipts-tags">
             <span className="sticker-tag is-lime">BNN Kab. Trenggalek</span>
             <span className="sticker-tag is-coral">HMJ BKI · Infokom</span>
             <span className="sticker-tag is-outline">BAN-PT Baik Sekali</span>
-          </div>
+          </KineticSequenceItem>
 
-          <div className="cert-cta-row">
+          <KineticSequenceItem index={3} baseDelay={0.12} className="cert-cta-row">
             <button
               type="button"
               className="btn-editorial btn-cobalt"
@@ -45,7 +41,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
             <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
               {lang === 'id' ? 'Lihat CV ATS (2026) ↗' : 'Inspect ATS CV (2026) ↗'}
             </button>
-          </div>
+          </KineticSequenceItem>
         </div>
 
         <motion.div
@@ -68,7 +64,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
 
           <ul className="receipt-list cert-interactive-list">
             {CERTIFICATES.map((cert, idx) => (
-              <li key={cert.id}>
+              <KineticSequenceItem as="li" key={cert.id} index={idx} baseDelay={0.05} stagger={0.06} y={14}>
                 <button
                   type="button"
                   className="cert-row-btn"
@@ -84,7 +80,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
                     {cert.badge[lang]} <span aria-hidden="true">↗</span>
                   </span>
                 </button>
-              </li>
+              </KineticSequenceItem>
             ))}
           </ul>
 

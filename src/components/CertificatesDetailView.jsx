@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CERTIFICATES, SHOWCASES } from '../data/portfolioData.js';
+import { KineticWords, KineticSequenceItem, REMOTION_EASE } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -125,10 +126,29 @@ export default function CertificatesDetailView({
             </button>
           </div>
 
-          <h1 className="cs-mega-title">
-            <span>{lang === 'id' ? 'Sertifikat &' : 'Certificates &'}</span>
-            <span>{lang === 'id' ? 'Kredensial' : 'Credentials'}</span>
-          </h1>
+          <motion.h1
+            key={`cert-title-${lang}`}
+            className="cs-mega-title"
+            initial="hidden"
+            animate="visible"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+          >
+            {[lang === 'id' ? 'Sertifikat &' : 'Certificates &', lang === 'id' ? 'Kredensial' : 'Credentials'].map(
+              (line, i) => (
+                <span key={i} className="kw-mask">
+                  <motion.span
+                    className="kw-word"
+                    variants={{
+                      hidden: { y: '108%', opacity: 0 },
+                      visible: { y: '0%', opacity: 1, transition: { duration: 0.54, ease: REMOTION_EASE } }
+                    }}
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              )
+            )}
+          </motion.h1>
 
           <div className="cs-rule" />
 
@@ -235,30 +255,32 @@ export default function CertificatesDetailView({
       {/* BAND 2: Deep Midnight Credential Highlights */}
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
-          <span className="midnight-mono">
+          <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
             {lang === 'id' ? '( RINGKASAN KREDENSIAL )' : '( CREDENTIAL HIGHLIGHTS )'}
-          </span>
-          <h2 className="cs-story-h2">
-            {lang === 'id' ? (
-              <>
-                Rekam resmi &amp; <em className="serif-italic">dokumen asli.</em>
-              </>
-            ) : (
-              <>
-                Official records &amp; <em className="serif-italic">verified proof.</em>
-              </>
-            )}
-          </h2>
+          </KineticSequenceItem>
+          <KineticWords
+            as="h2"
+            className="cs-story-h2"
+            text={lang === 'id' ? 'Rekam resmi &' : 'Official records &'}
+            italicText={lang === 'id' ? 'dokumen asli.' : 'verified proof.'}
+          />
 
           <div className="cs-chapters">
-            {highlights.map((item) => (
-              <article key={item.num} className="cs-chapter-row">
+            {highlights.map((item, hIdx) => (
+              <KineticSequenceItem
+                as="article"
+                key={item.num}
+                index={hIdx}
+                baseDelay={0.05}
+                stagger={0.07}
+                className="cs-chapter-row"
+              >
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{item.num}</span>
                   <span className="cs-chapter-label">{item.label}</span>
                 </div>
                 <p className="cs-chapter-text">{item.text}</p>
-              </article>
+              </KineticSequenceItem>
             ))}
           </div>
         </div>

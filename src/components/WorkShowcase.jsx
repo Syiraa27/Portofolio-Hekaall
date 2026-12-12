@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
+import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -53,18 +54,15 @@ export default function WorkShowcase({ lang, onOpenProject }) {
       <div className="wrap">
         <div className="work-band-head">
           <div>
-            <span className="midnight-mono">2024 – 2026 · 05 SEPARATED PROJECTS</span>
-            <h2 className="midnight-h2">
-              {lang === 'id' ? (
-                <>
-                  Karya <em className="serif-italic">pilihan.</em>
-                </>
-              ) : (
-                <>
-                  Selected <em className="serif-italic">work.</em>
-                </>
-              )}
-            </h2>
+            <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
+              2024 – 2026 · 05 SEPARATED PROJECTS
+            </KineticSequenceItem>
+            <KineticWords
+              as="h2"
+              className="midnight-h2"
+              text={lang === 'id' ? 'Karya' : 'Selected'}
+              italicText={lang === 'id' ? 'pilihan.' : 'work.'}
+            />
           </div>
 
           <div className="work-filter-bar" role="tablist" aria-label="Filter projects">
