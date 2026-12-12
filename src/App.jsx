@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { MotionConfig, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
 import SkillsDeck from './components/SkillsDeck.jsx';
@@ -47,6 +47,22 @@ export default function App() {
 
   const [activeView, setActiveView] = useState(() => getViewFromHash());
   const [cvOpen, setCvOpen] = useState(false);
+  const [wipeTick, setWipeTick] = useState(0);
+  const wipeTimerRef = useRef(null);
+
+  const triggerSceneWipe = useCallback(() => {
+    setWipeTick((n) => n + 1);
+    if (wipeTimerRef.current) clearTimeout(wipeTimerRef.current);
+    wipeTimerRef.current = setTimeout(() => {
+      setWipeTick(0);
+    }, 460);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (wipeTimerRef.current) clearTimeout(wipeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
@@ -78,15 +94,17 @@ export default function App() {
 
   const openProjectTab = useCallback((projectKey) => {
     if (!SHOWCASES[projectKey]) return;
+    triggerSceneWipe();
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     if (window.location.hash !== `#project/${projectKey}`) {
       window.location.hash = `#project/${projectKey}`;
     } else {
       setActiveView({ type: 'project', key: projectKey });
     }
-  }, []);
+  }, [triggerSceneWipe]);
 
   const openCertificatesTab = useCallback((certIndex = 0) => {
+    triggerSceneWipe();
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     const targetHash = `#view/certificates/${certIndex}`;
     if (window.location.hash !== targetHash) {
@@ -94,9 +112,10 @@ export default function App() {
     } else {
       setActiveView({ type: 'certificates', index: certIndex });
     }
-  }, []);
+  }, [triggerSceneWipe]);
 
   const backToHomeSection = useCallback((sectionId) => {
+    triggerSceneWipe();
     setActiveView(null);
     const hash = `#${sectionId}`;
     if (window.history && window.history.replaceState) {
@@ -108,7 +127,7 @@ export default function App() {
       const target = document.getElementById(sectionId);
       if (target) target.scrollIntoView({ behavior: 'auto' });
     });
-  }, []);
+  }, [triggerSceneWipe]);
 
   const handleNavigateSection = useCallback((href) => {
     setActiveView(null);
@@ -184,6 +203,22 @@ export default function App() {
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
+
+      <AnimatePresence>
+        {wipeTick > 0 && (
+          <motion.div
+            key={`wipe-${wipeTick}`}
+            className="scene-wipe-curtain"
+            initial={{ scaleY: 0, transformOrigin: '50% 100%' }}
+            animate={{
+              scaleY: [0, 1, 1, 0],
+              transformOrigin: ['50% 100%', '50% 100%', '50% 0%', '50% 0%']
+            }}
+            transition={{ duration: 0.44, times: [0, 0.42, 0.56, 1], ease: [0.16, 1, 0.3, 1] }}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

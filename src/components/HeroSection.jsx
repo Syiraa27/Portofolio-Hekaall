@@ -1,8 +1,14 @@
 import React from 'react';
 import BackstagePass from './BackstagePass.jsx';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem, KineticCounter } from './KineticText.jsx';
 
 export default function HeroSection({ lang, onOpenCv }) {
+  const metrics = [
+    { target: 10, suffix: '+', pad: 0, label: lang === 'id' ? 'Kota Roadshow' : 'Roadshow Cities' },
+    { target: 57, suffix: '+', pad: 0, label: lang === 'id' ? 'Modul App' : 'App Modules' },
+    { target: 5, suffix: '', pad: 2, label: lang === 'id' ? 'Studi Kasus' : 'Case Studies' },
+    { target: 5, suffix: '', pad: 2, label: lang === 'id' ? 'Sertifikat Resmi' : 'Verified Certs' }
+  ];
   const heroDesc =
     lang === 'id'
       ? 'Merancang ruang event 3D, menjadi bagian dari tim event organizer dalam menjalankan festival di beberapa kota, serta merilis aplikasi utilitas mobile yang dipakai pelanggan Indonesia maupun luar negeri.'
@@ -72,6 +78,28 @@ export default function HeroSection({ lang, onOpenCv }) {
           <div className="hero-right-col">
             <BackstagePass lang={lang} />
           </div>
+        </div>
+
+        <div className="hero-metrics-strip" aria-label={lang === 'id' ? 'Ringkasan capaian' : 'Key metrics'}>
+          {metrics.map((m, idx) => (
+            <KineticSequenceItem
+              key={m.label}
+              index={idx}
+              baseDelay={0.04}
+              stagger={0.07}
+              y={16}
+              className="hero-metric-cell"
+            >
+              <KineticCounter
+                target={m.target}
+                suffix={m.suffix}
+                pad={m.pad}
+                className="hero-metric-num"
+                triggerKey={`hm-${idx}-${lang}`}
+              />
+              <span className="hero-metric-lbl">{m.label}</span>
+            </KineticSequenceItem>
+          ))}
         </div>
       </div>
     </section>

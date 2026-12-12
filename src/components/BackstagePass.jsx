@@ -9,6 +9,15 @@ export default function BackstagePass({ lang }) {
   const dragY = useMotionValue(0);
   const tiltZ = useTransform(dragX, [-160, 160], [-11, 11]);
   const lanyardStretch = useTransform(dragY, [-40, 140], [0.85, 1.45]);
+  const pointerShift = useMotionValue(0);
+  const sheenX = useTransform([dragX, pointerShift], ([dx, px]) => {
+    const combined = Math.max(-180, Math.min(180, dx + px));
+    return `${combined * 0.55}%`;
+  });
+  const sheenOpacity = useTransform([dragX, pointerShift], ([dx, px]) => {
+    const mag = Math.min(1, (Math.abs(dx) + Math.abs(px)) / 130);
+    return 0.14 + mag * 0.24;
+  });
 
   const rules =
     lang === 'id'
@@ -47,6 +56,14 @@ export default function BackstagePass({ lang }) {
             draggingRef.current = false;
           }, 90);
         }}
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const norm = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 240;
+          pointerShift.set(norm);
+        }}
+        onPointerLeave={() => {
+          pointerShift.set(0);
+        }}
         onClick={() => {
           if (!draggingRef.current) setFlipped((prev) => !prev);
         }}
@@ -72,6 +89,11 @@ export default function BackstagePass({ lang }) {
         >
           {/* FRONT FACE */}
           <div className="pass-face pass-front">
+            <motion.span
+              className="pass-foil-sheen"
+              style={{ x: sheenX, opacity: sheenOpacity }}
+              aria-hidden="true"
+            />
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
               <span className="pass-badge-lime">ABOUT ME</span>
@@ -100,6 +122,11 @@ export default function BackstagePass({ lang }) {
 
           {/* BACK FACE */}
           <div className="pass-face pass-back">
+            <motion.span
+              className="pass-foil-sheen"
+              style={{ x: sheenX, opacity: sheenOpacity }}
+              aria-hidden="true"
+            />
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
               <span className="pass-badge-coral">BACKSTAGE</span>

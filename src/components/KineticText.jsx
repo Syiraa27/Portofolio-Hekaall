@@ -371,6 +371,50 @@ export function KineticSequenceItem({
 }
 
 /**
+ * Remotion-style tabular-nums animated metric counter triggered by bidirectional scroll reveal.
+ */
+export function KineticCounter({
+  target = 0,
+  suffix = '',
+  pad = 0,
+  duration = 850,
+  className = '',
+  triggerKey = ''
+}) {
+  const ref = useRef(null);
+  const active = useScrollReveal(ref, false, `${triggerKey}|${target}`);
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!active) {
+      setVal(0);
+      return;
+    }
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setVal(Math.round(eased * target));
+      if (t < 1) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, target, duration]);
+
+  const formatted = pad > 0 ? String(val).padStart(pad, '0') : String(val);
+
+  return (
+    <span ref={ref} className={`tabular-counter ${className}`.trim()}>
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
+/**
  * Remotion-inspired top reading timeline scrubber driven by smooth spring scroll progress.
  */
 export function RemotionScrollBar() {

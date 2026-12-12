@@ -278,18 +278,22 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
           {isReels ? (
             <div className="cs-reels-showcase">
-              <div className="cs-reel-pills" role="tablist" aria-label="Select event reel">
+              <div className="cs-reel-thumbs" role="tablist" aria-label="Select event reel">
                 {videoItems.map((vid, vIdx) => (
                   <button
                     key={vid.src}
                     type="button"
                     role="tab"
                     aria-selected={vIdx === activeReelIdx}
-                    className={`cs-reel-pill${vIdx === activeReelIdx ? ' is-active' : ''}`}
+                    className={`cs-reel-thumb-btn${vIdx === activeReelIdx ? ' is-active' : ''}`}
                     onClick={() => setActiveReelIdx(vIdx)}
                   >
-                    <span>0{vIdx + 1}</span>
-                    <span>{vid.label}</span>
+                    <div className="cs-reel-thumb-img">
+                      <img src={vid.poster} alt={vid.label} loading="lazy" />
+                      <span className="cs-reel-thumb-num">0{vIdx + 1}</span>
+                      <span className="cs-reel-thumb-play" aria-hidden="true">▶</span>
+                    </div>
+                    <span className="cs-reel-thumb-lbl">{vid.label}</span>
                   </button>
                 ))}
               </div>
