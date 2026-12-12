@@ -9,7 +9,7 @@ export default function AboutAndServices({ lang, onOpenCv }) {
         <div className="section-head-row">
           <div>
             <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-              {lang === 'id' ? '( pengalaman & pendidikan · 2019–2026 )' : '( experience & education · 2019–2026 )'}
+              {lang === 'id' ? '( Pengalaman & Pendidikan · 2019–2026 )' : '( Experience & Education · 2019–2026 )'}
             </KineticSequenceItem>
             <KineticChars
               as="h2"

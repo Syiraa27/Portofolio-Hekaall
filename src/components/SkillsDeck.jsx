@@ -14,7 +14,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
         <div className="skills-cobalt-head">
           <div>
             <KineticSequenceItem as="span" index={0} y={10} className="cobalt-mono-label">
-              {lang === 'id' ? '( keahlian · scroll ke bawah menutup kartu )' : '( capabilities · scroll to stack folders )'}
+              {lang === 'id' ? '( Keahlian · Scroll ke Bawah Menutup Kartu )' : '( Capabilities · Scroll to Stack Folders )'}
             </KineticSequenceItem>
             <KineticChars
               as="h2"
@@ -74,7 +74,7 @@ export default function SkillsDeck({ lang, onOpenProject }) {
                     loading="lazy"
                   />
                   <div className="folder-stamp" aria-hidden="true">
-                    <span>SKILL {card.num}</span>
+                    <span>Skill {card.num}</span>
                     <strong>✦</strong>
                   </div>
                 </div>

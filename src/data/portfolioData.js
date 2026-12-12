@@ -26,14 +26,14 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'National roadshows across 6 Indonesian cities needed clear entrance gates, indoor arena stages, and partner booth layouts that vendors could execute on tight load-in schedules.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Modeled every structure in SketchUp from bird-eye site circulation and annotated zoning down to 3-tier Pilihan Nikmat display stands with exact centimeter orthographic elevations.' },
-        { num: '03', label: 'THE RESULT', text: '12 approved spatial renders and shop drawings paired with branded merchandise mockups, guiding real on-site implementation across 6 Dancow Indonesia Cerdas cities.' }
+        { num: '01', label: 'The Brief', text: 'National roadshows across 6 Indonesian cities needed clear entrance gates, indoor arena stages, and partner booth layouts that vendors could execute on tight load-in schedules.' },
+        { num: '02', label: 'The Execution', text: 'Modeled every structure in SketchUp from bird-eye site circulation and annotated zoning down to 3-tier Pilihan Nikmat display stands with exact centimeter orthographic elevations.' },
+        { num: '03', label: 'The Result', text: '12 approved spatial renders and shop drawings paired with branded merchandise mockups, guiding real on-site implementation across 6 Dancow Indonesia Cerdas cities.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Roadshow nasional di 6 kota Indonesia membutuhkan gerbang masuk, panggung arena indoor, dan tata letak booth yang bisa langsung dieksekusi vendor dengan jadwal load-in yang ketat.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Memodelkan seluruh area di SketchUp mulai dari sirkulasi bird-eye dan peta zoning beranotasi, hingga display stand 3 tingkat Pilihan Nikmat dengan ukuran ortografik sentimeter.' },
-        { num: '03', label: 'HASIL', text: '12 render tata ruang dan gambar kerja disetujui bersama mockup merchandise resmi, menjadi acuan implementasi nyata di 6 kota Dancow Indonesia Cerdas.' }
+        { num: '01', label: 'Brief Proyek', text: 'Roadshow nasional di 6 kota Indonesia membutuhkan gerbang masuk, panggung arena indoor, dan tata letak booth yang bisa langsung dieksekusi vendor dengan jadwal load-in yang ketat.' },
+        { num: '02', label: 'Eksekusi', text: 'Memodelkan seluruh area di SketchUp mulai dari sirkulasi bird-eye dan peta zoning beranotasi, hingga display stand 3 tingkat Pilihan Nikmat dengan ukuran ortografik sentimeter.' },
+        { num: '03', label: 'Hasil', text: '12 render tata ruang dan gambar kerja disetujui bersama mockup merchandise resmi, menjadi acuan implementasi nyata di 6 kota Dancow Indonesia Cerdas.' }
       ]
     },
     cardDesc: {
@@ -46,7 +46,7 @@ export const SHOWCASES = {
     },
     portrait: false,
     accent: 'cobalt',
-    countLabel: { en: '13 visuals', id: '13 visual' },
+    countLabel: { en: '13 Visuals', id: '13 Visual' },
     defaultIndex: 0,
     items: [
       { type: 'image', label: 'Gate Front', src: 'assets/images/projects/dancow-gate-front.jpg', alt: '3D render of the Dancow Indonesia Cerdas open-book entrance archway' },
@@ -91,14 +91,14 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'Built for players and top-up or boost users who needed one reliable, practical mobile workspace that genuinely solves daily gameplay needs.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Built through AI-assisted workflows into a searchable 57+ feature catalog covering logic building, server bridging, UI customization, app rebuilds, and custom invoicing.' },
-        { num: '03', label: 'THE RESULT', text: 'Sold directly to Indonesian and international buyers, backed by routine release updates, server upkeep, and responsive customer care.' }
+        { num: '01', label: 'The Brief', text: 'Built for players and top-up or boost users who needed one reliable, practical mobile workspace that genuinely solves daily gameplay needs.' },
+        { num: '02', label: 'The Execution', text: 'Built through AI-assisted workflows into a searchable 57+ feature catalog covering logic building, server bridging, UI customization, app rebuilds, and custom invoicing.' },
+        { num: '03', label: 'The Result', text: 'Sold directly to Indonesian and international buyers, backed by routine release updates, server upkeep, and responsive customer care.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Menyediakan aplikasi untuk kebutuhan top up dan boost pemain agar pelanggan memiliki satu aplikasi mobile yang praktis, stabil, dan benar-benar dibutuhkan banyak orang.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Dibangun lewat alur kerja berbantuan AI menjadi katalog 57+ fitur yang bisa dicari cepat, pembuatan logic, bridge ke server, penyesuaian UI, rebuild app, dan invoice kustom.' },
-        { num: '03', label: 'HASIL', text: 'Terjual langsung ke pelanggan Indonesia dan luar negeri, lengkap dengan pembaruan rilis berkala, perawatan server, serta pelayanan pelanggan.' }
+        { num: '01', label: 'Brief Proyek', text: 'Menyediakan aplikasi untuk kebutuhan top up dan boost pemain agar pelanggan memiliki satu aplikasi mobile yang praktis, stabil, dan benar-benar dibutuhkan banyak orang.' },
+        { num: '02', label: 'Eksekusi', text: 'Dibangun lewat alur kerja berbantuan AI menjadi katalog 57+ fitur yang bisa dicari cepat, pembuatan logic, bridge ke server, penyesuaian UI, rebuild app, dan invoice kustom.' },
+        { num: '03', label: 'Hasil', text: 'Terjual langsung ke pelanggan Indonesia dan luar negeri, lengkap dengan pembaruan rilis berkala, perawatan server, serta pelayanan pelanggan.' }
       ]
     },
     cardDesc: {
@@ -111,7 +111,7 @@ export const SHOWCASES = {
     },
     portrait: true,
     accent: 'lime',
-    countLabel: { en: '9 screens', id: '9 layar' },
+    countLabel: { en: '9 Screens', id: '9 Layar' },
     defaultIndex: 1,
     items: [
       { type: 'image', label: '01 Broadcast', src: 'assets/images/pevita-workspace/01-broadcast.jpg', alt: 'Official broadcast and changelog popup inside Pevita Workspace' },
@@ -152,14 +152,14 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'Managing VIP and trial buyer EXID licenses routinely while supporting both domestic and international customers.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Built a separate mobile admin access app with quick VIP/trial EXID registration, a server-connected raw config editor, maintenance controls, and server traffic checks.' },
-        { num: '03', label: 'THE RESULT', text: 'Full control over user licenses and real-time login notifications directly from a phone, simplifying ongoing update maintenance.' }
+        { num: '01', label: 'The Brief', text: 'Managing VIP and trial buyer EXID licenses routinely while supporting both domestic and international customers.' },
+        { num: '02', label: 'The Execution', text: 'Built a separate mobile admin access app with quick VIP/trial EXID registration, a server-connected raw config editor, maintenance controls, and server traffic checks.' },
+        { num: '03', label: 'The Result', text: 'Full control over user licenses and real-time login notifications directly from a phone, simplifying ongoing update maintenance.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Mengelola lisensi VIP dan trial EXID pembeli secara berkala serta melayani pelanggan domestik maupun internasional.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Membangun aplikasi akses admin terpisah berisi registrasi EXID VIP/trial cepat, editor config raw yang terhubung ke server, fitur maintenance, serta cek traffic server.' },
-        { num: '03', label: 'HASIL', text: 'Kontrol penuh lisensi user dan notifikasi login real-time langsung dari HP, sekaligus memudahkan perawatan update.' }
+        { num: '01', label: 'Brief Proyek', text: 'Mengelola lisensi VIP dan trial EXID pembeli secara berkala serta melayani pelanggan domestik maupun internasional.' },
+        { num: '02', label: 'Eksekusi', text: 'Membangun aplikasi akses admin terpisah berisi registrasi EXID VIP/trial cepat, editor config raw yang terhubung ke server, fitur maintenance, serta cek traffic server.' },
+        { num: '03', label: 'Hasil', text: 'Kontrol penuh lisensi user dan notifikasi login real-time langsung dari HP, sekaligus memudahkan perawatan update.' }
       ]
     },
     cardDesc: {
@@ -172,7 +172,7 @@ export const SHOWCASES = {
     },
     portrait: true,
     accent: 'coral',
-    countLabel: { en: '5 screens', id: '5 layar' },
+    countLabel: { en: '5 Screens', id: '5 Layar' },
     defaultIndex: 0,
     items: [
       { type: 'image', label: '01 Licenses', src: 'assets/images/pevita-hub/01-licenses.jpg', alt: 'Explicator Hub license counters and registration form' },
@@ -209,14 +209,14 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'Alongside the mobile app, our team provided a browser-based platform so users can access game utilities from any device without installing an APK.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Collaborated with the team to ship web services under explicator.web.id: ex-tools (member access gateway, modular game-utility dashboard, and release updates) and ex-panel for managing user license keys.' },
-        { num: '03', label: 'THE RESULT', text: 'A unified team web suite running v0.27.5 with active member utilities, structured changelogs, and an admin account provisioning panel that speeds up daily operations.' }
+        { num: '01', label: 'The Brief', text: 'Alongside the mobile app, our team provided a browser-based platform so users can access game utilities from any device without installing an APK.' },
+        { num: '02', label: 'The Execution', text: 'Collaborated with the team to ship web services under explicator.web.id: ex-tools (member access gateway, modular game-utility dashboard, and release updates) and ex-panel for managing user license keys.' },
+        { num: '03', label: 'The Result', text: 'A unified team web suite running v0.27.5 with active member utilities, structured changelogs, and an admin account provisioning panel that speeds up daily operations.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Selain versi aplikasi mobile, tim kami menghadirkan platform berbasis web agar pengguna bisa mengakses utilitas game dari perangkat apa saja tanpa perlu instalasi APK.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Berkolaborasi bersama tim menghadirkan layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel untuk mengatur License Key user.' },
-        { num: '03', label: 'HASIL', text: 'Suite web tim versi v0.27.5 yang rapi dengan utilitas aktif, timeline pembaruan terstruktur, serta panel provisioning akun admin yang mempercepat operasional harian.' }
+        { num: '01', label: 'Brief Proyek', text: 'Selain versi aplikasi mobile, tim kami menghadirkan platform berbasis web agar pengguna bisa mengakses utilitas game dari perangkat apa saja tanpa perlu instalasi APK.' },
+        { num: '02', label: 'Eksekusi', text: 'Berkolaborasi bersama tim menghadirkan layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel untuk mengatur License Key user.' },
+        { num: '03', label: 'Hasil', text: 'Suite web tim versi v0.27.5 yang rapi dengan utilitas aktif, timeline pembaruan terstruktur, serta panel provisioning akun admin yang mempercepat operasional harian.' }
       ]
     },
     cardDesc: {
@@ -229,7 +229,7 @@ export const SHOWCASES = {
     },
     portrait: true,
     accent: 'lime',
-    countLabel: { en: '4 web screens', id: '4 layar web' },
+    countLabel: { en: '4 Web Screens', id: '4 Layar Web' },
     defaultIndex: 1,
     items: [
       { type: 'image', label: '01 Access Gateway', src: 'assets/images/explicator-web/01-gateway.jpg', alt: 'Explicator Web membership access sign-in gateway at ex-tools.explicator.web.id' },
@@ -265,14 +265,14 @@ export const SHOWCASES = {
     },
     story: {
       en: [
-        { num: '01', label: 'THE BRIEF', text: 'Festivals and corporate galas require tight crew coordination from daytime stage load-in through the peak evening show.' },
-        { num: '02', label: 'THE EXECUTION', text: 'Served as Logistics & Manpower PIC across 6 cities for Festival 76 Indonesia Adalah Kita, 6 cities for Dancow Indonesia Cerdas, 2 cities for Samsung Quest, and Himbara Back to 80s Gala.' },
-        { num: '03', label: 'THE RESULT', text: 'Every show delivered on schedule across Jakarta, Yogyakarta, Surabaya, and regional stops, documented in 9 mobile-ready H.264 event reels and load-in photography.' }
+        { num: '01', label: 'The Brief', text: 'Festivals and corporate galas require tight crew coordination from daytime stage load-in through the peak evening show.' },
+        { num: '02', label: 'The Execution', text: 'Served as Logistics & Manpower PIC across 6 cities for Festival 76 Indonesia Adalah Kita, 6 cities for Dancow Indonesia Cerdas, 2 cities for Samsung Quest, and Himbara Back to 80s Gala.' },
+        { num: '03', label: 'The Result', text: 'Every show delivered on schedule across Jakarta, Yogyakarta, Surabaya, and regional stops, documented in 9 mobile-ready H.264 event reels and load-in photography.' }
       ],
       id: [
-        { num: '01', label: 'BRIEF PROYEK', text: 'Festival dan gala korporat menuntut koordinasi kru yang presisi dari tahap load-in panggung siang hari hingga show malam di puncak acara.' },
-        { num: '02', label: 'EKSEKUSI', text: 'Bertugas sebagai PIC Logistik & Manpower di 6 kota untuk Festival 76 Indonesia Adalah Kita, 6 kota Dancow Indonesia Cerdas, 2 kota Samsung Quest, dan Himbara Back to 80s Gala.' },
-        { num: '03', label: 'HASIL', text: 'Seluruh acara berjalan tepat jadwal di Jakarta, Yogyakarta, Surabaya, dan kota regional lain, terdokumentasi dalam 9 reel H.264 siap putar dan foto load-in.' }
+        { num: '01', label: 'Brief Proyek', text: 'Festival dan gala korporat menuntut koordinasi kru yang presisi dari tahap load-in panggung siang hari hingga show malam di puncak acara.' },
+        { num: '02', label: 'Eksekusi', text: 'Bertugas sebagai PIC Logistik & Manpower di 6 kota untuk Festival 76 Indonesia Adalah Kita, 6 kota Dancow Indonesia Cerdas, 2 kota Samsung Quest, dan Himbara Back to 80s Gala.' },
+        { num: '03', label: 'Hasil', text: 'Seluruh acara berjalan tepat jadwal di Jakarta, Yogyakarta, Surabaya, dan kota regional lain, terdokumentasi dalam 9 reel H.264 siap putar dan foto load-in.' }
       ]
     },
     cardDesc: {
@@ -285,7 +285,7 @@ export const SHOWCASES = {
     },
     portrait: false,
     accent: 'midnight',
-    countLabel: { en: '9 reels + still', id: '9 reel + foto' },
+    countLabel: { en: '9 Reels + Still', id: '9 Reel + Foto' },
     defaultIndex: 0,
     items: [
       { type: 'video', label: '76 FOH Desk', src: 'assets/videos/djarum76-foh.mp4', poster: 'assets/images/field/djarum76-foh-poster.jpg', alt: 'Festival 76 Surabaya FOH desk and live stage' },
@@ -340,7 +340,7 @@ export const CERTIFICATES = [
     },
     issuer: 'HMPS BKI · UIN SATU Tulungagung',
     date: { en: 'Jul 2022', id: 'Jul 2022' },
-    badge: { en: 'WORKSHOP', id: 'WORKSHOP' },
+    badge: { en: 'Workshop', id: 'Workshop' },
     desc: {
       en: 'Participant certificate for the Microexpression Workshop themed "Lie Detection Using Microexpression" organized by HMPS BKI UIN SATU Tulungagung on 13 July 2022.',
       id: 'Sertifikat peserta Workshop Microexpression bertema "Lie Detection Using Microexpression" yang diselenggarakan HMPS BKI UIN SATU Tulungagung pada 13 Juli 2022.'
@@ -363,7 +363,7 @@ export const CERTIFICATES = [
     },
     issuer: 'LP2M UIN SATU Tulungagung',
     date: { en: 'Sep 2022', id: 'Sep 2022' },
-    badge: { en: 'GRADE A', id: 'NILAI A' },
+    badge: { en: 'Grade A', id: 'Nilai A' },
     desc: {
       en: 'Completed Kuliah Kerja Nyata (KKN) Wave 2 Academic Year 2022/2023 (July – August 2022) with Grade A, issued by LP2M UIN Sayyid Ali Rahmatullah Tulungagung.',
       id: 'Menyelesaikan Kuliah Kerja Nyata (KKN) Gelombang 2 Tahun Akademik 2022/2023 (Juli – Agustus 2022) dengan predikat Nilai A dari LP2M UIN Sayyid Ali Rahmatullah Tulungagung.'
@@ -386,7 +386,7 @@ export const CERTIFICATES = [
     },
     issuer: 'Dekan FUAD · IAIN / UIN SATU Tulungagung',
     date: { en: 'Feb 2021', id: 'Feb 2021' },
-    badge: { en: '5-PAGE PDF', id: 'PDF 5 HAL' },
+    badge: { en: '5-Page PDF', id: 'PDF 5 Hal' },
     desc: {
       en: 'Dean Decree No. 79 of 2021 appointing M. Haeqal Haesyi as Member of the Information & Communication Division (Infokom), HMJ BKI Period 2021 (listed on Page 4 of the full decree).',
       id: 'Keputusan Dekan FUAD No. 79 Tahun 2021 yang menetapkan M. Haeqal Haesyi sebagai Anggota Bidang Informasi dan Komunikasi (Infokom) HMJ BKI Periode 2021 (tercantum di Halaman 4 dokumen lengkap).'
@@ -414,7 +414,7 @@ export const CERTIFICATES = [
     },
     issuer: 'BAN-PT (SK No. 4165/SK/BAN-PT/Ak.KP/S/V/2024)',
     date: { en: 'May 2024', id: 'Mei 2024' },
-    badge: { en: 'BAIK SEKALI', id: 'BAIK SEKALI' },
+    badge: { en: 'Baik Sekali', id: 'Baik Sekali' },
     desc: {
       en: 'Official BAN-PT accreditation certificate awarding "Baik Sekali" accreditation to the Bachelor Program in Bimbingan Konseling Islam, UIN SATU Tulungagung.',
       id: 'Sertifikat akreditasi resmi BAN-PT dengan peringkat "Baik Sekali" untuk Program Studi Sarjana Bimbingan Konseling Islam, UIN SATU Tulungagung.'
@@ -430,14 +430,14 @@ export const SKILL_CARDS = [
     num: '01',
     theme: 'lime',
     projectKey: 'spatial',
-    kicker: { en: '10-CITY ROADSHOWS', id: 'ROADSHOW 10 KOTA' },
+    kicker: { en: '10-City Roadshows', id: 'Roadshow 10 Kota' },
     titleMain: { en: '3D Event', id: 'Tata Ruang' },
     titleItalic: { en: 'Spatial', id: '3D Event' },
     desc: {
       en: 'Exhibition entrance gate design, indoor arena stages, visitor flow, and booth zoning modeled in SketchUp.',
       id: 'Desain gate pengunjung pameran, panggung arena indoor, alur pengunjung, dan zoning booth yang dimodelkan di SketchUp.'
     },
-    tags: 'SKETCHUP · ARENA STAGES · ZONING',
+    tags: 'SketchUp · Arena Stages · Zoning',
     image: 'assets/images/projects/dancow-gate-front.jpg',
     portrait: false
   },
@@ -445,14 +445,14 @@ export const SKILL_CARDS = [
     num: '02',
     theme: 'coral',
     projectKey: 'spatial',
-    kicker: { en: 'FABRICATION READY', id: 'SIAP PRODUKSI' },
+    kicker: { en: 'Fabrication Ready', id: 'Siap Produksi' },
     titleMain: { en: 'POSM &', id: 'POSM &' },
     titleItalic: { en: 'Specs (cm)', id: 'Gambar Kerja' },
     desc: {
       en: '3-tier retail display stands, orthographic shop drawings, and branded merchandise 3D mockups.',
       id: 'Display stand 3 tingkat, gambar kerja ortografik, dan mockup 3D merchandise resmi untuk kebutuhan branding.'
     },
-    tags: 'CM DRAWINGS · DISPLAY · MERCH 3D',
+    tags: 'CM Drawings · Display · Merch 3D',
     image: 'assets/images/projects/display-stand-render.jpg',
     portrait: false
   },
@@ -460,14 +460,14 @@ export const SKILL_CARDS = [
     num: '03',
     theme: 'cream',
     projectKey: 'workspace',
-    kicker: { en: 'ID & GLOBAL BUYERS', id: 'PEMBELI ID & GLOBAL' },
+    kicker: { en: 'ID & Global Buyers', id: 'Pembeli ID & Global' },
     titleMain: { en: 'Mobile App', id: 'Produk App' },
     titleItalic: { en: 'Shipping', id: 'Mobile' },
     desc: {
       en: 'AI-assisted utility apps with 57+ modular features, skin, decoration, and item collections, local save archives, and customer invoicing.',
       id: 'Aplikasi utilitas berbantuan AI dengan 57+ fitur modular, koleksi skin, dekorasi, item, arsip database lokal, dan invoice customer.'
     },
-    tags: 'PEVITA WORKSPACE · UI/UX · INVOICING',
+    tags: 'Pevita Workspace · UI/UX · Invoicing',
     image: 'assets/images/pevita-workspace/02-main-menu.jpg',
     portrait: true
   },
@@ -475,14 +475,14 @@ export const SKILL_CARDS = [
     num: '04',
     theme: 'midnight',
     projectKey: 'hub',
-    kicker: { en: 'LIVE OPERATIONS', id: 'OPERASIONAL LIVE' },
+    kicker: { en: 'Live Operations', id: 'Operasional Live' },
     titleMain: { en: 'Server Logic &', id: 'Logic Server &' },
     titleItalic: { en: 'Admin Access', id: 'Akses Admin' },
     desc: {
       en: 'Server-side logic building, server traffic monitoring, buyer EXID licensing, broadcasts, and maintenance handling.',
       id: 'Pembuatan logic di server, pantau traffic server, registrasi lisensi EXID pembeli, broadcast, serta handling maintenance.'
     },
-    tags: 'SERVER LOGIC · ADMIN ACCESS · EXID KEYS',
+    tags: 'Server Logic · Admin Access · EXID Keys',
     image: 'assets/images/pevita-hub/04-traffic.jpg',
     portrait: true
   },
@@ -490,14 +490,14 @@ export const SKILL_CARDS = [
     num: '05',
     theme: 'sand',
     projectKey: 'reels',
-    kicker: { en: 'ON-SITE EXECUTION', id: 'EKSEKUSI LAPANGAN' },
+    kicker: { en: 'On-Site Execution', id: 'Eksekusi Lapangan' },
     titleMain: { en: 'Field', id: 'Logistik' },
     titleItalic: { en: 'Logistics', id: 'Lapangan' },
     desc: {
       en: 'General Affair, PIC Logistic, and FOH stage support across Djarum 76 Festival IAK (6 cities), Dancow (6 cities), Samsung Quest, and Himbara Gala Dinner.',
       id: 'General Affair, PIC Logistik, dan dukungan tim panggung FOH di Djarum 76 Festival IAK (6 kota), Dancow (6 kota), Samsung Quest, serta Gala Dinner Himbara.'
     },
-    tags: '6 CITIES · FOH STAGE · MANPOWER PIC',
+    tags: '6 Cities · FOH Stage · Manpower PIC',
     image: 'assets/images/field/djarum76-loadin.jpg',
     portrait: false
   },
@@ -505,14 +505,14 @@ export const SKILL_CARDS = [
     num: '06',
     theme: 'lime',
     projectKey: 'explicator',
-    kicker: { en: 'TEAM WEB & BILINGUAL CARE', id: 'WEB TIM & LAYANAN ID/EN' },
+    kicker: { en: 'Team Web & Bilingual Care', id: 'Web Tim & Layanan ID/EN' },
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },
     titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
     desc: {
       en: 'Collaborative team web utility platform (Explicator Web) built as a game-utility suite focused on reaching international customers.',
       id: 'Platform utilitas web kolaborasi tim (Explicator Web) sebagai penunjang utilitas game yang berfokus menjangkau customer luar negeri.'
     },
-    tags: 'EXPLICATOR WEB · REACT · ID/EN',
+    tags: 'Explicator Web · React · ID/EN',
     image: 'assets/images/explicator-web/02-dashboard.jpg',
     portrait: true
   }

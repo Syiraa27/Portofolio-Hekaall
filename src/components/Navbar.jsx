@@ -95,7 +95,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
               </button>
 
               <button type="button" className="pill-lime-cta desktop-only" onClick={onOpenCv}>
-                <span>{lang === 'id' ? 'cv ats' : 'ats cv'}</span>
+                <span>{lang === 'id' ? 'CV ATS' : 'ATS CV'}</span>
                 <span aria-hidden="true">↗</span>
               </button>
 
@@ -137,7 +137,7 @@ export default function Navbar({ lang, onToggleLang, theme, onToggleTheme, onOpe
               aria-label="Mobile navigation"
             >
               <div className="drawer-head">
-                <span className="mono-label">( menu · hekaall.my.id )</span>
+                <span className="mono-label">( Menu · hekaall.my.id )</span>
                 <button type="button" className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu">
                   ×
                 </button>

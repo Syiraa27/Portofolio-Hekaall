@@ -103,10 +103,10 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
       <section className="cs-hero-band">
         <div className="wrap cs-narrow">
           <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cs-top-${suite.id}`} className="cs-top-row">
-            <span className="cs-case-code">( CASE STUDY {suite.caseNumber} )</span>
+            <span className="cs-case-code">( Case Study {suite.caseNumber} )</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
-              <span>{lang === 'id' ? 'SEMUA KARYA' : 'ALL WORK'}</span>
+              <span>{lang === 'id' ? 'Semua Karya' : 'All Work'}</span>
             </button>
           </KineticSequenceItem>
 
@@ -139,10 +139,10 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
           <dl className="cs-meta-table">
             {[
-              { dt: lang === 'id' ? 'KLIEN' : 'CLIENT', dd: suite.meta.client },
-              { dt: lang === 'id' ? 'PERAN' : 'ROLE', dd: suite.meta.role[lang] },
-              { dt: lang === 'id' ? 'CAKUPAN' : 'DELIVERABLES', dd: suite.meta.deliverables[lang] },
-              { dt: lang === 'id' ? 'TAHUN' : 'YEAR', dd: suite.meta.year }
+              { dt: lang === 'id' ? 'Klien' : 'Client', dd: suite.meta.client },
+              { dt: lang === 'id' ? 'Peran' : 'Role', dd: suite.meta.role[lang] },
+              { dt: lang === 'id' ? 'Cakupan' : 'Deliverables', dd: suite.meta.deliverables[lang] },
+              { dt: lang === 'id' ? 'Tahun' : 'Year', dd: suite.meta.year }
             ].map((row, rIdx) => (
               <KineticSequenceItem
                 key={`${suite.id}-meta-${rIdx}`}
@@ -198,7 +198,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
           <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-            {lang === 'id' ? '( CERITA PROYEK )' : '( THE STORY )'}
+            {lang === 'id' ? '( Cerita Proyek )' : '( The Story )'}
           </KineticSequenceItem>
           <KineticChars
             as="h2"
@@ -249,8 +249,8 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
             <div>
               <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id'
-                  ? `( GALERI LENGKAP · ${suite.items.length} ASET )`
-                  : `( COMPLETE ARCHIVE · ${suite.items.length} ASSETS )`}
+                  ? `( Galeri Lengkap · ${suite.items.length} Aset )`
+                  : `( Complete Archive · ${suite.items.length} Assets )`}
               </KineticSequenceItem>
               <KineticChars
                 as="h2"
@@ -406,7 +406,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
             >
               <div>
                 <span className="midnight-mono">
-                  {lang === 'id' ? 'STUDI KASUS BERIKUTNYA' : 'NEXT CASE STUDY'}
+                  {lang === 'id' ? 'Studi Kasus Berikutnya' : 'Next Case Study'}
                 </span>
                 <strong>{nextSuite.title[lang]}</strong>
               </div>

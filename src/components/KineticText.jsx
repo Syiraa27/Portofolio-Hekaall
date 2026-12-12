@@ -90,12 +90,12 @@ function useScrollReveal(ref, immediate, triggerKey) {
   return visible;
 }
 
-const charVariants = {
+const wordMaskVariants = {
   hidden: {
-    y: '130%',
+    y: '118%',
     opacity: 0,
-    scale: 0.78,
-    rotate: 5
+    scale: 0.94,
+    rotate: 2
   },
   visible: {
     y: '0%',
@@ -104,18 +104,18 @@ const charVariants = {
     rotate: 0,
     transition: {
       type: 'spring',
-      stiffness: 210,
-      damping: 16,
-      mass: 0.6
+      stiffness: 205,
+      damping: 19,
+      mass: 0.62
     }
   }
 };
 
 const streamWordVariants = {
   hidden: {
-    y: 20,
+    y: 18,
     opacity: 0,
-    scale: 0.9
+    scale: 0.93
   },
   visible: {
     y: 0,
@@ -124,24 +124,20 @@ const streamWordVariants = {
     transition: {
       type: 'spring',
       stiffness: 210,
-      damping: 19,
+      damping: 20,
       mass: 0.56
     }
   }
 };
 
-function renderCharWords(str, prefix) {
+function renderMaskedWords(str, prefix) {
   const words = str.trim().split(/\s+/);
   return words.map((word, wIdx) => (
     <React.Fragment key={`${prefix}-w-${wIdx}`}>
-      <span className="kc-word">
-        {Array.from(word).map((ch, cIdx) => (
-          <span key={`${prefix}-c-${wIdx}-${cIdx}`} className="kc-char-mask">
-            <motion.span className="kc-char" variants={charVariants}>
-              {ch}
-            </motion.span>
-          </span>
-        ))}
+      <span className="kw-word-mask">
+        <motion.span className="kw-word-inner" variants={wordMaskVariants}>
+          {word}
+        </motion.span>
       </span>
       {wIdx < words.length - 1 ? ' ' : ''}
     </React.Fragment>
@@ -149,8 +145,8 @@ function renderCharWords(str, prefix) {
 }
 
 /**
- * Remotion-style kinetic character-by-character display title.
- * Replays smoothly when scrolled into the reading zone from above or below.
+ * Remotion-style kinetic masked display headline.
+ * Keeps each word as one continuous text run so native OpenType kerning and italic overhangs render cleanly.
  */
 export function KineticChars({
   as = 'h2',
@@ -160,7 +156,7 @@ export function KineticChars({
   italicClassName = 'serif-italic',
   immediate = false,
   delay = 0.04,
-  stagger = 0.04,
+  stagger = 0.075,
   triggerKey = ''
 }) {
   const ref = useRef(null);
@@ -169,13 +165,14 @@ export function KineticChars({
   const Tag = motion[as] || motion.h2;
   const hasPlain = Boolean(text && text.trim());
   const hasItalic = Boolean(italicText && italicText.trim());
+  const wordStagger = Math.max(0.065, stagger * 1.9);
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
         delayChildren: delay,
-        staggerChildren: stagger
+        staggerChildren: wordStagger
       }
     }
   };
@@ -189,11 +186,11 @@ export function KineticChars({
       initial="hidden"
       animate={active ? 'visible' : 'hidden'}
     >
-      {hasPlain && renderCharWords(text, 'p')}
+      {hasPlain && renderMaskedWords(text, 'p')}
       {hasPlain && hasItalic && ' '}
       {hasItalic && (
         <em className={italicClassName}>
-          {renderCharWords(italicText, 'i')}
+          {renderMaskedWords(italicText, 'i')}
         </em>
       )}
     </Tag>

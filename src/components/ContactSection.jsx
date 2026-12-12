@@ -70,7 +70,7 @@ export default function ContactSection({ lang }) {
           <div className="contact-panel">
             <div className="contact-left">
               <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-                {lang === 'id' ? '( mulai proyek bersama )' : '( let’s work together )'}
+                {lang === 'id' ? '( Mulai Proyek Bersama )' : '( Let’s Work Together )'}
               </KineticSequenceItem>
               <KineticChars
                 as="h2"
@@ -95,7 +95,7 @@ export default function ContactSection({ lang }) {
 
               <KineticSequenceItem index={2} baseDelay={0.12} className="contact-meta-list">
                 <div className="contact-meta-item">
-                  <span className="mono-label">EMAIL</span>
+                  <span className="mono-label">Email</span>
                   <div className="inline-email-row">
                     <a href="mailto:cemenkoi27@gmail.com">cemenkoi27@gmail.com</a>
                     <button type="button" className="quick-chip" onClick={handleCopyEmail}>
@@ -106,7 +106,7 @@ export default function ContactSection({ lang }) {
                 </div>
 
                 <div className="contact-meta-item">
-                  <span className="mono-label">{lang === 'id' ? 'TAUTAN LANGSUNG' : 'DIRECT LINKS'}</span>
+                  <span className="mono-label">{lang === 'id' ? 'Tautan Langsung' : 'Direct Links'}</span>
                   <div className="social-chip-row">
                     <a className="quick-chip link-chip" href="https://wa.me/6287751651123" target="_blank" rel="noopener noreferrer">
                       WhatsApp ↗
@@ -121,7 +121,7 @@ export default function ContactSection({ lang }) {
                 </div>
 
                 <div className="contact-meta-item">
-                  <span className="mono-label">{lang === 'id' ? 'DOMISILI' : 'BASE'}</span>
+                  <span className="mono-label">{lang === 'id' ? 'Domisili' : 'Base'}</span>
                   <span>Mojoanyar, Mojokerto, East Java, Indonesia</span>
                 </div>
               </KineticSequenceItem>

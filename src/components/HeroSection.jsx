@@ -27,8 +27,8 @@ export default function HeroSection({ lang, onOpenCv }) {
             triggerKey={`meta-${lang}`}
             text={
               lang === 'id'
-                ? 'desainer 3d & produk digital, agentic coding · mojokerto, id'
-                : '3d spatial & digital product, agentic coding · mojokerto, id'
+                ? 'Desainer 3D & Produk Digital, Agentic Coding · Mojokerto, ID'
+                : '3D Spatial & Digital Product, Agentic Coding · Mojokerto, ID'
             }
           />
         </div>

@@ -4,11 +4,11 @@ import { SHOWCASES } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_META = [
-  { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
-  { id: 'workspace', sticker: 'MOBILE APP', stickerTone: 'coral', year: '2025 – 2026', tilt: 1.4 },
-  { id: 'hub', sticker: 'ADMIN HUB', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
-  { id: 'explicator', sticker: 'TEAM WEB', stickerTone: 'lime', year: '2025 – 2026', tilt: 1.2 },
-  { id: 'reels', sticker: 'LIVE REELS', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
+  { id: 'spatial', sticker: '3D Spatial', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
+  { id: 'workspace', sticker: 'Mobile App', stickerTone: 'coral', year: '2025 – 2026', tilt: 1.4 },
+  { id: 'hub', sticker: 'Admin Hub', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
+  { id: 'explicator', sticker: 'Team Web', stickerTone: 'lime', year: '2025 – 2026', tilt: 1.2 },
+  { id: 'reels', sticker: 'Live Reels', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
 ];
 
 export default function WorkShowcase({ lang, onOpenProject }) {
@@ -55,7 +55,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
         <div className="work-band-head">
           <div>
             <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-              2024 – 2026 · 05 SEPARATED PROJECTS
+              {lang === 'id' ? '2024 – 2026 · 05 Proyek Terpisah' : '2024 – 2026 · 05 Separated Projects'}
             </KineticSequenceItem>
             <KineticChars
               as="h2"
@@ -135,7 +135,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
 
                 <div className="juno-card-content">
                   <span className="juno-card-meta">
-                    {(lang === 'id' ? suite.categoryId : suite.category).toUpperCase()} · {meta.year} · {suite.countLabel[lang].toUpperCase()}
+                    {lang === 'id' ? suite.categoryId : suite.category} · {meta.year} · {suite.countLabel[lang]}
                   </span>
                   <KineticChars
                     as="h3"
@@ -162,7 +162,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                       onOpenProject(meta.id);
                     }}
                   >
-                    <span>{lang === 'id' ? 'BUKA PROYEK' : 'VIEW PROJECT'}</span>
+                    <span>{lang === 'id' ? 'Buka Proyek' : 'View Project'}</span>
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>

@@ -8,7 +8,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
       <div className="wrap receipts-grid">
         <div className="receipts-copy">
           <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-            {lang === 'id' ? '( sertifikat & kredensial )' : '( certificates & credentials )'}
+            {lang === 'id' ? '( Sertifikat & Kredensial )' : '( Certificates & Credentials )'}
           </KineticSequenceItem>
           <KineticChars
             as="h2"
@@ -54,10 +54,10 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
 
         <KineticMediaReveal className="receipt-paper cert-manifest-paper" delay={0.06}>
           <div className="receipt-header">
-            <strong>CERTIFICATES &amp; CREDENTIALS</strong>
-            <span>M. HAEQAL HAESYI · UIN SATU TULUNGAGUNG</span>
+            <strong>Certificates &amp; Credentials</strong>
+            <span>M. Haeqal Haesyi · UIN SATU Tulungagung</span>
             <div className="receipt-meta-row">
-              <span>ARCHIVE #2026-CERT</span>
+              <span>Archive #2026-Cert</span>
               <span>2021 – 2024</span>
             </div>
           </div>
@@ -89,13 +89,13 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
           <div className="receipt-divider" aria-hidden="true" />
 
           <div className="receipt-total">
-            <span>{lang === 'id' ? 'TOTAL DOKUMEN TERVERIFIKASI' : 'VERIFIED DOCUMENTS'}</span>
-            <strong>05 CERTS · ZOOM &amp; PDF</strong>
+            <span>{lang === 'id' ? 'Total Dokumen Terverifikasi' : 'Verified Documents'}</span>
+            <strong>05 Certs · Zoom &amp; PDF</strong>
           </div>
           <p className="receipt-foot-note">
             {lang === 'id'
-              ? 'KETUK ITEM MANA SAJA UNTUK MEMBUKA TAB PENUH ↗'
-              : 'TAP ANY ENTRY TO OPEN THE FULL TAB VIEW ↗'}
+              ? 'Ketuk item mana saja untuk membuka tab penuh ↗'
+              : 'Tap any entry to open the full tab view ↗'}
           </p>
         </KineticMediaReveal>
       </div>

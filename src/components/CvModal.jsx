@@ -75,7 +75,7 @@ export default function CvModal({ open, lang, onClose }) {
           >
             <div className="modal-sticky-head">
               <div className="modal-title-wrap">
-                <span className="mono-label">ATS RESUME · UPDATED 2026</span>
+                <span className="mono-label">ATS Resume · Updated 2026</span>
                 <h2 id="cv-modal-heading">M. Haeqal Haesyi</h2>
               </div>
               <button type="button" className="icon-btn" onClick={requestClose} aria-label="Close resume">
@@ -102,7 +102,7 @@ export default function CvModal({ open, lang, onClose }) {
 
             <article ref={paperRef} className="ats-paper">
               <header className="ats-header">
-                <h3>M. HAEQAL HAESYI (HEKAALL)</h3>
+                <h3>M. Haeqal Haesyi (Hekaall)</h3>
                 <p className="ats-role">3D Event Layout Designer | Field Production &amp; Logistics | Digital Product Builder</p>
                 <p className="ats-contact">
                   Mojokerto, East Java, Indonesia · +62 877-5165-1123 · cemenkoi27@gmail.com<br />

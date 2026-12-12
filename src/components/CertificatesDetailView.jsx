@@ -85,34 +85,34 @@ export default function CertificatesDetailView({
       ? [
           {
             num: '01',
-            label: 'PRAKTIK & PENGABDIAN',
+            label: 'Praktik & Pengabdian',
             text: 'Menyelesaikan Praktik Profesi Mahasiswa (PPM) di Satker BNN Kabupaten Trenggalek serta program Kuliah Kerja Nyata (KKN) Gelombang 2 UIN SATU Tulungagung dengan predikat Nilai A.'
           },
           {
             num: '02',
-            label: 'ORGANISASI & PELATIHAN',
+            label: 'Organisasi & Pelatihan',
             text: 'Tercatat resmi dalam SK Dekan No. 79 Tahun 2021 sebagai Anggota Bidang Informasi dan Komunikasi (Infokom) HMJ BKI Periode 2021 (Halaman 4), serta mengikuti Workshop Microexpression.'
           },
           {
             num: '03',
-            label: 'AKREDITASI PRODI',
+            label: 'Akreditasi Prodi',
             text: 'Lulusan Program Studi Sarjana Bimbingan Konseling Islam, UIN Sayyid Ali Rahmatullah Tulungagung yang terakreditasi "Baik Sekali" oleh BAN-PT (SK No. 4165/SK/BAN-PT/Ak.KP/S/V/2024).'
           }
         ]
       : [
           {
             num: '01',
-            label: 'FIELD PRACTICE & SERVICE',
+            label: 'Field Practice & Service',
             text: 'Completed Student Professional Practice (PPM) at BNN Kabupaten Trenggalek and Wave 2 Community Service (KKN) at UIN SATU Tulungagung with Grade A.'
           },
           {
             num: '02',
-            label: 'ORGANIZATION & TRAINING',
+            label: 'Organization & Training',
             text: 'Appointed via Dean Decree No. 79 of 2021 as Member of the Information & Communication Division (Infokom), HMJ BKI Period 2021 (Page 4), alongside Microexpression workshop training.'
           },
           {
             num: '03',
-            label: 'PROGRAM ACCREDITATION',
+            label: 'Program Accreditation',
             text: 'Graduate of the Bachelor Program in Bimbingan Konseling Islam at UIN Sayyid Ali Rahmatullah Tulungagung, accredited "Baik Sekali" by BAN-PT (Decree No. 4165/SK/BAN-PT/Ak.KP/S/V/2024).'
           }
         ];
@@ -129,10 +129,10 @@ export default function CertificatesDetailView({
       <section className="cs-hero-band">
         <div className="wrap cs-narrow">
           <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cert-top-${lang}`} className="cs-top-row">
-            <span className="cs-case-code">( CERTIFICATES · 05 DOCS )</span>
+            <span className="cs-case-code">( Certificates · 05 Docs )</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
-              <span>{lang === 'id' ? 'KEMBALI' : 'BACK TO HOME'}</span>
+              <span>{lang === 'id' ? 'Kembali' : 'Back to Home'}</span>
             </button>
           </KineticSequenceItem>
 
@@ -171,19 +171,19 @@ export default function CertificatesDetailView({
 
           <dl className="cs-meta-table">
             {[
-              { dt: lang === 'id' ? 'PENERIMA' : 'RECIPIENT', dd: 'M. Haeqal Haesyi' },
+              { dt: lang === 'id' ? 'Penerima' : 'Recipient', dd: 'M. Haeqal Haesyi' },
               {
-                dt: lang === 'id' ? 'LEMBAGA' : 'ISSUERS',
+                dt: lang === 'id' ? 'Lembaga' : 'Issuers',
                 dd: 'BNN Kab. Trenggalek · UIN SATU Tulungagung · BAN-PT'
               },
               {
-                dt: lang === 'id' ? 'DOKUMEN' : 'DOCUMENTS',
+                dt: lang === 'id' ? 'Dokumen' : 'Documents',
                 dd:
                   lang === 'id'
                     ? 'Piagam PPM, Workshop, KKN (Nilai A), SK Infokom (PDF 5 Hal.), Akreditasi'
                     : 'PPM Award, Workshop, KKN (Grade A), Infokom Decree (5-Page PDF), Accreditation'
               },
-              { dt: lang === 'id' ? 'TAHUN' : 'PERIOD', dd: '2021 – 2024' }
+              { dt: lang === 'id' ? 'Tahun' : 'Period', dd: '2021 – 2024' }
             ].map((row, rIdx) => (
               <KineticSequenceItem
                 key={`cert-meta-${rIdx}`}
@@ -295,7 +295,7 @@ export default function CertificatesDetailView({
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
           <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-            {lang === 'id' ? '( RINGKASAN KREDENSIAL )' : '( CREDENTIAL HIGHLIGHTS )'}
+            {lang === 'id' ? '( Ringkasan Kredensial )' : '( Credential Highlights )'}
           </KineticSequenceItem>
           <KineticChars
             as="h2"
@@ -346,8 +346,8 @@ export default function CertificatesDetailView({
             <div>
               <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id'
-                  ? `( GALERI SERTIFIKAT · ${CERTIFICATES.length} DOKUMEN )`
-                  : `( COMPLETE ARCHIVE · ${CERTIFICATES.length} DOCUMENTS )`}
+                  ? `( Galeri Sertifikat · ${CERTIFICATES.length} Dokumen )`
+                  : `( Complete Archive · ${CERTIFICATES.length} Documents )`}
               </KineticSequenceItem>
               <KineticChars
                 as="h2"
@@ -442,7 +442,7 @@ export default function CertificatesDetailView({
             >
               <div>
                 <span className="midnight-mono">
-                  {lang === 'id' ? 'JELAJAHI STUDI KASUS PROYEK' : 'EXPLORE PROJECT CASE STUDIES'}
+                  {lang === 'id' ? 'Jelajahi Studi Kasus Proyek' : 'Explore Project Case Studies'}
                 </span>
                 <strong>{SHOWCASES.spatial.title[lang]}</strong>
               </div>

@@ -96,7 +96,7 @@ export default function BackstagePass({ lang }) {
             />
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
-              <span className="pass-badge-lime">ABOUT ME</span>
+              <span className="pass-badge-lime">About Me</span>
             </div>
 
             <div className="pass-portrait-wrap">
@@ -115,8 +115,8 @@ export default function BackstagePass({ lang }) {
             </div>
 
             <div className="pass-foot">
-              <span>MOJOKERTO, ID</span>
-              <span>HEKAALL.MY.ID</span>
+              <span>Mojokerto, ID</span>
+              <span>hekaall.my.id</span>
             </div>
           </div>
 
@@ -129,8 +129,8 @@ export default function BackstagePass({ lang }) {
             />
             <div className="pass-slot" aria-hidden="true" />
             <div className="pass-top-bar">
-              <span className="pass-badge-coral">BACKSTAGE</span>
-              <span className="pass-num">SEASON ’26</span>
+              <span className="pass-badge-coral">Backstage</span>
+              <span className="pass-num">Season ’26</span>
             </div>
 
             <div className="pass-rules-head">
