@@ -48,7 +48,7 @@ export default function App() {
 
   const [activeView, setActiveView] = useState(() => getViewFromHash());
   const [cvOpen, setCvOpen] = useState(false);
-  const [wipeTick, setWipeTick] = useState(0);
+  const [routeBarKey, setRouteBarKey] = useState(0);
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !sessionStorage.getItem('hekaall_intro_seen_v1');
@@ -57,8 +57,8 @@ export default function App() {
     }
   });
 
-  const wipeSwapTimerRef = useRef(null);
-  const wipeEndTimerRef = useRef(null);
+  const routeBarTimerRef = useRef(null);
+  const pendingScrollRef = useRef(null);
 
   useEffect(() => {
     if (!showIntro) return;
@@ -71,26 +71,37 @@ export default function App() {
 
   useEffect(() => {
     return () => {
-      if (wipeSwapTimerRef.current) clearTimeout(wipeSwapTimerRef.current);
-      if (wipeEndTimerRef.current) clearTimeout(wipeEndTimerRef.current);
+      if (routeBarTimerRef.current) clearTimeout(routeBarTimerRef.current);
     };
   }, []);
 
   /**
-   * Synchronized Curtain-Peak Transition:
-   * Curtain sweeps UP to 100% cover (0..185ms), swaps page & scroll behind cover (190ms),
-   * then sweeps OUT (245..460ms) so zero blank flash is ever visible.
+   * Apple/Linear-style top editorial loading bar + soft crossfade-slide transition.
    */
-  const runCurtainTransition = useCallback((onMidSwap) => {
-    if (wipeSwapTimerRef.current) clearTimeout(wipeSwapTimerRef.current);
-    if (wipeEndTimerRef.current) clearTimeout(wipeEndTimerRef.current);
-    setWipeTick((n) => n + 1);
-    wipeSwapTimerRef.current = setTimeout(() => {
-      onMidSwap();
-    }, 185);
-    wipeEndTimerRef.current = setTimeout(() => {
-      setWipeTick(0);
-    }, 480);
+  const triggerRouteBar = useCallback(() => {
+    if (routeBarTimerRef.current) clearTimeout(routeBarTimerRef.current);
+    setRouteBarKey((n) => n + 1);
+    routeBarTimerRef.current = setTimeout(() => {
+      setRouteBarKey(0);
+    }, 520);
+  }, []);
+
+  const flushPendingScroll = useCallback(() => {
+    const task = pendingScrollRef.current;
+    if (!task) return;
+    pendingScrollRef.current = null;
+    if (task.type === 'top') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    } else if (task.type === 'selector') {
+      requestAnimationFrame(() => {
+        const target = document.querySelector(task.selector);
+        if (target) {
+          target.scrollIntoView({ behavior: 'auto' });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -123,73 +134,99 @@ export default function App() {
 
   const openProjectTab = useCallback((projectKey) => {
     if (!SHOWCASES[projectKey]) return;
-    runCurtainTransition(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      const targetHash = `#project/${projectKey}`;
-      if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
-      } else {
-        setActiveView({ type: 'project', key: projectKey });
-      }
-    });
-  }, [runCurtainTransition]);
+    triggerRouteBar();
+    pendingScrollRef.current = { type: 'top' };
+    const targetHash = `#project/${projectKey}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setActiveView({ type: 'project', key: projectKey });
+    }
+  }, [triggerRouteBar]);
 
   const openCertificatesTab = useCallback((certIndex = 0) => {
-    runCurtainTransition(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      const targetHash = `#view/certificates/${certIndex}`;
-      if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
-      } else {
-        setActiveView({ type: 'certificates', index: certIndex });
-      }
-    });
-  }, [runCurtainTransition]);
+    triggerRouteBar();
+    pendingScrollRef.current = { type: 'top' };
+    const targetHash = `#view/certificates/${certIndex}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setActiveView({ type: 'certificates', index: certIndex });
+    }
+  }, [triggerRouteBar]);
 
   const backToHomeSection = useCallback((sectionId) => {
-    runCurtainTransition(() => {
-      setActiveView(null);
-      const hash = `#${sectionId}`;
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', hash);
-      } else {
-        window.location.hash = hash;
-      }
-      requestAnimationFrame(() => {
-        const target = document.getElementById(sectionId);
-        if (target) target.scrollIntoView({ behavior: 'auto' });
-      });
-    });
-  }, [runCurtainTransition]);
+    triggerRouteBar();
+    pendingScrollRef.current = { type: 'selector', selector: `#${sectionId}` };
+    setActiveView(null);
+    const hash = `#${sectionId}`;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', hash);
+    } else {
+      window.location.hash = hash;
+    }
+  }, [triggerRouteBar]);
 
   const handleNavigateSection = useCallback((href) => {
-    const jumpNow = () => {
+    if (activeView) {
+      triggerRouteBar();
+      pendingScrollRef.current = { type: 'selector', selector: href };
       setActiveView(null);
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', href);
       } else {
         window.location.hash = href;
       }
-      requestAnimationFrame(() => {
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: activeView ? 'auto' : 'smooth' });
-      });
-    };
-
-    if (activeView) {
-      runCurtainTransition(jumpNow);
-    } else {
-      jumpNow();
+      return;
     }
-  }, [activeView, runCurtainTransition]);
+
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', href);
+    } else {
+      window.location.hash = href;
+    }
+    requestAnimationFrame(() => {
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  }, [activeView, triggerRouteBar]);
 
   const handleCloseCv = useCallback(() => {
     setCvOpen(false);
   }, []);
 
+  const activeViewKey =
+    activeView?.type === 'project'
+      ? `project-${activeView.key}`
+      : activeView?.type === 'certificates'
+        ? `certificates-${activeView.index}`
+        : 'home-main';
+
   return (
     <MotionConfig reducedMotion="never">
       <RemotionScrollBar />
+
+      <AnimatePresence>
+        {routeBarKey > 0 && (
+          <motion.div
+            key={`route-bar-${routeBarKey}`}
+            className="route-progress-bar"
+            initial={{ scaleX: 0, opacity: 1 }}
+            animate={{
+              scaleX: [0, 0.72, 1],
+              opacity: [1, 1, 0]
+            }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 0.48,
+              times: [0, 0.62, 1],
+              ease: [0.16, 1, 0.3, 1]
+            }}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -205,43 +242,52 @@ export default function App() {
       />
 
       <main id="main-content">
-        {activeView?.type === 'project' ? (
-          <ProjectDetailView
-            key={`project-${activeView.key}`}
-            projectKey={activeView.key}
-            lang={lang}
-            onSelectProject={openProjectTab}
-            onBack={() => backToHomeSection('work')}
-          />
-        ) : activeView?.type === 'certificates' ? (
-          <CertificatesDetailView
-            key={`certificates-${activeView.index}`}
-            lang={lang}
-            initialIndex={activeView.index}
-            onSelectProject={openProjectTab}
-            onBack={() => backToHomeSection('certificates')}
-          />
-        ) : (
-          <div key="home-main">
-            <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
+        <AnimatePresence mode="wait" onExitComplete={flushPendingScroll}>
+          <motion.div
+            key={activeViewKey}
+            className="route-view-shell"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {activeView?.type === 'project' ? (
+              <ProjectDetailView
+                projectKey={activeView.key}
+                lang={lang}
+                onSelectProject={openProjectTab}
+                onBack={() => backToHomeSection('work')}
+              />
+            ) : activeView?.type === 'certificates' ? (
+              <CertificatesDetailView
+                lang={lang}
+                initialIndex={activeView.index}
+                onSelectProject={openProjectTab}
+                onBack={() => backToHomeSection('certificates')}
+              />
+            ) : (
+              <div>
+                <HeroSection lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-            <BrandTicker lang={lang} />
+                <BrandTicker lang={lang} />
 
-            <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
+                <SkillsDeck lang={lang} onOpenProject={openProjectTab} />
 
-            <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
+                <WorkShowcase lang={lang} onOpenProject={openProjectTab} />
 
-            <CertificatesSection
-              lang={lang}
-              onOpenCertificates={openCertificatesTab}
-              onOpenCv={() => setCvOpen(true)}
-            />
+                <CertificatesSection
+                  lang={lang}
+                  onOpenCertificates={openCertificatesTab}
+                  onOpenCv={() => setCvOpen(true)}
+                />
 
-            <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
+                <AboutAndServices lang={lang} onOpenCv={() => setCvOpen(true)} />
 
-            <ContactSection lang={lang} />
-          </div>
-        )}
+                <ContactSection lang={lang} />
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
@@ -267,22 +313,6 @@ export default function App() {
               <span className="opening-curtain-dot" />
             </motion.div>
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {wipeTick > 0 && (
-          <motion.div
-            key={`wipe-${wipeTick}`}
-            className="scene-wipe-curtain"
-            initial={{ scaleY: 0, transformOrigin: '50% 100%' }}
-            animate={{
-              scaleY: [0, 1, 1, 0],
-              transformOrigin: ['50% 100%', '50% 100%', '50% 0%', '50% 0%']
-            }}
-            transition={{ duration: 0.46, times: [0, 0.38, 0.56, 1], ease: [0.16, 1, 0.3, 1] }}
-            aria-hidden="true"
-          />
         )}
       </AnimatePresence>
     </MotionConfig>
