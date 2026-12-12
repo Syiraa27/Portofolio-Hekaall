@@ -47,7 +47,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
               <span aria-hidden="true">↗</span>
             </button>
             <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
-              {lang === 'id' ? 'Lihat CV ATS (2026) ↗' : 'Inspect ATS CV (2026) ↗'}
+              {lang === 'id' ? 'Buka CV ATS ↗' : 'Open ATS CV ↗'}
             </button>
           </KineticSequenceItem>
         </div>

@@ -22,7 +22,7 @@ export default function AboutAndServices({ lang, onOpenCv }) {
           </div>
 
           <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
-            {lang === 'id' ? 'Unduh / Lihat CV ATS 2026 ↗' : 'View / Download ATS CV 2026 ↗'}
+            {lang === 'id' ? 'Unduh / Buka CV ATS ↗' : 'View / Download ATS CV ↗'}
           </button>
         </div>
 

@@ -11,7 +11,6 @@ import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
 import CertificatesDetailView from './components/CertificatesDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
-import ScrollProgressFab from './components/ScrollProgressFab.jsx';
 import { RemotionScrollBar } from './components/KineticText.jsx';
 import { SHOWCASES } from './data/portfolioData.js';
 
@@ -224,8 +223,6 @@ export default function App() {
       </main>
 
       <CvModal open={cvOpen} lang={lang} onClose={handleCloseCv} />
-
-      <ScrollProgressFab lang={lang} />
 
       <AnimatePresence>
         {showIntro && (

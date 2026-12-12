@@ -4418,20 +4418,27 @@ html[data-theme="dark"] .nav-active-pill {
   color: var(--cobalt);
 }
 
-/* 3. Seamless Editorial Brand Ticker */
+/* 3. Seamless Editorial Brand Ticker (Edge-Faded Sans + Serif Italic) */
 .brand-ticker-band {
   width: 100%;
   overflow: hidden;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  background: var(--bg-muted);
-  padding-block: 0.85rem;
+  background: transparent;
+  padding-block: 1.05rem;
+}
+
+.brand-ticker-mask {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
 .brand-ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerScroll 30s linear infinite;
+  animation: tickerScroll 40s linear infinite;
   will-change: transform;
 }
 
@@ -4442,25 +4449,39 @@ html[data-theme="dark"] .nav-active-pill {
 
 .brand-ticker-group {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-shrink: 0;
 }
 
 .brand-ticker-item {
   display: inline-flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding-right: 1.1rem;
-  font-family: var(--font-display);
-  font-size: 0.94rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  align-items: baseline;
+  gap: 1.35rem;
+  padding-right: 1.35rem;
+  color: var(--ink-body);
   white-space: nowrap;
 }
 
-.brand-ticker-dot {
-  font-size: 0.72rem;
+.brand-ticker-sans {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.brand-ticker-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+
+.brand-ticker-sep {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  opacity: 0.38;
   color: var(--cobalt);
 }
 
@@ -4489,60 +4510,66 @@ html[data-theme="dark"] .nav-active-pill {
   will-change: transform;
 }
 
-/* 5. Floating Back-to-Top FAB with Live Circular SVG Progress Ring */
-.scroll-fab {
+/* 5. Stacking Skill Card Real-Time Depth Blur Container */
+.stack-folder-depth {
+  transform-origin: center top;
+  will-change: transform, opacity, filter;
+}
+
+/* 6. Ultra-Subtle Editorial Paper Grain + Smooth Theme & Tactile Micro-Interactions */
+body::after {
+  content: '';
   position: fixed;
-  right: 1.15rem;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  z-index: 85;
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--bg-card);
-  color: var(--ink);
-  box-shadow: 0 10px 28px rgba(12, 14, 43, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-html[data-theme="dark"] .scroll-fab {
-  background: #181C4A;
-  color: #F6F0E4;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-}
-
-.scroll-fab-svg {
-  position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
 }
 
-.scroll-fab-track {
-  fill: none;
-  stroke: var(--border);
-  stroke-width: 2.8;
+html[data-theme="dark"] body::after {
+  opacity: 0.028;
+  mix-blend-mode: soft-light;
 }
 
-.scroll-fab-ring {
-  fill: none;
-  stroke: var(--cobalt);
-  stroke-width: 3;
-  stroke-linecap: round;
+body,
+.hero-cover,
+.receipts-band,
+.receipt-paper,
+.pass-front,
+.pass-back,
+.work-midnight-band,
+.contact-panel,
+.hero-metric-cell,
+.juno-project-card {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
 }
 
-.scroll-fab-arrow {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 800;
-  line-height: 1;
+.juno-card-media img,
+.cs-gallery-img-wrap img {
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.juno-project-card:hover .juno-card-media img,
+.cs-gallery-card:hover .cs-gallery-img-wrap img,
+.cert-card-trigger:hover .cert-img-wrap img {
+  transform: scale(1.035);
+}
+
+.juno-view-btn span[aria-hidden="true"],
+.btn-editorial span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.juno-project-card:hover .juno-view-btn span[aria-hidden="true"],
+.btn-editorial:hover span[aria-hidden="true"] {
+  transform: translate(2px, -2px);
+}
+
+.btn-editorial:active {
+  transform: scale(0.975);
 }
 
 /* 6. Interactive Before / After Compare Slider (Case Study 01) */

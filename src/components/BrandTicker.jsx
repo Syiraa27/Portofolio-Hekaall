@@ -19,17 +19,21 @@ export default function BrandTicker({ lang }) {
       className="brand-ticker-band"
       aria-label={lang === 'id' ? 'Daftar klien dan karya' : 'Clients and featured works'}
     >
-      <div className="brand-ticker-track">
-        {[0, 1].map((dup) => (
-          <div key={dup} className="brand-ticker-group" aria-hidden={dup === 1 ? 'true' : undefined}>
-            {TICKER_ITEMS.map((item) => (
-              <span key={`${dup}-${item}`} className="brand-ticker-item">
-                <span>{item}</span>
-                <span className="brand-ticker-dot" aria-hidden="true">✦</span>
-              </span>
-            ))}
-          </div>
-        ))}
+      <div className="brand-ticker-mask">
+        <div className="brand-ticker-track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="brand-ticker-group" aria-hidden={dup === 1 ? 'true' : undefined}>
+              {TICKER_ITEMS.map((item, idx) => (
+                <span key={`${dup}-${item}`} className="brand-ticker-item">
+                  <span className={idx % 2 === 1 ? 'brand-ticker-serif' : 'brand-ticker-sans'}>
+                    {item}
+                  </span>
+                  <span className="brand-ticker-sep" aria-hidden="true">/</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
