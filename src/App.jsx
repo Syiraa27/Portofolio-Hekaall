@@ -78,6 +78,7 @@ export default function App() {
 
   const openProjectTab = useCallback((projectKey) => {
     if (!SHOWCASES[projectKey]) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     if (window.location.hash !== `#project/${projectKey}`) {
       window.location.hash = `#project/${projectKey}`;
     } else {
@@ -86,6 +87,7 @@ export default function App() {
   }, []);
 
   const openCertificatesTab = useCallback((certIndex = 0) => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     const targetHash = `#view/certificates/${certIndex}`;
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;

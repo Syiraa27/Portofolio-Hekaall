@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 import {
@@ -20,11 +20,14 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
   const canvasRef = useRef(null);
   const lbTouchRef = useRef({ x: 0, y: 0 });
 
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [projectKey]);
+
   useEffect(() => {
     setActiveReelIdx(0);
     setLightboxIdx(null);
     setZoomed(false);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [projectKey]);
 
   useEffect(() => {

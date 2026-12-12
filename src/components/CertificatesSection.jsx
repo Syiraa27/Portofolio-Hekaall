@@ -1,7 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { CERTIFICATES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem } from './KineticText.jsx';
 
 export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv }) {
   return (
@@ -53,13 +52,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
           </KineticSequenceItem>
         </div>
 
-        <motion.div
-          className="receipt-paper cert-manifest-paper"
-          initial={{ opacity: 0, y: 24, rotate: -1 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-        >
+        <KineticMediaReveal className="receipt-paper cert-manifest-paper" delay={0.06}>
           <div className="receipt-header">
             <strong>CERTIFICATES &amp; CREDENTIALS</strong>
             <span>M. HAEQAL HAESYI · UIN SATU TULUNGAGUNG</span>
@@ -104,7 +97,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
               ? 'KETUK ITEM MANA SAJA UNTUK MEMBUKA TAB PENUH ↗'
               : 'TAP ANY ENTRY TO OPEN THE FULL TAB VIEW ↗'}
           </p>
-        </motion.div>
+        </KineticMediaReveal>
       </div>
     </section>
   );

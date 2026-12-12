@@ -1,38 +1,93 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useInView, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
 export const REMOTION_EASE = [0.16, 1, 0.3, 1];
 export const REMOTION_SPRING = {
   type: 'spring',
-  stiffness: 200,
+  stiffness: 205,
   damping: 16,
-  mass: 0.62
+  mass: 0.6
 };
 
-const INVIEW_OPTS = {
-  once: true,
-  amount: 0.22,
-  margin: '0px 0px -10% 0px'
-};
-
-function useRemotionTrigger(ref, immediate, triggerKey) {
-  const inView = useInView(ref, INVIEW_OPTS);
-  const [mounted, setMounted] = useState(false);
+/**
+ * Bidirectional scroll-reveal hook with dual-observer hysteresis & mount settle guard:
+ * - Waits briefly on mount so tab switches finish scrolling to top before observing (prevents premature triggers).
+ * - Triggers ON when element enters the active reading zone (-6% top, -18% bottom).
+ * - Resets OFF only once completely outside the full viewport (+24px buffer), preventing edge flicker
+ *   while replaying cleanly both when scrolling down AND when scrolling back up.
+ */
+function useScrollReveal(ref, immediate, triggerKey) {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!immediate) return;
-    setMounted(false);
+    setVisible(false);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    let cancelled = false;
+    let enterObs = null;
+    let exitObs = null;
+    let r1 = 0;
     let r2 = 0;
-    const r1 = requestAnimationFrame(() => {
-      r2 = requestAnimationFrame(() => setMounted(true));
-    });
+
+    if (immediate) {
+      r1 = requestAnimationFrame(() => {
+        r2 = requestAnimationFrame(() => {
+          if (!cancelled) setVisible(true);
+        });
+      });
+    }
+
+    const startTimer = setTimeout(() => {
+      if (cancelled || !ref.current) return;
+      const node = ref.current;
+
+      enterObs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setVisible(true);
+            }
+          }
+        },
+        {
+          rootMargin: '-4% 0px -18% 0px',
+          threshold: 0.15
+        }
+      );
+
+      exitObs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              setVisible(false);
+            }
+          }
+        },
+        {
+          rootMargin: '24px 0px 24px 0px',
+          threshold: 0
+        }
+      );
+
+      enterObs.observe(node);
+      exitObs.observe(node);
+    }, immediate ? 180 : 120);
+
     return () => {
-      cancelAnimationFrame(r1);
+      cancelled = true;
+      clearTimeout(startTimer);
+      if (r1) cancelAnimationFrame(r1);
       if (r2) cancelAnimationFrame(r2);
+      if (enterObs) enterObs.disconnect();
+      if (exitObs) exitObs.disconnect();
     };
   }, [immediate, triggerKey]);
 
-  return immediate ? mounted : inView;
+  return visible;
 }
 
 const charVariants = {
@@ -95,7 +150,7 @@ function renderCharWords(str, prefix) {
 
 /**
  * Remotion-style kinetic character-by-character display title.
- * Driven by explicit useInView / double-rAF mount so parent motion containers never swallow it.
+ * Replays smoothly when scrolled into the reading zone from above or below.
  */
 export function KineticChars({
   as = 'h2',
@@ -104,13 +159,13 @@ export function KineticChars({
   className = '',
   italicClassName = 'serif-italic',
   immediate = false,
-  delay = 0.06,
+  delay = 0.04,
   stagger = 0.04,
   triggerKey = ''
 }) {
   const ref = useRef(null);
   const fullKey = `${triggerKey}|${text}|${italicText}`;
-  const active = useRemotionTrigger(ref, immediate, fullKey);
+  const active = useScrollReveal(ref, immediate, fullKey);
   const Tag = motion[as] || motion.h2;
   const hasPlain = Boolean(text && text.trim());
   const hasItalic = Boolean(italicText && italicText.trim());
@@ -155,13 +210,13 @@ export function KineticWordStream({
   italicClassName = 'serif-italic',
   className = '',
   immediate = false,
-  delay = 0.1,
+  delay = 0.08,
   stagger = 0.042,
   triggerKey = ''
 }) {
   const ref = useRef(null);
   const fullKey = `${triggerKey}|${text.slice(0, 28)}|${italicText}`;
-  const active = useRemotionTrigger(ref, immediate, fullKey);
+  const active = useScrollReveal(ref, immediate, fullKey);
   const Tag = motion[as] || motion.p;
   const words = text ? text.trim().split(/\s+/) : [];
   const italicWords = italicText ? italicText.trim().split(/\s+/) : [];
@@ -215,11 +270,11 @@ export function KineticWordStream({
 export function KineticRule({
   className = 'cs-rule',
   immediate = false,
-  delay = 0.25,
+  delay = 0.22,
   triggerKey = ''
 }) {
   const ref = useRef(null);
-  const active = useRemotionTrigger(ref, immediate, triggerKey);
+  const active = useScrollReveal(ref, immediate, triggerKey);
 
   return (
     <motion.div
@@ -229,20 +284,20 @@ export function KineticRule({
       style={{ transformOrigin: '0% 50%' }}
       initial={{ scaleX: 0, opacity: 0.2 }}
       animate={active ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0.2 }}
-      transition={{ duration: 0.7, delay, ease: REMOTION_EASE }}
+      transition={{ duration: 0.68, delay: active ? delay : 0, ease: REMOTION_EASE }}
       aria-hidden="true"
     />
   );
 }
 
 /**
- * Remotion-style cinematic media & gallery card reveal (curtain + spring lift + scale settle).
- * Each image card observes its own scroll viewport independently so cards pop in one by one cleanly.
+ * Remotion-style cinematic media & gallery card reveal (spring lift + scale settle).
+ * Replays smoothly on scroll down and scroll up with hysteresis anti-flicker.
  */
 export function KineticMediaReveal({
   as = 'div',
   index = 0,
-  delay = 0.04,
+  delay = 0.03,
   stagger = 0.08,
   immediate = false,
   className = '',
@@ -251,7 +306,7 @@ export function KineticMediaReveal({
   ...rest
 }) {
   const ref = useRef(null);
-  const active = useRemotionTrigger(ref, immediate, triggerKey);
+  const active = useScrollReveal(ref, immediate, triggerKey);
   const Tag = motion[as] || motion.div;
   const computedDelay = immediate ? delay + (index % 3) * stagger : delay + (index % 2) * stagger;
 
@@ -260,18 +315,18 @@ export function KineticMediaReveal({
       ref={ref}
       key={triggerKey ? `media-${triggerKey}` : undefined}
       className={className}
-      initial={{ opacity: 0, y: 44, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }}
+      initial={{ opacity: 0, y: 42, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }}
       animate={
         active
           ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
-          : { opacity: 0, y: 44, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }
+          : { opacity: 0, y: 42, scale: 0.9, rotate: index % 2 === 0 ? -1.2 : 1.2 }
       }
       transition={{
         type: 'spring',
         stiffness: 165,
         damping: 19,
         mass: 0.68,
-        delay: computedDelay
+        delay: active ? computedDelay : 0
       }}
       {...rest}
     >
@@ -281,14 +336,14 @@ export function KineticMediaReveal({
 }
 
 /**
- * Deterministic sequence container driven by explicit useInView / mount trigger.
+ * Deterministic sequence container with bidirectional hysteresis scroll reveal.
  */
 export function KineticSequenceItem({
   as = 'div',
   index = 0,
-  baseDelay = 0.05,
-  stagger = 0.085,
-  y = 26,
+  baseDelay = 0.04,
+  stagger = 0.08,
+  y = 24,
   immediate = false,
   className = '',
   triggerKey = '',
@@ -296,7 +351,7 @@ export function KineticSequenceItem({
   ...rest
 }) {
   const ref = useRef(null);
-  const active = useRemotionTrigger(ref, immediate, triggerKey);
+  const active = useScrollReveal(ref, immediate, triggerKey);
   const Tag = motion[as] || motion.div;
   const delay = baseDelay + Math.min(index, 8) * stagger;
 
@@ -307,7 +362,7 @@ export function KineticSequenceItem({
       className={className}
       initial={{ opacity: 0, y, scale: 0.97 }}
       animate={active ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y, scale: 0.97 }}
-      transition={{ duration: 0.52, delay, ease: REMOTION_EASE }}
+      transition={{ duration: 0.48, delay: active ? delay : 0, ease: REMOTION_EASE }}
       {...rest}
     >
       {children}
