@@ -1,6 +1,6 @@
 import React from 'react';
 import { TIMELINE } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 export default function AboutAndServices({ lang, onOpenCv }) {
   return (
@@ -11,11 +11,13 @@ export default function AboutAndServices({ lang, onOpenCv }) {
             <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
               {lang === 'id' ? '( pengalaman & pendidikan · 2019–2026 )' : '( experience & education · 2019–2026 )'}
             </KineticSequenceItem>
-            <KineticWords
+            <KineticChars
               as="h2"
               className="editorial-h2"
               text={lang === 'id' ? 'Rekam jejak' : 'Career'}
               italicText={lang === 'id' ? 'lapangan & digital.' : 'timeline.'}
+              stagger={0.025}
+              triggerKey={`tl-h2-${lang}`}
             />
           </div>
 
@@ -31,16 +33,29 @@ export default function AboutAndServices({ lang, onOpenCv }) {
               key={row.role + row.year}
               index={idx}
               baseDelay={0.04}
-              stagger={0.06}
+              stagger={0.075}
               y={18}
               className="timeline-item"
             >
               <span className="tl-year">{row.year}</span>
               <div className="tl-role">
-                <h3>{row.role}</h3>
+                <KineticChars
+                  as="h3"
+                  text={row.role}
+                  stagger={0.016}
+                  delay={0.06}
+                  triggerKey={`tl-r-${idx}-${lang}`}
+                />
                 <span>{row.org}</span>
               </div>
-              <p className="tl-desc">{row.desc[lang]}</p>
+              <KineticWordStream
+                as="p"
+                className="tl-desc"
+                text={row.desc[lang]}
+                delay={0.12}
+                stagger={0.02}
+                triggerKey={`tl-d-${idx}-${lang}`}
+              />
             </KineticSequenceItem>
           ))}
         </div>

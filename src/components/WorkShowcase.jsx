@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D SPATIAL', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -57,11 +57,13 @@ export default function WorkShowcase({ lang, onOpenProject }) {
             <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
               2024 – 2026 · 05 SEPARATED PROJECTS
             </KineticSequenceItem>
-            <KineticWords
+            <KineticChars
               as="h2"
               className="midnight-h2"
               text={lang === 'id' ? 'Karya' : 'Selected'}
               italicText={lang === 'id' ? 'pilihan.' : 'work.'}
+              stagger={0.032}
+              triggerKey={`work-h2-${lang}`}
             />
           </div>
 
@@ -137,8 +139,22 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                   <span className="juno-card-meta">
                     {(lang === 'id' ? suite.categoryId : suite.category).toUpperCase()} · {meta.year} · {suite.countLabel[lang].toUpperCase()}
                   </span>
-                  <h3>{suite.title[lang]}</h3>
-                  <p>{suite.cardDesc[lang]}</p>
+                  <KineticChars
+                    as="h3"
+                    text={suite.title[lang]}
+                    stagger={0.018}
+                    delay={0.04}
+                    immediate={filter !== 'all'}
+                    triggerKey={`card-t-${meta.id}-${filter}-${lang}`}
+                  />
+                  <KineticWordStream
+                    as="p"
+                    text={suite.cardDesc[lang]}
+                    stagger={0.022}
+                    delay={0.14}
+                    immediate={filter !== 'all'}
+                    triggerKey={`card-d-${meta.id}-${filter}-${lang}`}
+                  />
 
                   <button
                     type="button"

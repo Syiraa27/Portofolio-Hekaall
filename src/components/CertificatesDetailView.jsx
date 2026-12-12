@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CERTIFICATES, SHOWCASES } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem, REMOTION_EASE } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -126,45 +126,37 @@ export default function CertificatesDetailView({
             </button>
           </div>
 
-          <motion.h1
-            key={`cert-title-${lang}`}
-            className="cs-mega-title"
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <h1 className="cs-mega-title">
             {[lang === 'id' ? 'Sertifikat &' : 'Certificates &', lang === 'id' ? 'Kredensial' : 'Credentials'].map(
               (line, i) => (
-                <span key={i} className="kw-mask">
-                  <motion.span
-                    className="kw-word"
-                    variants={{
-                      hidden: { y: '108%', opacity: 0 },
-                      visible: { y: '0%', opacity: 1, transition: { duration: 0.54, ease: REMOTION_EASE } }
-                    }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
+                <KineticChars
+                  key={`cert-line-${lang}-${i}`}
+                  as="span"
+                  immediate
+                  delay={0.04 + i * 0.16}
+                  stagger={0.028}
+                  text={line}
+                  triggerKey={`cert-t-${lang}-${i}`}
+                />
               )
             )}
-          </motion.h1>
+          </h1>
 
           <div className="cs-rule" />
 
-          <p className="cs-tagline">
-            {lang === 'id' ? (
-              <>
-                Piagam lapangan, organisasi kampus, workshop, dan akreditasi akademik yang siap{' '}
-                <em className="serif-italic">diverifikasi.</em>
-              </>
-            ) : (
-              <>
-                Field awards, campus leadership decrees, training, and academic credentials ready to{' '}
-                <em className="serif-italic">verify.</em>
-              </>
-            )}
-          </p>
+          <KineticWordStream
+            as="p"
+            immediate
+            delay={0.22}
+            stagger={0.024}
+            className="cs-tagline"
+            triggerKey={`cert-tag-${lang}`}
+            text={
+              lang === 'id'
+                ? 'Piagam lapangan, organisasi kampus, workshop, dan akreditasi akademik yang siap diverifikasi.'
+                : 'Field awards, campus leadership decrees, training, and academic credentials ready to verify.'
+            }
+          />
 
           <dl className="cs-meta-table">
             <div className="cs-meta-row">
@@ -225,8 +217,22 @@ export default function CertificatesDetailView({
                 <span className="mono-label">
                   {activeCert.num} · {activeCert.date[lang]} · {activeCert.issuer}
                 </span>
-                <strong>{activeCert.title[lang]}</strong>
-                <p>{activeCert.desc[lang]}</p>
+                <KineticChars
+                  as="strong"
+                  immediate
+                  delay={0.02}
+                  stagger={0.018}
+                  text={activeCert.title[lang]}
+                  triggerKey={`fc-t-${activeCert.id}-${lang}`}
+                />
+                <KineticWordStream
+                  as="p"
+                  immediate
+                  delay={0.1}
+                  stagger={0.022}
+                  text={activeCert.desc[lang]}
+                  triggerKey={`fc-d-${activeCert.id}-${lang}`}
+                />
               </div>
               <div className="cert-featured-actions">
                 <button
@@ -258,11 +264,13 @@ export default function CertificatesDetailView({
           <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
             {lang === 'id' ? '( RINGKASAN KREDENSIAL )' : '( CREDENTIAL HIGHLIGHTS )'}
           </KineticSequenceItem>
-          <KineticWords
+          <KineticChars
             as="h2"
             className="cs-story-h2"
             text={lang === 'id' ? 'Rekam resmi &' : 'Official records &'}
             italicText={lang === 'id' ? 'dokumen asli.' : 'verified proof.'}
+            stagger={0.024}
+            triggerKey={`cert-story-h2-${lang}`}
           />
 
           <div className="cs-chapters">
@@ -272,14 +280,21 @@ export default function CertificatesDetailView({
                 key={item.num}
                 index={hIdx}
                 baseDelay={0.05}
-                stagger={0.07}
+                stagger={0.08}
                 className="cs-chapter-row"
               >
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{item.num}</span>
                   <span className="cs-chapter-label">{item.label}</span>
                 </div>
-                <p className="cs-chapter-text">{item.text}</p>
+                <KineticWordStream
+                  as="p"
+                  className="cs-chapter-text"
+                  text={item.text}
+                  delay={0.08 + hIdx * 0.05}
+                  stagger={0.022}
+                  triggerKey={`cert-hl-${item.num}-${lang}`}
+                />
               </KineticSequenceItem>
             ))}
           </div>

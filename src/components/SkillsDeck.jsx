@@ -1,6 +1,6 @@
 import React from 'react';
 import { SKILL_CARDS } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 export default function SkillsDeck({ lang, onOpenProject }) {
   const scrollToFolder = (num) => {
@@ -16,11 +16,12 @@ export default function SkillsDeck({ lang, onOpenProject }) {
             <KineticSequenceItem as="span" index={0} y={10} className="cobalt-mono-label">
               {lang === 'id' ? '( keahlian · scroll ke bawah menutup kartu )' : '( capabilities · scroll to stack folders )'}
             </KineticSequenceItem>
-            <KineticWords
+            <KineticChars
               as="h2"
               className="cobalt-h2"
               text={lang === 'id' ? 'Apa yang saya' : 'What I'}
               italicText={lang === 'id' ? 'kerjakan.' : 'build & run.'}
+              triggerKey={`skills-h2-${lang}`}
             />
           </div>
         </div>
@@ -79,11 +80,20 @@ export default function SkillsDeck({ lang, onOpenProject }) {
                 </div>
 
                 <div className="folder-copy">
-                  <h3>
-                    <span>{card.titleMain[lang]} </span>
-                    <em className="serif-italic">{card.titleItalic[lang]}</em>
-                  </h3>
-                  <p>{card.desc[lang]}</p>
+                  <KineticChars
+                    as="h3"
+                    text={card.titleMain[lang]}
+                    italicText={card.titleItalic[lang]}
+                    stagger={0.022}
+                    triggerKey={`skill-title-${card.num}-${lang}`}
+                  />
+                  <KineticWordStream
+                    as="p"
+                    text={card.desc[lang]}
+                    delay={0.14}
+                    stagger={0.024}
+                    triggerKey={`skill-desc-${card.num}-${lang}`}
+                  />
                 </div>
 
                 <div className="folder-card-foot">

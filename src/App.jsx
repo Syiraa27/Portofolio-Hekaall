@@ -10,6 +10,7 @@ import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
 import CertificatesDetailView from './components/CertificatesDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
+import { RemotionScrollBar } from './components/KineticText.jsx';
 import { SHOWCASES } from './data/portfolioData.js';
 
 const getViewFromHash = () => {
@@ -126,6 +127,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <RemotionScrollBar />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem, REMOTION_EASE } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -101,34 +101,31 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
             </button>
           </div>
 
-          <motion.h1
-            key={`cs-title-${suite.id}-${lang}`}
-            className="cs-mega-title"
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
-          >
+          <h1 className="cs-mega-title">
             {suite.titleLines[lang].map((line, i) => (
-              <span key={i} className="kw-mask">
-                <motion.span
-                  className="kw-word"
-                  variants={{
-                    hidden: { y: '108%', opacity: 0 },
-                    visible: { y: '0%', opacity: 1, transition: { duration: 0.54, ease: REMOTION_EASE } }
-                  }}
-                >
-                  {line}
-                </motion.span>
-              </span>
+              <KineticChars
+                key={`cs-line-${suite.id}-${lang}-${i}`}
+                as="span"
+                immediate
+                delay={0.04 + i * 0.16}
+                stagger={0.028}
+                text={line}
+                triggerKey={`cs-t-${suite.id}-${lang}-${i}`}
+              />
             ))}
-          </motion.h1>
+          </h1>
 
           <div className="cs-rule" />
 
-          <p className="cs-tagline">
-            {suite.tagline[lang].prefix}{' '}
-            <em className="serif-italic">{suite.tagline[lang].italic}</em>
-          </p>
+          <KineticWordStream
+            as="p"
+            immediate
+            delay={0.22}
+            stagger={0.024}
+            className="cs-tagline"
+            triggerKey={`cs-tag-${suite.id}-${lang}`}
+            text={`${suite.tagline[lang].prefix} ${suite.tagline[lang].italic}`}
+          />
 
           <dl className="cs-meta-table">
             <div className="cs-meta-row">
@@ -186,11 +183,13 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
           <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
             {lang === 'id' ? '( CERITA PROYEK )' : '( THE STORY )'}
           </KineticSequenceItem>
-          <KineticWords
+          <KineticChars
             as="h2"
             className="cs-story-h2"
             text={lang === 'id' ? 'Bagaimana ini' : 'How it came'}
             italicText={lang === 'id' ? 'dikerjakan.' : 'together.'}
+            stagger={0.024}
+            triggerKey={`cs-story-h2-${suite.id}-${lang}`}
           />
 
           <div className="cs-chapters">
@@ -200,14 +199,21 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 key={chapter.num}
                 index={cIdx}
                 baseDelay={0.05}
-                stagger={0.07}
+                stagger={0.08}
                 className="cs-chapter-row"
               >
                 <div className="cs-chapter-head">
                   <span className="cs-chapter-num">{chapter.num}</span>
                   <span className="cs-chapter-label">{chapter.label}</span>
                 </div>
-                <p className="cs-chapter-text">{chapter.text}</p>
+                <KineticWordStream
+                  as="p"
+                  className="cs-chapter-text"
+                  text={chapter.text}
+                  delay={0.08 + cIdx * 0.05}
+                  stagger={0.022}
+                  triggerKey={`cs-ch-${suite.id}-${chapter.num}-${lang}`}
+                />
               </KineticSequenceItem>
             ))}
           </div>

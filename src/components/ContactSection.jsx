@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 export default function ContactSection({ lang }) {
   const [name, setName] = useState('');
@@ -72,17 +72,26 @@ export default function ContactSection({ lang }) {
               <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id' ? '( mulai proyek bersama )' : '( let’s work together )'}
               </KineticSequenceItem>
-              <KineticWords
+              <KineticChars
                 as="h2"
                 className="editorial-h2"
                 text={lang === 'id' ? 'Punya brief event atau' : 'Got an event brief or'}
                 italicText={lang === 'id' ? 'produk digital?' : 'digital product?'}
+                stagger={0.022}
+                triggerKey={`contact-h2-${lang}`}
               />
-              <KineticSequenceItem as="p" index={1} baseDelay={0.08} className="editorial-body">
-                {lang === 'id'
-                  ? 'Tersedia untuk layout 3D event, logistik produksi multi-kota, web HTML/React responsif, atau kolaborasi aplikasi utilitas.'
-                  : 'Available for 3D event spatial planning, multi-city production logistics, responsive web builds, or utility product collaborations.'}
-              </KineticSequenceItem>
+              <KineticWordStream
+                as="p"
+                delay={0.14}
+                stagger={0.024}
+                className="editorial-body"
+                triggerKey={`contact-body-${lang}`}
+                text={
+                  lang === 'id'
+                    ? 'Tersedia untuk layout 3D event, logistik produksi multi-kota, web HTML/React responsif, atau kolaborasi aplikasi utilitas.'
+                    : 'Available for 3D event spatial planning, multi-city production logistics, responsive web builds, or utility product collaborations.'
+                }
+              />
 
               <KineticSequenceItem index={2} baseDelay={0.12} className="contact-meta-list">
                 <div className="contact-meta-item">
@@ -177,7 +186,7 @@ export default function ContactSection({ lang }) {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <KineticWords as="div" className="footer-wordmark" text="hekaall" />
+          <KineticChars as="div" className="footer-wordmark" text="hekaall" stagger={0.055} triggerKey="footer-wm" />
           <div className="footer-bottom">
             <span>© 2026 M. Haeqal Haesyi · hekaall.my.id · Mojokerto, ID</span>
             <a href="#top" className="footer-top-btn">

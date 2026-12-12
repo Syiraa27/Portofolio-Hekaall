@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CERTIFICATES } from '../data/portfolioData.js';
-import { KineticWords, KineticSequenceItem } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv }) {
   return (
@@ -11,17 +11,26 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
           <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
             {lang === 'id' ? '( sertifikat & kredensial )' : '( certificates & credentials )'}
           </KineticSequenceItem>
-          <KineticWords
+          <KineticChars
             as="h2"
             className="editorial-h2"
             text={lang === 'id' ? 'Sertifikat &' : 'Verified'}
             italicText={lang === 'id' ? 'kredensial.' : 'credentials.'}
+            stagger={0.028}
+            triggerKey={`cert-h2-${lang}`}
           />
-          <KineticSequenceItem as="p" index={1} baseDelay={0.08} className="editorial-body">
-            {lang === 'id'
-              ? 'Arsip piagam Praktik Profesi Mahasiswa di BNN Kab. Trenggalek, sertifikat workshop & KKN Nilai A, SK Kepengurusan HMJ BKI (Bidang Infokom), serta akreditasi BAN-PT prodi.'
-              : 'Verified archive covering Student Professional Practice at BNN Trenggalek, Microexpression workshop, Grade A KKN service, HMJ BKI Infokom decree, and BAN-PT program accreditation.'}
-          </KineticSequenceItem>
+          <KineticWordStream
+            as="p"
+            delay={0.14}
+            stagger={0.024}
+            className="editorial-body"
+            triggerKey={`cert-body-${lang}`}
+            text={
+              lang === 'id'
+                ? 'Arsip piagam Praktik Profesi Mahasiswa di BNN Kab. Trenggalek, sertifikat workshop & KKN Nilai A, SK Kepengurusan HMJ BKI (Bidang Infokom), serta akreditasi BAN-PT prodi.'
+                : 'Verified archive covering Student Professional Practice at BNN Trenggalek, Microexpression workshop, Grade A KKN service, HMJ BKI Infokom decree, and BAN-PT program accreditation.'
+            }
+          />
 
           <KineticSequenceItem index={2} baseDelay={0.1} className="receipts-tags">
             <span className="sticker-tag is-lime">BNN Kab. Trenggalek</span>
@@ -64,7 +73,7 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
 
           <ul className="receipt-list cert-interactive-list">
             {CERTIFICATES.map((cert, idx) => (
-              <KineticSequenceItem as="li" key={cert.id} index={idx} baseDelay={0.05} stagger={0.06} y={14}>
+              <KineticSequenceItem as="li" key={cert.id} index={idx} baseDelay={0.06} stagger={0.085} y={16}>
                 <button
                   type="button"
                   className="cert-row-btn"
