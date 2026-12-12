@@ -1,7 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import {
+  KineticChars,
+  KineticWordStream,
+  KineticRule,
+  KineticMediaReveal,
+  KineticSequenceItem,
+  REMOTION_EASE,
+  VIEWPORT_TRIGGER
+} from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -85,21 +93,21 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
   return (
     <motion.div
       className="case-study-page"
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.16 }}
     >
       {/* BAND 1: Warm Editorial Cream Case Study Header & Metadata Table */}
       <section className="cs-hero-band">
         <div className="wrap cs-narrow">
-          <div className="cs-top-row">
+          <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cs-top-${suite.id}`} className="cs-top-row">
             <span className="cs-case-code">( CASE STUDY {suite.caseNumber} )</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
               <span>{lang === 'id' ? 'SEMUA KARYA' : 'ALL WORK'}</span>
             </button>
-          </div>
+          </KineticSequenceItem>
 
           <h1 className="cs-mega-title">
             {suite.titleLines[lang].map((line, i) => (
@@ -107,48 +115,53 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 key={`cs-line-${suite.id}-${lang}-${i}`}
                 as="span"
                 immediate
-                delay={0.04 + i * 0.16}
-                stagger={0.028}
+                delay={0.08 + i * 0.22}
+                stagger={0.042}
                 text={line}
                 triggerKey={`cs-t-${suite.id}-${lang}-${i}`}
               />
             ))}
           </h1>
 
-          <div className="cs-rule" />
+          <KineticRule immediate delay={0.34} triggerKey={`cs-rule-${suite.id}`} />
 
           <KineticWordStream
             as="p"
             immediate
-            delay={0.22}
-            stagger={0.024}
+            delay={0.4}
+            stagger={0.036}
             className="cs-tagline"
             triggerKey={`cs-tag-${suite.id}-${lang}`}
-            text={`${suite.tagline[lang].prefix} ${suite.tagline[lang].italic}`}
+            text={suite.tagline[lang].prefix}
+            italicText={suite.tagline[lang].italic}
           />
 
           <dl className="cs-meta-table">
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'KLIEN' : 'CLIENT'}</dt>
-              <dd>{suite.meta.client}</dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'PERAN' : 'ROLE'}</dt>
-              <dd>{suite.meta.role[lang]}</dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'CAKUPAN' : 'DELIVERABLES'}</dt>
-              <dd>{suite.meta.deliverables[lang]}</dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'TAHUN' : 'YEAR'}</dt>
-              <dd>{suite.meta.year}</dd>
-            </div>
+            {[
+              { dt: lang === 'id' ? 'KLIEN' : 'CLIENT', dd: suite.meta.client },
+              { dt: lang === 'id' ? 'PERAN' : 'ROLE', dd: suite.meta.role[lang] },
+              { dt: lang === 'id' ? 'CAKUPAN' : 'DELIVERABLES', dd: suite.meta.deliverables[lang] },
+              { dt: lang === 'id' ? 'TAHUN' : 'YEAR', dd: suite.meta.year }
+            ].map((row, rIdx) => (
+              <KineticSequenceItem
+                key={`${suite.id}-meta-${rIdx}`}
+                immediate
+                index={rIdx}
+                baseDelay={0.54}
+                stagger={0.085}
+                y={14}
+                triggerKey={`cs-meta-${suite.id}-${lang}-${rIdx}`}
+                className="cs-meta-row"
+              >
+                <dt>{row.dt}</dt>
+                <dd>{row.dd}</dd>
+              </KineticSequenceItem>
+            ))}
           </dl>
 
           {/* Framed Flagship Visual */}
           {isReels && currentReel ? (
-            <div className="cs-hero-frame cs-video-frame">
+            <KineticMediaReveal delay={0.14} triggerKey={`cs-vid-${suite.id}`} className="cs-hero-frame cs-video-frame">
               <video
                 key={currentReel.src}
                 src={currentReel.src}
@@ -160,19 +173,29 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 preload="metadata"
                 aria-label={currentReel.alt}
               />
-            </div>
+            </KineticMediaReveal>
           ) : (
-            <button
+            <KineticMediaReveal
+              as="button"
               type="button"
+              delay={0.14}
+              triggerKey={`cs-hero-${suite.id}`}
               className={`cs-hero-frame${suite.portrait ? ' is-portrait-hero' : ''}`}
               onClick={() => openImageAt(suite.defaultIndex)}
               aria-label="Open flagship visual fullscreen"
             >
-              <img src={heroItem.src} alt={heroItem.alt} />
+              <motion.img
+                src={heroItem.src}
+                alt={heroItem.alt}
+                initial={{ scale: 1.08 }}
+                whileInView={{ scale: 1 }}
+                viewport={VIEWPORT_TRIGGER}
+                transition={{ duration: 0.72, ease: REMOTION_EASE }}
+              />
               <span className="cs-zoom-tag">
                 {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
               </span>
-            </button>
+            </KineticMediaReveal>
           )}
         </div>
       </section>
@@ -225,32 +248,27 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
         <div className="wrap">
           <div className="cs-gallery-head">
             <div>
-              <span className="mono-label">
+              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id'
                   ? `( GALERI LENGKAP · ${suite.items.length} ASET )`
                   : `( COMPLETE ARCHIVE · ${suite.items.length} ASSETS )`}
-              </span>
-              <h2 className="editorial-h2">
-                {isReels ? (
-                  lang === 'id' ? (
-                    <>
-                      Semua <em className="serif-italic">reel lapangan.</em>
-                    </>
-                  ) : (
-                    <>
-                      All <em className="serif-italic">field reels.</em>
-                    </>
-                  )
-                ) : lang === 'id' ? (
-                  <>
-                    Inspeksi <em className="serif-italic">setiap detail.</em>
-                  </>
-                ) : (
-                  <>
-                    Inspect <em className="serif-italic">every frame.</em>
-                  </>
-                )}
-              </h2>
+              </KineticSequenceItem>
+              <KineticChars
+                as="h2"
+                className="editorial-h2"
+                text={isReels ? (lang === 'id' ? 'Semua' : 'All') : lang === 'id' ? 'Inspeksi' : 'Inspect'}
+                italicText={
+                  isReels
+                    ? lang === 'id'
+                      ? 'reel lapangan.'
+                      : 'field reels.'
+                    : lang === 'id'
+                      ? 'setiap detail.'
+                      : 'every frame.'
+                }
+                stagger={0.03}
+                triggerKey={`cs-gal-h2-${suite.id}-${lang}`}
+              />
             </div>
             {!isReels && (
               <span className="mono-label">
@@ -307,21 +325,31 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
               {imageItems.length > 0 && (
                 <div className="cs-still-grid">
-                  {imageItems.map((still) => (
-                    <button
+                  {imageItems.map((still, sIdx) => (
+                    <KineticMediaReveal
+                      as="button"
                       key={still.src}
                       type="button"
+                      index={sIdx}
                       className="cs-gallery-card"
                       onClick={() => openImageAt(still.origIdx)}
                     >
                       <div className="cs-gallery-img-wrap">
-                        <img src={still.src} alt={still.alt} loading="lazy" />
+                        <motion.img
+                          src={still.src}
+                          alt={still.alt}
+                          loading="lazy"
+                          initial={{ scale: 1.07 }}
+                          whileInView={{ scale: 1 }}
+                          viewport={VIEWPORT_TRIGGER}
+                          transition={{ duration: 0.65, ease: REMOTION_EASE }}
+                        />
                       </div>
                       <div className="cs-gallery-cap">
                         <strong>{still.label}</strong>
                         <span>Fullscreen ↗</span>
                       </div>
-                    </button>
+                    </KineticMediaReveal>
                   ))}
                 </div>
               )}
@@ -329,20 +357,31 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
           ) : (
             <div className={`cs-gallery-grid${suite.portrait ? ' is-portrait-grid' : ''}`}>
               {suite.items.map((entry, idx) => (
-                <button
+                <KineticMediaReveal
+                  as="button"
                   key={entry.src}
                   type="button"
+                  index={idx}
+                  stagger={0.07}
                   className={`cs-gallery-card${suite.portrait ? ' is-phone-card' : ''}`}
                   onClick={() => openImageAt(idx)}
                 >
                   <div className="cs-gallery-img-wrap">
-                    <img src={entry.src} alt={entry.alt} loading="lazy" />
+                    <motion.img
+                      src={entry.src}
+                      alt={entry.alt}
+                      loading="lazy"
+                      initial={{ scale: 1.07 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={VIEWPORT_TRIGGER}
+                      transition={{ duration: 0.65, ease: REMOTION_EASE }}
+                    />
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{entry.label}</strong>
                     <span>{String(idx + 1).padStart(2, '0')} / {String(suite.items.length).padStart(2, '0')} ↗</span>
                   </div>
-                </button>
+                </KineticMediaReveal>
               ))}
             </div>
           )}

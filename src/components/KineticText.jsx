@@ -4,49 +4,53 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 export const REMOTION_EASE = [0.16, 1, 0.3, 1];
 export const REMOTION_SPRING = {
   type: 'spring',
-  stiffness: 240,
-  damping: 20,
-  mass: 0.55
+  stiffness: 220,
+  damping: 17,
+  mass: 0.58
 };
 
-const VIEWPORT_TRIGGER = {
+export const VIEWPORT_TRIGGER = {
   once: true,
-  amount: 0.2,
-  margin: '0px 0px -10% 0px'
+  amount: 0.16,
+  margin: '0px 0px -8% 0px'
 };
 
 const charVariants = {
   hidden: {
-    y: '115%',
+    y: '125%',
     opacity: 0,
-    scale: 0.86
+    scale: 0.82,
+    rotate: 3.5
   },
   visible: {
     y: '0%',
     opacity: 1,
     scale: 1,
+    rotate: 0,
     transition: {
       type: 'spring',
-      stiffness: 250,
-      damping: 20,
-      mass: 0.52
+      stiffness: 215,
+      damping: 17,
+      mass: 0.58
     }
   }
 };
 
 const streamWordVariants = {
   hidden: {
-    y: 13,
+    y: 16,
     opacity: 0,
-    scale: 0.95
+    scale: 0.94
   },
   visible: {
     y: 0,
     opacity: 1,
     scale: 1,
     transition: {
-      duration: 0.36,
-      ease: REMOTION_EASE
+      type: 'spring',
+      stiffness: 240,
+      damping: 22,
+      mass: 0.52
     }
   }
 };
@@ -80,8 +84,8 @@ export function KineticChars({
   className = '',
   italicClassName = 'serif-italic',
   immediate = false,
-  delay = 0.04,
-  stagger = 0.026,
+  delay = 0.06,
+  stagger = 0.036,
   triggerKey = ''
 }) {
   const Tag = motion[as] || motion.h2;
@@ -121,19 +125,23 @@ export function KineticChars({
 }
 
 /**
- * Remotion-style word-by-word kinetic text stream for descriptions, chapters, and timeline copy.
+ * Remotion-style word-by-word kinetic text stream for descriptions, taglines, chapters, and timeline copy.
+ * Supports optional italicText suffix rendered in Instrument Serif.
  */
 export function KineticWordStream({
   as = 'p',
   text = '',
+  italicText = '',
+  italicClassName = 'serif-italic',
   className = '',
   immediate = false,
-  delay = 0.08,
-  stagger = 0.028,
+  delay = 0.1,
+  stagger = 0.032,
   triggerKey = ''
 }) {
   const Tag = motion[as] || motion.p;
   const words = text ? text.trim().split(/\s+/) : [];
+  const italicWords = italicText ? italicText.trim().split(/\s+/) : [];
 
   const containerVariants = {
     hidden: {},
@@ -151,19 +159,107 @@ export function KineticWordStream({
 
   return (
     <Tag
-      key={`${triggerKey}|${text.slice(0, 24)}`}
+      key={`${triggerKey}|${text.slice(0, 24)}|${italicText}`}
       className={className}
       variants={containerVariants}
       {...animProps}
     >
       {words.map((word, idx) => (
-        <React.Fragment key={idx}>
+        <React.Fragment key={`w-${idx}`}>
           <motion.span className="ks-word" variants={streamWordVariants}>
             {word}
           </motion.span>
-          {idx < words.length - 1 ? ' ' : ''}
+          {idx < words.length - 1 || italicWords.length > 0 ? ' ' : ''}
         </React.Fragment>
       ))}
+      {italicWords.length > 0 && (
+        <em className={italicClassName}>
+          {italicWords.map((word, idx) => (
+            <React.Fragment key={`iw-${idx}`}>
+              <motion.span className="ks-word" variants={streamWordVariants}>
+                {word}
+              </motion.span>
+              {idx < italicWords.length - 1 ? ' ' : ''}
+            </React.Fragment>
+          ))}
+        </em>
+      )}
+    </Tag>
+  );
+}
+
+/**
+ * Remotion-style sweeping editorial divider rule (draws left-to-right).
+ */
+export function KineticRule({
+  className = 'cs-rule',
+  immediate = false,
+  delay = 0.28,
+  triggerKey = ''
+}) {
+  const animProps = immediate
+    ? { initial: { scaleX: 0, opacity: 0.4 }, animate: { scaleX: 1, opacity: 1 } }
+    : {
+        initial: { scaleX: 0, opacity: 0.4 },
+        whileInView: { scaleX: 1, opacity: 1 },
+        viewport: VIEWPORT_TRIGGER
+      };
+
+  return (
+    <motion.div
+      key={`rule-${triggerKey}`}
+      className={className}
+      style={{ transformOrigin: '0% 50%' }}
+      {...animProps}
+      transition={{ duration: 0.62, delay, ease: REMOTION_EASE }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/**
+ * Remotion-style cinematic media & card reveal (curtain rise + smooth scale settle).
+ */
+export function KineticMediaReveal({
+  as = 'div',
+  index = 0,
+  delay = 0,
+  stagger = 0.08,
+  immediate = false,
+  className = '',
+  triggerKey = '',
+  children,
+  ...rest
+}) {
+  const Tag = motion[as] || motion.div;
+  const computedDelay = delay + (index % 3) * stagger;
+
+  const animProps = immediate
+    ? {
+        initial: { opacity: 0, y: 28, scale: 0.94 },
+        animate: { opacity: 1, y: 0, scale: 1 }
+      }
+    : {
+        initial: { opacity: 0, y: 30, scale: 0.94 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        viewport: VIEWPORT_TRIGGER
+      };
+
+  return (
+    <Tag
+      key={triggerKey ? `media-${triggerKey}` : undefined}
+      className={className}
+      {...animProps}
+      transition={{
+        type: 'spring',
+        stiffness: 170,
+        damping: 22,
+        mass: 0.65,
+        delay: computedDelay
+      }}
+      {...rest}
+    >
+      {children}
     </Tag>
   );
 }
@@ -174,11 +270,12 @@ export function KineticWordStream({
 export function KineticSequenceItem({
   as = 'div',
   index = 0,
-  baseDelay = 0.04,
-  stagger = 0.07,
-  y = 20,
+  baseDelay = 0.06,
+  stagger = 0.08,
+  y = 22,
   immediate = false,
   className = '',
+  triggerKey = '',
   children,
   ...rest
 }) {
@@ -198,9 +295,10 @@ export function KineticSequenceItem({
 
   return (
     <Tag
+      key={triggerKey ? `seq-${triggerKey}` : undefined}
       className={className}
       {...animProps}
-      transition={{ duration: 0.48, delay, ease: REMOTION_EASE }}
+      transition={{ duration: 0.5, delay, ease: REMOTION_EASE }}
       {...rest}
     >
       {children}

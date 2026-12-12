@@ -1,7 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CERTIFICATES, SHOWCASES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import {
+  KineticChars,
+  KineticWordStream,
+  KineticRule,
+  KineticMediaReveal,
+  KineticSequenceItem,
+  REMOTION_EASE,
+  VIEWPORT_TRIGGER
+} from './KineticText.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -110,21 +118,21 @@ export default function CertificatesDetailView({
   return (
     <motion.div
       className="case-study-page"
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.16 }}
     >
       {/* BAND 1: Warm Editorial Cream Header & Interactive Featured Certificate Stage */}
       <section className="cs-hero-band">
         <div className="wrap cs-narrow">
-          <div className="cs-top-row">
+          <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cert-top-${lang}`} className="cs-top-row">
             <span className="cs-case-code">( CERTIFICATES · 05 DOCS )</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
               <span>{lang === 'id' ? 'KEMBALI' : 'BACK TO HOME'}</span>
             </button>
-          </div>
+          </KineticSequenceItem>
 
           <h1 className="cs-mega-title">
             {[lang === 'id' ? 'Sertifikat &' : 'Certificates &', lang === 'id' ? 'Kredensial' : 'Credentials'].map(
@@ -133,8 +141,8 @@ export default function CertificatesDetailView({
                   key={`cert-line-${lang}-${i}`}
                   as="span"
                   immediate
-                  delay={0.04 + i * 0.16}
-                  stagger={0.028}
+                  delay={0.08 + i * 0.22}
+                  stagger={0.042}
                   text={line}
                   triggerKey={`cert-t-${lang}-${i}`}
                 />
@@ -142,47 +150,57 @@ export default function CertificatesDetailView({
             )}
           </h1>
 
-          <div className="cs-rule" />
+          <KineticRule immediate delay={0.34} triggerKey={`cert-rule-${lang}`} />
 
           <KineticWordStream
             as="p"
             immediate
-            delay={0.22}
-            stagger={0.024}
+            delay={0.4}
+            stagger={0.036}
             className="cs-tagline"
             triggerKey={`cert-tag-${lang}`}
             text={
               lang === 'id'
-                ? 'Piagam lapangan, organisasi kampus, workshop, dan akreditasi akademik yang siap diverifikasi.'
-                : 'Field awards, campus leadership decrees, training, and academic credentials ready to verify.'
+                ? 'Piagam lapangan, organisasi kampus, workshop, dan akreditasi akademik yang siap'
+                : 'Field awards, campus leadership decrees, training, and academic credentials ready to'
             }
+            italicText={lang === 'id' ? 'diverifikasi.' : 'verify.'}
           />
 
           <dl className="cs-meta-table">
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'PENERIMA' : 'RECIPIENT'}</dt>
-              <dd>M. Haeqal Haesyi</dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'LEMBAGA' : 'ISSUERS'}</dt>
-              <dd>BNN Kab. Trenggalek · UIN SATU Tulungagung · BAN-PT</dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'DOKUMEN' : 'DOCUMENTS'}</dt>
-              <dd>
-                {lang === 'id'
-                  ? 'Piagam PPM, Workshop, KKN (Nilai A), SK Infokom (PDF 5 Hal.), Akreditasi'
-                  : 'PPM Award, Workshop, KKN (Grade A), Infokom Decree (5-Page PDF), Accreditation'}
-              </dd>
-            </div>
-            <div className="cs-meta-row">
-              <dt>{lang === 'id' ? 'TAHUN' : 'PERIOD'}</dt>
-              <dd>2021 – 2024</dd>
-            </div>
+            {[
+              { dt: lang === 'id' ? 'PENERIMA' : 'RECIPIENT', dd: 'M. Haeqal Haesyi' },
+              {
+                dt: lang === 'id' ? 'LEMBAGA' : 'ISSUERS',
+                dd: 'BNN Kab. Trenggalek · UIN SATU Tulungagung · BAN-PT'
+              },
+              {
+                dt: lang === 'id' ? 'DOKUMEN' : 'DOCUMENTS',
+                dd:
+                  lang === 'id'
+                    ? 'Piagam PPM, Workshop, KKN (Nilai A), SK Infokom (PDF 5 Hal.), Akreditasi'
+                    : 'PPM Award, Workshop, KKN (Grade A), Infokom Decree (5-Page PDF), Accreditation'
+              },
+              { dt: lang === 'id' ? 'TAHUN' : 'PERIOD', dd: '2021 – 2024' }
+            ].map((row, rIdx) => (
+              <KineticSequenceItem
+                key={`cert-meta-${rIdx}`}
+                immediate
+                index={rIdx}
+                baseDelay={0.54}
+                stagger={0.085}
+                y={14}
+                triggerKey={`cert-meta-${lang}-${rIdx}`}
+                className="cs-meta-row"
+              >
+                <dt>{row.dt}</dt>
+                <dd>{row.dd}</dd>
+              </KineticSequenceItem>
+            ))}
           </dl>
 
           {/* Selector Pills for Featured Certificate */}
-          <div className="cs-reel-pills cert-tab-pills" role="tablist" aria-label="Select certificate">
+          <KineticSequenceItem index={0} baseDelay={0.08} className="cs-reel-pills cert-tab-pills" role="tablist" aria-label="Select certificate">
             {CERTIFICATES.map((cert, idx) => (
               <button
                 key={cert.id}
@@ -196,21 +214,34 @@ export default function CertificatesDetailView({
                 <span>{cert.shortLabel[lang]}</span>
               </button>
             ))}
-          </div>
+          </KineticSequenceItem>
 
-          {/* Featured Certificate Preview Frame */}
+          {/* Featured Certificate Preview Frame — animates cleanly on every tab switch */}
           <div className="cert-featured-stage">
-            <button
-              type="button"
-              className={`cs-hero-frame cert-hero-frame${activeCert.portrait ? ' is-portrait-cert' : ''}`}
-              onClick={() => openLightboxAt(selectedIdx)}
-              aria-label={`${lang === 'id' ? 'Buka zoom fullscreen' : 'Open fullscreen zoom'}: ${activeCert.title[lang]}`}
-            >
-              <img src={activeCert.src} alt={activeCert.alt} />
-              <span className="cs-zoom-tag">
-                {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
-              </span>
-            </button>
+            <AnimatePresence mode="wait">
+              <motion.button
+                key={`cert-stage-${activeCert.id}`}
+                type="button"
+                className={`cs-hero-frame cert-hero-frame${activeCert.portrait ? ' is-portrait-cert' : ''}`}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 210, damping: 22 }}
+                onClick={() => openLightboxAt(selectedIdx)}
+                aria-label={`${lang === 'id' ? 'Buka zoom fullscreen' : 'Open fullscreen zoom'}: ${activeCert.title[lang]}`}
+              >
+                <motion.img
+                  src={activeCert.src}
+                  alt={activeCert.alt}
+                  initial={{ scale: 1.07 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.62, ease: REMOTION_EASE }}
+                />
+                <span className="cs-zoom-tag">
+                  {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
+                </span>
+              </motion.button>
+            </AnimatePresence>
 
             <div className="cert-featured-meta">
               <div className="cert-featured-copy">
@@ -220,16 +251,16 @@ export default function CertificatesDetailView({
                 <KineticChars
                   as="strong"
                   immediate
-                  delay={0.02}
-                  stagger={0.018}
+                  delay={0.04}
+                  stagger={0.026}
                   text={activeCert.title[lang]}
                   triggerKey={`fc-t-${activeCert.id}-${lang}`}
                 />
                 <KineticWordStream
                   as="p"
                   immediate
-                  delay={0.1}
-                  stagger={0.022}
+                  delay={0.14}
+                  stagger={0.028}
                   text={activeCert.desc[lang]}
                   triggerKey={`fc-d-${activeCert.id}-${lang}`}
                 />
@@ -306,22 +337,19 @@ export default function CertificatesDetailView({
         <div className="wrap">
           <div className="cs-gallery-head">
             <div>
-              <span className="mono-label">
+              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
                 {lang === 'id'
                   ? `( GALERI SERTIFIKAT · ${CERTIFICATES.length} DOKUMEN )`
                   : `( COMPLETE ARCHIVE · ${CERTIFICATES.length} DOCUMENTS )`}
-              </span>
-              <h2 className="editorial-h2">
-                {lang === 'id' ? (
-                  <>
-                    Semua <em className="serif-italic">sertifikat.</em>
-                  </>
-                ) : (
-                  <>
-                    All <em className="serif-italic">certificates.</em>
-                  </>
-                )}
-              </h2>
+              </KineticSequenceItem>
+              <KineticChars
+                as="h2"
+                className="editorial-h2"
+                text={lang === 'id' ? 'Semua' : 'All'}
+                italicText={lang === 'id' ? 'sertifikat.' : 'certificates.'}
+                stagger={0.032}
+                triggerKey={`cert-gal-h2-${lang}`}
+              />
             </div>
             <span className="mono-label">
               {lang === 'id'
@@ -332,7 +360,13 @@ export default function CertificatesDetailView({
 
           <div className="cs-gallery-grid cert-gallery-grid">
             {CERTIFICATES.map((cert, idx) => (
-              <article key={cert.id} className="cs-gallery-card cert-gallery-card">
+              <KineticMediaReveal
+                as="article"
+                key={cert.id}
+                index={idx}
+                stagger={0.08}
+                className="cs-gallery-card cert-gallery-card"
+              >
                 <button
                   type="button"
                   className="cert-card-trigger"
@@ -340,7 +374,15 @@ export default function CertificatesDetailView({
                   aria-label={`${lang === 'id' ? 'Perbesar' : 'Inspect'} ${cert.title[lang]}`}
                 >
                   <div className={`cs-gallery-img-wrap cert-img-wrap${cert.portrait ? ' is-portrait-doc' : ''}`}>
-                    <img src={cert.src} alt={cert.alt} loading="lazy" />
+                    <motion.img
+                      src={cert.src}
+                      alt={cert.alt}
+                      loading="lazy"
+                      initial={{ scale: 1.07 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={VIEWPORT_TRIGGER}
+                      transition={{ duration: 0.65, ease: REMOTION_EASE }}
+                    />
                   </div>
                   <div className="cs-gallery-cap">
                     <strong>{cert.title[lang]}</strong>
@@ -364,7 +406,7 @@ export default function CertificatesDetailView({
                     </a>
                   </div>
                 )}
-              </article>
+              </KineticMediaReveal>
             ))}
           </div>
 
