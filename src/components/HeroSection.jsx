@@ -1,8 +1,28 @@
 import React from 'react';
 import BackstagePass from './BackstagePass.jsx';
-import { KineticChars, KineticWordStream, KineticSequenceItem, KineticCounter } from './KineticText.jsx';
+import {
+  KineticChars,
+  KineticWordStream,
+  KineticSequenceItem,
+  KineticCounter,
+  KineticTypewriter
+} from './KineticText.jsx';
 
 export default function HeroSection({ lang, onOpenCv }) {
+  const typewriterPhrases =
+    lang === 'id'
+      ? [
+          'Desainer 3D & Tata Ruang Event',
+          'Produk Digital & Agentic Coding',
+          'PIC Logistik & Support FOH',
+          'Berbasis di Mojokerto, Indonesia'
+        ]
+      : [
+          '3D Spatial & Event Layout Designer',
+          'Digital Products & Agentic Coding',
+          'Logistics PIC & FOH Event Support',
+          'Based in Mojokerto, Indonesia'
+        ];
   const metrics = [
     { target: 10, suffix: '+', pad: 0, label: lang === 'id' ? 'Kota Roadshow' : 'Roadshow Cities' },
     { target: 57, suffix: '+', pad: 0, label: lang === 'id' ? 'Modul App' : 'App Modules' },
@@ -18,18 +38,9 @@ export default function HeroSection({ lang, onOpenCv }) {
     <section id="top" className="hero-cover">
       <div className="wrap hero-grid-wrap">
         <div className="hero-meta-strip">
-          <KineticWordStream
-            as="span"
-            immediate
-            delay={0.02}
-            stagger={0.03}
-            className="mono-label"
-            triggerKey={`meta-${lang}`}
-            text={
-              lang === 'id'
-                ? 'Desainer 3D & Produk Digital, Agentic Coding · Mojokerto, ID'
-                : '3D Spatial & Digital Product, Agentic Coding · Mojokerto, ID'
-            }
+          <KineticTypewriter
+            phrases={typewriterPhrases}
+            className="mono-label hero-typewriter"
           />
         </div>
 

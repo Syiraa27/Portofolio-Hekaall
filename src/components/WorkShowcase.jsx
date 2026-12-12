@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem, ParallaxImg } from './KineticText.jsx';
 
@@ -10,6 +10,62 @@ const SUITE_META = [
   { id: 'explicator', sticker: 'Team Web', stickerTone: 'lime', year: '2025 – 2026', tilt: 1.2 },
   { id: 'reels', sticker: 'Live Reels', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
 ];
+
+function TiltWorkCard({ children, className, onClick, index, stagger, immediate }) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const springRx = useSpring(rx, { stiffness: 260, damping: 24, mass: 0.55 });
+  const springRy = useSpring(ry, { stiffness: 260, damping: 24, mass: 0.55 });
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
+
+  const updateTilt = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    rx.set((0.5 - py) * 5.2);
+    ry.set((px - 0.5) * 6.2);
+    setGlare({ x: px * 100, y: py * 100, active: true });
+  };
+
+  const resetTilt = () => {
+    rx.set(0);
+    ry.set(0);
+    setGlare((prev) => ({ ...prev, active: false }));
+  };
+
+  return (
+    <KineticMediaReveal
+      as="div"
+      index={index}
+      stagger={stagger}
+      immediate={immediate}
+      className="tilt-card-perspective"
+    >
+      <motion.article
+        className={className}
+        style={{ rotateX: springRx, rotateY: springRy, transformStyle: 'preserve-3d' }}
+        whileTap={{ scale: 0.985 }}
+        onPointerMove={updateTilt}
+        onPointerDown={updateTilt}
+        onPointerLeave={resetTilt}
+        onPointerUp={resetTilt}
+        onPointerCancel={resetTilt}
+        onClick={onClick}
+      >
+        <span
+          className="tilt-card-glare"
+          aria-hidden="true"
+          style={{
+            opacity: glare.active ? 1 : 0,
+            background: `radial-gradient(circle 280px at ${glare.x}% ${glare.y}%, rgba(255, 253, 249, 0.22), rgba(216, 231, 188, 0.08) 42%, transparent 72%)`
+          }}
+        />
+        {children}
+      </motion.article>
+    </KineticMediaReveal>
+  );
+}
 
 export default function WorkShowcase({ lang, onOpenProject }) {
   const [filter, setFilter] = useState('all');
@@ -100,8 +156,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
             const isReels = meta.id === 'reels';
 
             return (
-              <KineticMediaReveal
-                as="article"
+              <TiltWorkCard
                 key={`${meta.id}-${filter}`}
                 index={idx}
                 stagger={0.09}
@@ -166,7 +221,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>
-              </KineticMediaReveal>
+              </TiltWorkCard>
             );
           })}
         </motion.div>

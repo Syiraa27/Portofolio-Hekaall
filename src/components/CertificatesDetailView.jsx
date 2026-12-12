@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CERTIFICATES, SHOWCASES } from '../data/portfolioData.js';
 import {
@@ -10,6 +10,7 @@ import {
   SmoothImg,
   REMOTION_EASE
 } from './KineticText.jsx';
+import EditorialLightbox from './EditorialLightbox.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
@@ -21,11 +22,7 @@ export default function CertificatesDetailView({
 }) {
   const safeInit = initialIndex >= 0 && initialIndex < CERTIFICATES.length ? initialIndex : 0;
   const [selectedIdx, setSelectedIdx] = useState(safeInit);
-  const [lightboxIdx, setLightboxIdx] = useState(null);
-  const [zoomed, setZoomed] = useState(false);
-
-  const canvasRef = useRef(null);
-  const lbTouchRef = useRef({ x: 0, y: 0 });
+  const [lbState, setLbState] = useState({ idx: null, dir: 0 });
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -33,53 +30,56 @@ export default function CertificatesDetailView({
 
   useEffect(() => {
     setSelectedIdx(safeInit);
-    setLightboxIdx(null);
-    setZoomed(false);
+    setLbState({ idx: null, dir: 0 });
   }, [safeInit]);
 
   useEffect(() => {
-    if (zoomed && canvasRef.current) {
-      requestAnimationFrame(() => {
-        const el = canvasRef.current;
-        if (!el) return;
-        el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
-        el.scrollTop = Math.max(0, (el.scrollHeight - el.clientHeight) / 4);
-      });
-    }
-  }, [zoomed]);
-
-  const stepLightbox = (dir) => {
-    if (lightboxIdx === null) return;
-    setLightboxIdx((prev) => (prev + dir + CERTIFICATES.length) % CERTIFICATES.length);
-    setZoomed(false);
-  };
-
-  useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        if (lightboxIdx !== null) {
-          setLightboxIdx(null);
-          setZoomed(false);
-        } else {
-          onBack();
-        }
-      } else if (lightboxIdx !== null && e.key === 'ArrowRight') {
-        stepLightbox(1);
-      } else if (lightboxIdx !== null && e.key === 'ArrowLeft') {
-        stepLightbox(-1);
+      if (e.key === 'Escape' && lbState.idx === null) {
+        onBack();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx, onBack]);
+  }, [lbState.idx, onBack]);
 
   const activeCert = CERTIFICATES[selectedIdx] || CERTIFICATES[0];
-  const activeLbCert = lightboxIdx !== null ? CERTIFICATES[lightboxIdx] : null;
+
+  const lightboxItems = useMemo(
+    () =>
+      CERTIFICATES.map((cert) => ({
+        src: cert.src,
+        alt: cert.alt,
+        label: cert.title[lang],
+        fullPdf: cert.fullPdf || null
+      })),
+    [lang]
+  );
 
   const openLightboxAt = (idx) => {
-    setZoomed(false);
-    setLightboxIdx(idx);
+    setLbState({ idx, dir: 0 });
   };
+
+  const closeLightbox = useCallback(() => {
+    setLbState({ idx: null, dir: 0 });
+  }, []);
+
+  const stepLightbox = useCallback((dir) => {
+    setLbState((prev) => {
+      if (prev.idx === null) return prev;
+      return {
+        idx: (prev.idx + dir + CERTIFICATES.length) % CERTIFICATES.length,
+        dir
+      };
+    });
+  }, []);
+
+  const jumpLightbox = useCallback((nextIdx) => {
+    setLbState((prev) => ({
+      idx: nextIdx,
+      dir: prev.idx === null ? 0 : nextIdx >= prev.idx ? 1 : -1
+    }));
+  }, []);
 
   const highlights =
     lang === 'id'
@@ -241,7 +241,7 @@ export default function CertificatesDetailView({
                   transition={{ duration: 0.62, ease: REMOTION_EASE }}
                 />
                 <span className="cs-zoom-tag">
-                  {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
+                  {lang === 'id' ? 'Lihat Penuh ↗' : 'View Full ↗'}
                 </span>
               </motion.button>
             </AnimatePresence>
@@ -453,118 +453,16 @@ export default function CertificatesDetailView({
         </div>
       </section>
 
-      {/* Fullscreen Detail Lightbox + 2x Zoom + Optional Full PDF Button */}
-      <AnimatePresence>
-        {activeLbCert && (
-          <motion.div
-            className="lightbox-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Fullscreen certificate viewer"
-          >
-            <div className="lightbox-top">
-              <div className="lightbox-meta">
-                <strong>{activeLbCert.title[lang]}</strong>
-                <span>{lightboxIdx + 1} / {CERTIFICATES.length}</span>
-              </div>
-              <div className="lightbox-actions">
-                <button
-                  type="button"
-                  className={`lb-pill${zoomed ? ' is-active' : ''}`}
-                  aria-pressed={zoomed}
-                  onClick={() => setZoomed((z) => !z)}
-                >
-                  {zoomed ? 'Fit 1x' : 'Zoom 2x'}
-                </button>
-                {activeLbCert.fullPdf ? (
-                  <a
-                    className="lb-pill link-chip"
-                    href={activeLbCert.fullPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {lang === 'id' ? 'PDF Penuh ↗' : 'Full PDF ↗'}
-                  </a>
-                ) : (
-                  <a
-                    className="lb-pill link-chip"
-                    href={activeLbCert.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Original
-                  </a>
-                )}
-                <button
-                  type="button"
-                  className="lb-close-btn"
-                  onClick={() => {
-                    setLightboxIdx(null);
-                    setZoomed(false);
-                  }}
-                  aria-label="Close fullscreen"
-                >
-                  ×
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={canvasRef}
-              className={`lightbox-stage${zoomed ? ' is-zoomed' : ''}`}
-              onTouchStart={(e) => {
-                if (zoomed || !e.changedTouches[0]) {
-                  lbTouchRef.current.x = 0;
-                  return;
-                }
-                lbTouchRef.current = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-              }}
-              onTouchEnd={(e) => {
-                if (zoomed || !lbTouchRef.current.x || !e.changedTouches[0]) return;
-                const dx = e.changedTouches[0].clientX - lbTouchRef.current.x;
-                const dy = e.changedTouches[0].clientY - lbTouchRef.current.y;
-                lbTouchRef.current.x = 0;
-                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                  stepLightbox(dx < 0 ? 1 : -1);
-                }
-              }}
-            >
-              <img src={activeLbCert.src} alt={activeLbCert.alt} onClick={() => setZoomed((z) => !z)} />
-            </div>
-
-            <div className="lightbox-bottom">
-              <button
-                type="button"
-                className="lb-step-btn"
-                onClick={() => stepLightbox(-1)}
-                aria-label="Previous certificate"
-              >
-                ‹
-              </button>
-              <span className="lb-hint">
-                {activeLbCert.fullPdf
-                  ? lang === 'id'
-                    ? 'Halaman 1 SK · Ketuk PDF Penuh di atas untuk 5 halaman lengkap'
-                    : 'Decree Page 1 · Tap Full PDF above to open all 5 pages'
-                  : lang === 'id'
-                    ? 'Tap gambar atau Zoom untuk membaca detail'
-                    : 'Tap image or press Zoom to read details'}
-              </span>
-              <button
-                type="button"
-                className="lb-step-btn"
-                onClick={() => stepLightbox(1)}
-                aria-label="Next certificate"
-              >
-                ›
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Minimalist Editorial Fullscreen Lightbox + Optional SK Full PDF */}
+      <EditorialLightbox
+        items={lightboxItems}
+        index={lbState.idx}
+        direction={lbState.dir}
+        lang={lang}
+        onClose={closeLightbox}
+        onStep={stepLightbox}
+        onJump={jumpLightbox}
+      />
     </motion.div>
   );
 }

@@ -492,3 +492,67 @@ export function RemotionScrollBar() {
 
   return <motion.div className="remotion-scroll-bar" style={{ scaleX }} aria-hidden="true" />;
 }
+
+/**
+ * Coding typewriter loop: types character-by-character, pauses, deletes back, and cycles cleanly.
+ */
+export function KineticTypewriter({
+  phrases = [],
+  className = '',
+  prefix = '>_',
+  typeSpeed = 48,
+  deleteSpeed = 24,
+  holdMs = 1950,
+  pauseMs = 280
+}) {
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  const keySig = phrases.join('|');
+  useEffect(() => {
+    setPhraseIdx(0);
+    setCharCount(0);
+    setDeleting(false);
+  }, [keySig]);
+
+  useEffect(() => {
+    if (!phrases.length) return undefined;
+    const current = phrases[phraseIdx % phrases.length] || '';
+    let delay = deleting ? deleteSpeed : typeSpeed;
+
+    if (!deleting && charCount === current.length) {
+      delay = holdMs;
+    } else if (deleting && charCount === 0) {
+      delay = pauseMs;
+    }
+
+    const timer = setTimeout(() => {
+      if (!deleting) {
+        if (charCount < current.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setDeleting(true);
+        }
+      } else if (charCount > 0) {
+        setCharCount((c) => c - 1);
+      } else {
+        setDeleting(false);
+        setPhraseIdx((idx) => (idx + 1) % phrases.length);
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [phrases, phraseIdx, charCount, deleting, typeSpeed, deleteSpeed, holdMs, pauseMs]);
+
+  const activePhrase = phrases.length ? phrases[phraseIdx % phrases.length] : '';
+  const visibleText = activePhrase.slice(0, charCount);
+
+  return (
+    <span className={`tw-shell ${className}`.trim()} aria-label={activePhrase}>
+      {prefix && <span className="tw-prefix" aria-hidden="true">{prefix}</span>}
+      <span className="tw-text">{visibleText}</span>
+      <span className="tw-cursor" aria-hidden="true" />
+    </span>
+  );
+}

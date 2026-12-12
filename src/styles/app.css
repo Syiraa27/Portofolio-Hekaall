@@ -5272,6 +5272,552 @@ html[data-theme="dark"] .stack-blur-veil {
   transform: scale(0.965);
 }
 
+/* =========================================================
+   JUNO TOP FLOATING MENU, MINIMALIST EDITORIAL LIGHTBOX,
+   HERO MOBILE FRAMING, CODING TYPEWRITER, PASTEL TOAST
+   AND 3D MICRO-TILT WORK CARDS
+   ========================================================= */
+
+/* 1. Hero First-Screen Framing Fix (Remove legacy fixed-header 74px dead gap) */
+#main-content {
+  padding-top: 0 !important;
+}
+
+.floating-nav-wrap {
+  padding-block: 0.65rem 0.15rem;
+}
+
+.hero-cover {
+  padding-block: clamp(0.45rem, 1.5vw, 1.35rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.hero-meta-strip {
+  padding-bottom: 0.7rem;
+  margin-bottom: clamp(0.85rem, 2.2vw, 1.75rem);
+  min-height: 2.05rem;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .floating-nav-wrap {
+    padding-block: 0.5rem 0.1rem;
+  }
+
+  .hero-cover {
+    padding-top: 0.35rem;
+  }
+
+  .hero-meta-strip {
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .hero-stage-grid {
+    gap: 1.45rem;
+  }
+
+  .pass-rig {
+    padding-top: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pass-card-3d {
+    min-height: 414px;
+  }
+
+  .pass-face {
+    padding: 0.95rem;
+  }
+
+  .pass-slot {
+    margin-bottom: 0.65rem;
+  }
+}
+
+/* 2. Coding Typewriter Bio Strip */
+.tw-shell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 1.35em;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tw-prefix {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--cobalt);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .tw-prefix {
+  color: #D8E7BC;
+}
+
+.tw-text {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+.tw-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  border-radius: 1px;
+  background: var(--cobalt);
+  flex-shrink: 0;
+  animation: twBlink 920ms steps(2, start) infinite;
+}
+
+html[data-theme="dark"] .tw-cursor {
+  background: #D8E7BC;
+}
+
+@keyframes twBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* 3. Juno Floating Top Rounded Dark Card Mobile Menu */
+.juno-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 280;
+  background: rgba(16, 20, 36, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(0.55rem, env(safe-area-inset-top)) 0.85rem 1.25rem;
+}
+
+.juno-menu-card {
+  width: 100%;
+  max-width: 560px;
+  background: #1B2034;
+  color: #F5F2EB;
+  border-radius: 26px;
+  border: 1.5px solid rgba(245, 242, 235, 0.14);
+  box-shadow: 0 28px 64px rgba(10, 14, 28, 0.46);
+  padding: 0.65rem 0.65rem 1.35rem 1.25rem;
+  transform-origin: top center;
+}
+
+html[data-theme="dark"] .juno-menu-card {
+  background: #232942;
+  border-color: rgba(245, 242, 235, 0.18);
+}
+
+.juno-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.juno-menu-brand {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #F5F2EB;
+  text-decoration: none;
+}
+
+.juno-menu-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.juno-menu-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.16);
+  background: rgba(245, 242, 235, 0.08);
+  color: #F5F2EB;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.juno-menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: #D8E7BC;
+  color: #1B2034;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.juno-menu-close:active {
+  transform: scale(0.93);
+}
+
+.juno-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 1.2rem 0 1.45rem;
+  padding-right: 0.6rem;
+}
+
+.juno-menu-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #F5F2EB;
+  text-decoration: none;
+  border: 0;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.juno-menu-links a:hover,
+.juno-menu-links a:active {
+  color: #D8E7BC;
+  transform: translateX(4px);
+}
+
+.juno-menu-links a.is-active {
+  color: #D8E7BC;
+}
+
+.juno-menu-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #D8E7BC;
+}
+
+.juno-menu-foot {
+  display: flex;
+  align-items: center;
+}
+
+.juno-menu-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 0;
+  background: #D8E7BC;
+  color: #1B2034;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.juno-menu-cta:active {
+  transform: scale(0.96);
+}
+
+/* 4. Minimalist Editorial Fullscreen Lightbox + iOS Spring Slide */
+body.elb-open {
+  overflow: hidden;
+}
+
+.elb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 360;
+  background: rgba(14, 17, 30, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(4.2rem, calc(env(safe-area-inset-top) + 3.4rem)) 1rem max(4.8rem, calc(env(safe-area-inset-bottom) + 4rem));
+  touch-action: pan-y;
+}
+
+.elb-top-float {
+  position: fixed;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: 1rem;
+  z-index: 370;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.elb-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.16);
+  background: rgba(27, 32, 52, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #F5F2EB;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.elb-close-btn:hover {
+  background: rgba(216, 231, 188, 0.92);
+  color: #1B2034;
+}
+
+.elb-close-btn:active {
+  transform: scale(0.92);
+}
+
+.elb-pdf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 42px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 231, 188, 0.35);
+  background: rgba(216, 231, 188, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #D8E7BC;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.elb-edge-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 368;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  background: rgba(27, 32, 52, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #F5F2EB;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.elb-edge-btn.is-prev {
+  left: 1rem;
+}
+
+.elb-edge-btn.is-next {
+  right: 1rem;
+}
+
+.elb-edge-btn:hover {
+  background: rgba(245, 242, 235, 0.18);
+}
+
+@media (max-width: 768px) {
+  .elb-edge-btn {
+    display: none;
+  }
+}
+
+.elb-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.elb-img {
+  max-width: min(94vw, 1180px);
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.elb-bottom-float {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 370;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+}
+
+.elb-caption-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.44rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  background: rgba(27, 32, 52, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #F5F2EB;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.elb-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #D8E7BC;
+  flex-shrink: 0;
+}
+
+.elb-sep {
+  opacity: 0.42;
+  flex-shrink: 0;
+}
+
+.elb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.elb-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+}
+
+.elb-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(245, 242, 235, 0.3);
+  cursor: pointer;
+  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.elb-dot.is-active {
+  width: 18px;
+  background: #D8E7BC;
+}
+
+/* 5. Floating Pastel Copy-Email Toast */
+.pastel-toast-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 390;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.pastel-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  background: #1B2034;
+  color: #F5F2EB;
+  border: 1.5px solid rgba(216, 231, 188, 0.45);
+  box-shadow: 0 18px 42px rgba(14, 18, 34, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+html[data-theme="dark"] .pastel-toast {
+  background: #D8E7BC;
+  color: #1B2034;
+  border-color: rgba(27, 32, 52, 0.16);
+}
+
+.pastel-toast-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #D8E7BC;
+  color: #1B2034;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .pastel-toast-check {
+  background: #1B2034;
+  color: #D8E7BC;
+}
+
+/* 6. 3D Micro-Tilt & Soft Glare on Selected Work Cards */
+.tilt-card-perspective {
+  perspective: 1100px;
+}
+
+.juno-project-card {
+  position: relative;
+  will-change: transform;
+}
+
+.tilt-card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 240ms ease;
+}
+
 
 
 

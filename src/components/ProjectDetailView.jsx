@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 import {
   KineticChars,
@@ -11,17 +11,14 @@ import {
   SmoothImg
 } from './KineticText.jsx';
 import BeforeAfterSlider from './BeforeAfterSlider.jsx';
+import EditorialLightbox from './EditorialLightbox.jsx';
 
 const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
 
 export default function ProjectDetailView({ projectKey, lang, onSelectProject, onBack }) {
   const suite = SHOWCASES[projectKey];
   const [activeReelIdx, setActiveReelIdx] = useState(0);
-  const [lightboxIdx, setLightboxIdx] = useState(null);
-  const [zoomed, setZoomed] = useState(false);
-
-  const canvasRef = useRef(null);
-  const lbTouchRef = useRef({ x: 0, y: 0 });
+  const [lbState, setLbState] = useState({ idx: null, dir: 0 });
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -29,40 +26,19 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
 
   useEffect(() => {
     setActiveReelIdx(0);
-    setLightboxIdx(null);
-    setZoomed(false);
+    setLbState({ idx: null, dir: 0 });
   }, [projectKey]);
-
-  useEffect(() => {
-    if (zoomed && canvasRef.current) {
-      requestAnimationFrame(() => {
-        const el = canvasRef.current;
-        if (!el) return;
-        el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
-        el.scrollTop = Math.max(0, (el.scrollHeight - el.clientHeight) / 4);
-      });
-    }
-  }, [zoomed]);
 
   useEffect(() => {
     if (!suite) return;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        if (lightboxIdx !== null) {
-          setLightboxIdx(null);
-          setZoomed(false);
-        } else {
-          onBack();
-        }
-      } else if (lightboxIdx !== null && e.key === 'ArrowRight') {
-        stepLightbox(1);
-      } else if (lightboxIdx !== null && e.key === 'ArrowLeft') {
-        stepLightbox(-1);
+      if (e.key === 'Escape' && lbState.idx === null) {
+        onBack();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [suite, lightboxIdx, onBack]);
+  }, [suite, lbState.idx, onBack]);
 
   if (!suite) return null;
 
@@ -81,18 +57,34 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
   const openImageAt = (origIdx) => {
     const pos = imageItems.findIndex((entry) => entry.origIdx === origIdx);
     if (pos >= 0) {
-      setZoomed(false);
-      setLightboxIdx(pos);
+      setLbState({ idx: pos, dir: 0 });
     }
   };
 
-  const stepLightbox = (dir) => {
-    if (!imageItems.length || lightboxIdx === null) return;
-    setLightboxIdx((prev) => (prev + dir + imageItems.length) % imageItems.length);
-    setZoomed(false);
-  };
+  const closeLightbox = useCallback(() => {
+    setLbState({ idx: null, dir: 0 });
+  }, []);
 
-  const activeLbItem = lightboxIdx !== null ? imageItems[lightboxIdx] : null;
+  const stepLightbox = useCallback(
+    (dir) => {
+      if (!imageItems.length) return;
+      setLbState((prev) => {
+        if (prev.idx === null) return prev;
+        return {
+          idx: (prev.idx + dir + imageItems.length) % imageItems.length,
+          dir
+        };
+      });
+    },
+    [imageItems.length]
+  );
+
+  const jumpLightbox = useCallback((nextIdx) => {
+    setLbState((prev) => ({
+      idx: nextIdx,
+      dir: prev.idx === null ? 0 : nextIdx >= prev.idx ? 1 : -1
+    }));
+  }, []);
 
   return (
     <motion.div
@@ -194,7 +186,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                 <ParallaxImg src={heroItem.src} alt={heroItem.alt} distance={18} loading="eager" />
               )}
               <span className="cs-zoom-tag">
-                {lang === 'id' ? 'Tap untuk Zoom Fullscreen ↗' : 'Tap to Inspect Fullscreen ↗'}
+                {lang === 'id' ? 'Lihat Penuh ↗' : 'View Full ↗'}
               </span>
             </KineticMediaReveal>
           )}
@@ -429,100 +421,16 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
         </div>
       </section>
 
-      {/* Fullscreen Detail Lightbox + 2x Zoom */}
-      <AnimatePresence>
-        {activeLbItem && (
-          <motion.div
-            className="lightbox-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Fullscreen detail view"
-          >
-            <div className="lightbox-top">
-              <div className="lightbox-meta">
-                <strong>{activeLbItem.label}</strong>
-                <span>{lightboxIdx + 1} / {imageItems.length}</span>
-              </div>
-              <div className="lightbox-actions">
-                <button
-                  type="button"
-                  className={`lb-pill${zoomed ? ' is-active' : ''}`}
-                  aria-pressed={zoomed}
-                  onClick={() => setZoomed((z) => !z)}
-                >
-                  {zoomed ? 'Fit 1x' : 'Zoom 2x'}
-                </button>
-                <a className="lb-pill link-chip" href={activeLbItem.src} target="_blank" rel="noopener noreferrer">
-                  Original
-                </a>
-                <button
-                  type="button"
-                  className="lb-close-btn"
-                  onClick={() => {
-                    setLightboxIdx(null);
-                    setZoomed(false);
-                  }}
-                  aria-label="Close fullscreen"
-                >
-                  ×
-                </button>
-              </div>
-            </div>
-
-            <div
-              ref={canvasRef}
-              className={`lightbox-stage${zoomed ? ' is-zoomed' : ''}`}
-              onTouchStart={(e) => {
-                if (zoomed || !e.changedTouches[0]) {
-                  lbTouchRef.current.x = 0;
-                  return;
-                }
-                lbTouchRef.current = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-              }}
-              onTouchEnd={(e) => {
-                if (zoomed || !lbTouchRef.current.x || !e.changedTouches[0]) return;
-                const dx = e.changedTouches[0].clientX - lbTouchRef.current.x;
-                const dy = e.changedTouches[0].clientY - lbTouchRef.current.y;
-                lbTouchRef.current.x = 0;
-                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                  stepLightbox(dx < 0 ? 1 : -1);
-                }
-              }}
-            >
-              <img src={activeLbItem.src} alt={activeLbItem.alt} onClick={() => setZoomed((z) => !z)} />
-            </div>
-
-            <div className="lightbox-bottom">
-              <button
-                type="button"
-                className="lb-step-btn"
-                disabled={imageItems.length <= 1}
-                onClick={() => stepLightbox(-1)}
-                aria-label="Previous image"
-              >
-                ‹
-              </button>
-              <span className="lb-hint">
-                {lang === 'id'
-                  ? 'Tap gambar atau Zoom untuk melihat detail'
-                  : 'Tap image or press Zoom to inspect details'}
-              </span>
-              <button
-                type="button"
-                className="lb-step-btn"
-                disabled={imageItems.length <= 1}
-                onClick={() => stepLightbox(1)}
-                aria-label="Next image"
-              >
-                ›
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Minimalist Editorial Fullscreen Lightbox */}
+      <EditorialLightbox
+        items={imageItems}
+        index={lbState.idx}
+        direction={lbState.dir}
+        lang={lang}
+        onClose={closeLightbox}
+        onStep={stepLightbox}
+        onJump={jumpLightbox}
+      />
     </motion.div>
   );
 }

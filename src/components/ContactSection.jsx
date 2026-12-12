@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
 
 export default function ContactSection({ lang }) {
@@ -7,7 +8,12 @@ export default function ContactSection({ lang }) {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState('');
-  const [copied, setCopied] = useState('');
+  const [copiedToast, setCopiedToast] = useState('');
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+  }, []);
 
   const validate = () => {
     const nextErr = {};
@@ -56,11 +62,16 @@ export default function ContactSection({ lang }) {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText('cemenkoi27@gmail.com');
-      setCopied(lang === 'id' ? 'Email disalin.' : 'Email copied.');
+      setCopiedToast(
+        lang === 'id'
+          ? 'Email disalin · cemenkoi27@gmail.com'
+          : 'Email copied · cemenkoi27@gmail.com'
+      );
     } catch (_e) {
-      setCopied('cemenkoi27@gmail.com');
+      setCopiedToast('cemenkoi27@gmail.com');
     }
-    setTimeout(() => setCopied(''), 2800);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setCopiedToast(''), 2500);
   };
 
   return (
@@ -102,7 +113,6 @@ export default function ContactSection({ lang }) {
                       {lang === 'id' ? 'Salin' : 'Copy'}
                     </button>
                   </div>
-                  {copied && <span className="status-note" role="status">{copied}</span>}
                 </div>
 
                 <div className="contact-meta-item">
@@ -195,6 +205,27 @@ export default function ContactSection({ lang }) {
           </div>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {copiedToast && (
+          <div className="pastel-toast-wrap" role="status" aria-live="polite">
+            <motion.div
+              className="pastel-toast"
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+            >
+              <span className="pastel-toast-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>{copiedToast}</span>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
