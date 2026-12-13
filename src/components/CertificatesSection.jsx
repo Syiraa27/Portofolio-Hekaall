@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { CERTIFICATES } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem } from './KineticText.jsx';
+import { AmbientCertRings } from './AmbientMotion.jsx';
 
 export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv }) {
+  const sectionRef = useRef(null);
+
   return (
-    <section id="certificates" className="section-pad receipts-band">
+    <section ref={sectionRef} id="certificates" className="section-pad receipts-band">
+      <AmbientCertRings hostRef={sectionRef} />
       <div className="wrap receipts-grid">
         <div className="receipts-copy">
           <KineticSequenceItem as="span" index={0} y={10} className="mono-label">

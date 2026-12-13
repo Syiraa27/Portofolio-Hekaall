@@ -4507,24 +4507,24 @@ html[data-theme="dark"] .nav-active-pill {
 /* 5. Stacking Skill Card Real-Time Depth Blur Container */
 .stack-folder-depth {
   transform-origin: center top;
-  will-change: transform, opacity, filter;
+  will-change: transform;
 }
 
-/* 6. Ultra-Subtle Editorial Paper Grain + Smooth Theme & Tactile Micro-Interactions */
+/* 6. Lightweight Paper Grain (zero full-screen SVG feTurbulence / mix-blend-mode GPU penalty) */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 95;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(27, 32, 52, 0.55) 0.55px, transparent 0.55px);
+  background-size: 5px 5px;
 }
 
 html[data-theme="dark"] body::after {
-  opacity: 0.028;
-  mix-blend-mode: soft-light;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(245, 242, 235, 0.45) 0.55px, transparent 0.55px);
 }
 
 body,
@@ -6312,28 +6312,56 @@ html[data-theme="dark"] .ctx-cursor-dot {
 }
 
 /* ==========================================================================
-   AMBIENT BACKGROUND MOTION SUITE (v2.2)
-   1. Hero Ambient Horizon Sheen
-   2. Midnight Selected Work 3D Spatial Wireframe Cubes
-   3. SkillsDeck Scroll-Driven Architectural Route Paths
+   AMBIENT BACKGROUND MOTION SUITE (v2.3 — Plexus + 3-Zone 3D + Lower Sections)
    ========================================================================== */
 
 .skills-cobalt-band,
-.work-midnight-band {
+.work-midnight-band,
+.receipts-band,
+.contact-band,
+.site-footer {
   position: relative;
 }
 
-.work-midnight-band {
+.work-midnight-band,
+.receipts-band,
+.contact-band,
+.site-footer {
   overflow: clip;
 }
 
 .skills-cobalt-band > .wrap,
-.work-midnight-band > .wrap {
+.work-midnight-band > .wrap,
+.receipts-band > .wrap,
+.contact-band > .wrap,
+.site-footer > .wrap {
   position: relative;
   z-index: 2;
 }
 
-/* 1. Hero Ambient Horizon Sheen */
+.juno-project-card,
+.timeline-item,
+.receipt-paper {
+  contain: layout style;
+}
+
+/* 0. Interactive Editorial Plexus Canvas (Hero + Contact) */
+.ambient-plexus-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.ambient-plexus-canvas.is-contact {
+  z-index: 0;
+  opacity: 0.85;
+}
+
+/* 1. Hero Ambient Horizon Sheen (Visible on Cream & Midnight, auto-pauses offscreen) */
 .ambient-horizon-sheen {
   position: absolute;
   inset: 0;
@@ -6353,22 +6381,26 @@ html[data-theme="dark"] .ctx-cursor-dot {
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(255, 253, 249, 0.42) 38%,
-    rgba(216, 231, 188, 0.24) 52%,
-    rgba(255, 253, 249, 0.32) 64%,
+    rgba(216, 231, 188, 0.24) 34%,
+    rgba(85, 102, 156, 0.09) 52%,
+    rgba(243, 208, 192, 0.16) 66%,
     transparent 100%
   );
   transform: translate3d(-15%, 0, 0) rotate(-14deg);
-  animation: heroHorizonSheen 20s ease-in-out infinite;
+  animation: heroHorizonSheen 18s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+.ambient-horizon-sheen.is-paused .ambient-sheen-band {
+  animation-play-state: paused;
 }
 
 html[data-theme="dark"] .ambient-sheen-band {
   background: linear-gradient(
     105deg,
     transparent 0%,
-    rgba(216, 231, 188, 0.055) 40%,
-    rgba(85, 102, 156, 0.095) 54%,
+    rgba(216, 231, 188, 0.075) 38%,
+    rgba(85, 102, 156, 0.12) 54%,
     transparent 100%
   );
 }
@@ -6376,19 +6408,19 @@ html[data-theme="dark"] .ambient-sheen-band {
 @keyframes heroHorizonSheen {
   0% {
     transform: translate3d(-18%, -4%, 0) rotate(-14deg);
-    opacity: 0.45;
+    opacity: 0.55;
   }
   50% {
     transform: translate3d(210%, 4%, 0) rotate(-14deg);
-    opacity: 0.85;
+    opacity: 0.95;
   }
   100% {
     transform: translate3d(-18%, -4%, 0) rotate(-14deg);
-    opacity: 0.45;
+    opacity: 0.55;
   }
 }
 
-/* 2. Midnight Selected Work 3D Wireframe Cubes */
+/* 2. Midnight Selected Work 3D Wireframe Cubes (Top, Mid & Bottom — mobile + desktop) */
 .ambient-spatial-stage {
   position: absolute;
   inset: 0;
@@ -6409,9 +6441,16 @@ html[data-theme="dark"] .ambient-sheen-band {
   --cube-half: 82px;
 }
 
-.ambient-cube-slot.is-bottom-left {
-  bottom: clamp(2.5rem, 6vw, 5rem);
-  left: clamp(1.25rem, 5vw, 4.5rem);
+.ambient-cube-slot.is-mid-left {
+  top: 46%;
+  left: clamp(1rem, 4.5vw, 4.5rem);
+  --cube-size: 126px;
+  --cube-half: 63px;
+}
+
+.ambient-cube-slot.is-bottom-right {
+  bottom: clamp(2.25rem, 5.5vw, 4.5rem);
+  right: clamp(1.5rem, 5.5vw, 5rem);
   --cube-size: 108px;
   --cube-half: 54px;
 }
@@ -6437,15 +6476,15 @@ html[data-theme="dark"] .ambient-sheen-band {
 .ambient-cube-face {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(216, 231, 188, 0.14);
-  background: rgba(216, 231, 188, 0.014);
+  border: 1px solid rgba(216, 231, 188, 0.16);
+  background: rgba(216, 231, 188, 0.016);
   backface-visibility: visible;
 }
 
 .ambient-cube-mesh.is-secondary .ambient-cube-face {
-  border-color: rgba(243, 208, 192, 0.12);
+  border-color: rgba(243, 208, 192, 0.16);
   border-style: dashed;
-  background: rgba(243, 208, 192, 0.012);
+  background: rgba(243, 208, 192, 0.015);
 }
 
 .ambient-cube-face.is-front  { transform: translateZ(var(--cube-half)); }
@@ -6459,11 +6498,11 @@ html[data-theme="dark"] .ambient-sheen-band {
   position: absolute;
   width: 7px;
   height: 7px;
-  border-color: rgba(216, 231, 188, 0.28);
+  border-color: rgba(216, 231, 188, 0.34);
 }
 
 .ambient-cube-mesh.is-secondary .ambient-face-cross {
-  border-color: rgba(243, 208, 192, 0.24);
+  border-color: rgba(243, 208, 192, 0.32);
 }
 
 .ambient-face-cross.is-tl {
@@ -6487,8 +6526,17 @@ html[data-theme="dark"] .ambient-sheen-band {
     --cube-size: 114px;
     --cube-half: 57px;
   }
-  .ambient-cube-slot.is-bottom-left {
-    display: none;
+  .ambient-cube-slot.is-mid-left {
+    top: 48%;
+    left: -1.6rem;
+    --cube-size: 96px;
+    --cube-half: 48px;
+  }
+  .ambient-cube-slot.is-bottom-right {
+    bottom: 1.4rem;
+    right: -1.1rem;
+    --cube-size: 88px;
+    --cube-half: 44px;
   }
 }
 
@@ -6515,14 +6563,14 @@ html[data-theme="dark"] .ambient-sheen-band {
 }
 
 .ambient-route-stroke.is-primary {
-  stroke: rgba(85, 102, 156, 0.22);
-  stroke-width: 1.5;
+  stroke: rgba(85, 102, 156, 0.34);
+  stroke-width: 1.75;
   stroke-dasharray: 6 7;
 }
 
 .ambient-route-stroke.is-secondary {
-  stroke: rgba(27, 32, 52, 0.14);
-  stroke-width: 1.25;
+  stroke: rgba(27, 32, 52, 0.22);
+  stroke-width: 1.5;
 }
 
 .ambient-route-node {
@@ -6533,11 +6581,11 @@ html[data-theme="dark"] .ambient-sheen-band {
 }
 
 html[data-theme="dark"] .ambient-route-stroke.is-primary {
-  stroke: rgba(216, 231, 188, 0.2);
+  stroke: rgba(216, 231, 188, 0.3);
 }
 
 html[data-theme="dark"] .ambient-route-stroke.is-secondary {
-  stroke: rgba(245, 242, 235, 0.12);
+  stroke: rgba(245, 242, 235, 0.18);
 }
 
 html[data-theme="dark"] .ambient-route-node {
@@ -6545,10 +6593,127 @@ html[data-theme="dark"] .ambient-route-node {
   stroke: #1F253D;
 }
 
+/* 4. Certificates Counter-Rotating Architectural Polar Rings */
+.ambient-cert-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: clamp(0rem, 4vw, 4rem);
+}
+
+.cert-rings-svg {
+  width: clamp(320px, 44vw, 540px);
+  height: clamp(320px, 44vw, 540px);
+  opacity: 0.42;
+}
+
+.cert-ring-arc {
+  transform-origin: 260px 260px;
+  vector-effect: non-scaling-stroke;
+}
+
+.cert-ring-arc.is-outer {
+  stroke: rgba(85, 102, 156, 0.34);
+  stroke-width: 1.2;
+  stroke-dasharray: 10 8;
+  animation: certSpinCW 46s linear infinite;
+}
+
+.cert-ring-arc.is-inner {
+  stroke: rgba(27, 32, 52, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+  animation: certSpinCCW 34s linear infinite;
+}
+
+.cert-ring-tick {
+  stroke: rgba(85, 102, 156, 0.45);
+  stroke-width: 1.5;
+}
+
+.ambient-cert-rings.is-paused .cert-ring-arc {
+  animation-play-state: paused;
+}
+
+html[data-theme="dark"] .cert-ring-arc.is-outer {
+  stroke: rgba(216, 231, 188, 0.24);
+}
+
+html[data-theme="dark"] .cert-ring-arc.is-inner {
+  stroke: rgba(243, 208, 192, 0.22);
+}
+
+html[data-theme="dark"] .cert-ring-tick {
+  stroke: rgba(216, 231, 188, 0.36);
+}
+
+@keyframes certSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes certSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@media (max-width: 780px) {
+  .ambient-cert-rings {
+    justify-content: center;
+    padding-right: 0;
+  }
+  .cert-rings-svg {
+    width: 340px;
+    height: 340px;
+    opacity: 0.32;
+  }
+}
+
+/* 5. Footer Horizon Coordinate Pulse Line */
+.ambient-footer-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.footer-wave-runner {
+  display: block;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--cobalt) 50%, transparent 100%);
+  opacity: 0.65;
+  animation: footerPulseSweep 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-footer-wave.is-paused .footer-wave-runner {
+  animation-play-state: paused;
+}
+
+html[data-theme="dark"] .footer-wave-runner {
+  background: linear-gradient(90deg, transparent 0%, #D8E7BC 50%, transparent 100%);
+}
+
+@keyframes footerPulseSweep {
+  0% { transform: translate3d(-110%, 0, 0); }
+  100% { transform: translate3d(380%, 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ambient-sheen-band {
+  .ambient-sheen-band,
+  .cert-ring-arc,
+  .footer-wave-runner {
     animation: none;
-    opacity: 0.35;
   }
 }
 

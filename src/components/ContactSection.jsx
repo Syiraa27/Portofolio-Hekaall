@@ -7,6 +7,7 @@ import {
   RollingLabel,
   MagneticWrap
 } from './KineticText.jsx';
+import { AmbientPlexus, AmbientFooterWave } from './AmbientMotion.jsx';
 
 const FOOTER_CHARS = 'hekaall'.split('');
 
@@ -37,6 +38,8 @@ function FooterWordmarkWave() {
 }
 
 export default function ContactSection({ lang }) {
+  const contactRef = useRef(null);
+  const footerRef = useRef(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -110,7 +113,8 @@ export default function ContactSection({ lang }) {
 
   return (
     <>
-      <section id="contact" className="section-pad contact-band">
+      <section ref={contactRef} id="contact" className="section-pad contact-band">
+        <AmbientPlexus hostRef={contactRef} variant="contact" />
         <div className="wrap">
           <div className="contact-panel">
             <div className="contact-left">
@@ -233,7 +237,8 @@ export default function ContactSection({ lang }) {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer ref={footerRef} className="site-footer">
+        <AmbientFooterWave hostRef={footerRef} />
         <div className="wrap footer-inner">
           <FooterWordmarkWave />
           <div className="footer-bottom">

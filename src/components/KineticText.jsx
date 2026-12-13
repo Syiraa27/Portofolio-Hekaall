@@ -9,12 +9,46 @@ export const REMOTION_SPRING = {
   mass: 0.6
 };
 
+const enterCallbacks = new Map();
+const exitCallbacks = new Map();
+let sharedEnterObs = null;
+let sharedExitObs = null;
+
+function getSharedEnterObserver() {
+  if (sharedEnterObs || typeof IntersectionObserver === 'undefined') return sharedEnterObs;
+  sharedEnterObs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const cb = enterCallbacks.get(entry.target);
+          if (cb) cb();
+        }
+      }
+    },
+    { rootMargin: '-4% 0px -18% 0px', threshold: 0.15 }
+  );
+  return sharedEnterObs;
+}
+
+function getSharedExitObserver() {
+  if (sharedExitObs || typeof IntersectionObserver === 'undefined') return sharedExitObs;
+  sharedExitObs = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          const cb = exitCallbacks.get(entry.target);
+          if (cb) cb();
+        }
+      }
+    },
+    { rootMargin: '24px 0px 24px 0px', threshold: 0 }
+  );
+  return sharedExitObs;
+}
+
 /**
- * Bidirectional scroll-reveal hook with dual-observer hysteresis & mount settle guard:
- * - Waits briefly on mount so tab switches finish scrolling to top before observing (prevents premature triggers).
- * - Triggers ON when element enters the active reading zone (-6% top, -18% bottom).
- * - Resets OFF only once completely outside the full viewport (+24px buffer), preventing edge flicker
- *   while replaying cleanly both when scrolling down AND when scrolling back up.
+ * Bidirectional scroll-reveal hook backed by two singleton IntersectionObservers
+ * (zero per-component observer allocation overhead) with mount settle guard.
  */
 function useScrollReveal(ref, immediate, triggerKey) {
   const [visible, setVisible] = useState(false);
@@ -28,8 +62,7 @@ function useScrollReveal(ref, immediate, triggerKey) {
     }
 
     let cancelled = false;
-    let enterObs = null;
-    let exitObs = null;
+    let observedNode = null;
     let r1 = 0;
     let r2 = 0;
 
@@ -44,37 +77,20 @@ function useScrollReveal(ref, immediate, triggerKey) {
     const startTimer = setTimeout(() => {
       if (cancelled || !ref.current) return;
       const node = ref.current;
+      observedNode = node;
 
-      enterObs = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              setVisible(true);
-            }
-          }
-        },
-        {
-          rootMargin: '-4% 0px -18% 0px',
-          threshold: 0.15
-        }
-      );
-
-      exitObs = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) {
-              setVisible(false);
-            }
-          }
-        },
-        {
-          rootMargin: '24px 0px 24px 0px',
-          threshold: 0
-        }
-      );
-
-      enterObs.observe(node);
-      exitObs.observe(node);
+      const enterObs = getSharedEnterObserver();
+      const exitObs = getSharedExitObserver();
+      if (enterObs && exitObs) {
+        enterCallbacks.set(node, () => {
+          if (!cancelled) setVisible(true);
+        });
+        exitCallbacks.set(node, () => {
+          if (!cancelled) setVisible(false);
+        });
+        enterObs.observe(node);
+        exitObs.observe(node);
+      }
     }, immediate ? 180 : 120);
 
     return () => {
@@ -82,8 +98,12 @@ function useScrollReveal(ref, immediate, triggerKey) {
       clearTimeout(startTimer);
       if (r1) cancelAnimationFrame(r1);
       if (r2) cancelAnimationFrame(r2);
-      if (enterObs) enterObs.disconnect();
-      if (exitObs) exitObs.disconnect();
+      if (observedNode) {
+        enterCallbacks.delete(observedNode);
+        exitCallbacks.delete(observedNode);
+        sharedEnterObs?.unobserve(observedNode);
+        sharedExitObs?.unobserve(observedNode);
+      }
     };
   }, [immediate, triggerKey]);
 

@@ -75,6 +75,14 @@ export default function BackstagePass({ lang }) {
         onDragStart={() => {
           draggingRef.current = true;
           setIsDragging(true);
+          window.dispatchEvent(new CustomEvent('hekaall:pass-pull'));
+        }}
+        onDrag={(e) => {
+          window.dispatchEvent(
+            new CustomEvent('hekaall:pass-pull', {
+              detail: { clientX: e.clientX, clientY: e.clientY }
+            })
+          );
         }}
         onDragEnd={() => {
           setIsDragging(false);
