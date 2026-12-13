@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useMotionValue } from 'framer-motion';
 
 export const REMOTION_EASE = [0.16, 1, 0.3, 1];
 export const REMOTION_SPRING = {
@@ -554,5 +554,100 @@ export function KineticTypewriter({
       <span className="tw-text">{visibleText}</span>
       <span className="tw-cursor" aria-hidden="true" />
     </span>
+  );
+}
+
+/**
+ * Slot-rolling editorial button text swap (pure CSS GPU transform on parent hover/focus).
+ */
+export function RollingLabel({ children, className = '' }) {
+  return (
+    <span className={`roll-lbl ${className}`.trim()}>
+      <span className="roll-lbl-track">
+        <span className="roll-lbl-main">{children}</span>
+        <span className="roll-lbl-clone" aria-hidden="true">{children}</span>
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Subtle magnetic pull wrapper strictly for mouse pointers (zero interference on touch devices).
+ */
+export function MagneticWrap({ children, strength = 0.16, maxShift = 6, className = '' }) {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 320, damping: 22, mass: 0.45 });
+  const sy = useSpring(my, { stiffness: 320, damping: 22, mass: 0.45 });
+
+  const handleMove = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    mx.set(Math.max(-maxShift, Math.min(maxShift, dx)));
+    my.set(Math.max(-maxShift, Math.min(maxShift, dy)));
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.span
+      className={`magnetic-wrap ${className}`.trim()}
+      style={{ x: sx, y: sy }}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+/**
+ * Architectural drafting grid + corner registration crosshairs (+) with subtle pointer spotlight.
+ */
+export function BlueprintBackdrop({ label = 'SCALE 1:100 · CM', className = '' }) {
+  const layerRef = useRef(null);
+
+  useEffect(() => {
+    const el = layerRef.current;
+    const host = el?.parentElement;
+    if (!el || !host || typeof window === 'undefined') return;
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+
+    const onMove = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const rect = host.getBoundingClientRect();
+      el.style.setProperty('--bp-x', `${Math.round(e.clientX - rect.left)}px`);
+      el.style.setProperty('--bp-y', `${Math.round(e.clientY - rect.top)}px`);
+      el.style.setProperty('--bp-spot', '1');
+    };
+
+    const onLeave = () => {
+      el.style.setProperty('--bp-spot', '0');
+    };
+
+    host.addEventListener('pointermove', onMove, { passive: true });
+    host.addEventListener('pointerleave', onLeave);
+    return () => {
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  return (
+    <div ref={layerRef} className={`blueprint-backdrop ${className}`.trim()} aria-hidden="true">
+      <div className="blueprint-grid-base" />
+      <div className="blueprint-grid-spot" />
+      <span className="blueprint-cross is-tl">+</span>
+      <span className="blueprint-cross is-tr">+</span>
+      <span className="blueprint-cross is-bl">+</span>
+      <span className="blueprint-cross is-br">+</span>
+      {label && <span className="blueprint-spec-tag">{label}</span>}
+    </div>
   );
 }

@@ -8,7 +8,8 @@ import {
   KineticMediaReveal,
   KineticSequenceItem,
   ParallaxImg,
-  SmoothImg
+  SmoothImg,
+  BlueprintBackdrop
 } from './KineticText.jsx';
 import BeforeAfterSlider from './BeforeAfterSlider.jsx';
 import EditorialLightbox from './EditorialLightbox.jsx';
@@ -95,7 +96,12 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
       transition={{ duration: 0.16 }}
     >
       {/* BAND 1: Warm Editorial Cream Case Study Header & Metadata Table */}
-      <section className="cs-hero-band">
+      <section className={`cs-hero-band${suite.id === 'spatial' ? ' has-blueprint' : ''}`}>
+        {suite.id === 'spatial' && (
+          <BlueprintBackdrop
+            label={lang === 'id' ? 'GAMBAR KERJA · SKALA CM' : 'SHOP DRAWING · CM SPEC'}
+          />
+        )}
         <div className="wrap cs-narrow">
           <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cs-top-${suite.id}`} className="cs-top-row">
             <span className="cs-case-code">( Case Study {suite.caseNumber} )</span>
@@ -177,6 +183,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               delay={0.14}
               triggerKey={`cs-hero-${suite.id}`}
               className={`cs-hero-frame${suite.portrait ? ' is-portrait-hero' : ''}`}
+              data-cursor={lang === 'id' ? 'Perbesar +' : 'Zoom +'}
               onClick={() => openImageAt(suite.defaultIndex)}
               aria-label="Open flagship visual fullscreen"
             >
@@ -336,6 +343,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                       type="button"
                       index={sIdx}
                       className="cs-gallery-card"
+                      data-cursor={lang === 'id' ? 'Perbesar +' : 'Zoom +'}
                       onClick={() => openImageAt(still.origIdx)}
                     >
                       <div className="cs-gallery-img-wrap">
@@ -360,6 +368,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                   index={idx}
                   stagger={0.09}
                   className={`cs-gallery-card${suite.portrait ? ' is-phone-card' : ''}`}
+                  data-cursor={lang === 'id' ? 'Perbesar +' : 'Zoom +'}
                   onClick={() => openImageAt(idx)}
                 >
                   <div className="cs-gallery-img-wrap">

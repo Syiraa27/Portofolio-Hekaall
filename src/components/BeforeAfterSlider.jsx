@@ -37,6 +37,7 @@ export default function BeforeAfterSlider({
       <div
         ref={frameRef}
         className="ba-stage"
+        data-cursor={lang === 'id' ? 'Geser ↔' : 'Drag ↔'}
         onPointerDown={(e) => {
           draggingRef.current = true;
           e.currentTarget.setPointerCapture?.(e.pointerId);

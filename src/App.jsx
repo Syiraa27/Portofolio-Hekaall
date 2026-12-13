@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import HeroSection from './components/HeroSection.jsx';
@@ -11,6 +12,7 @@ import ContactSection from './components/ContactSection.jsx';
 import ProjectDetailView from './components/ProjectDetailView.jsx';
 import CertificatesDetailView from './components/CertificatesDetailView.jsx';
 import CvModal from './components/CvModal.jsx';
+import ContextualCursor from './components/ContextualCursor.jsx';
 import { RemotionScrollBar } from './components/KineticText.jsx';
 import { SHOWCASES } from './data/portfolioData.js';
 
@@ -205,13 +207,71 @@ export default function App() {
     }
   }, [activeView, lang, runFrostedTransition]);
 
+  const handleToggleTheme = useCallback((e) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (
+      typeof document === 'undefined' ||
+      typeof document.startViewTransition !== 'function' ||
+      reduceMotion
+    ) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    let cx = window.innerWidth - 48;
+    let cy = 36;
+    if (e?.currentTarget?.getBoundingClientRect) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      cx = rect.left + rect.width / 2;
+      cy = rect.top + rect.height / 2;
+    } else if (typeof e?.clientX === 'number' && typeof e?.clientY === 'number') {
+      cx = e.clientX;
+      cy = e.clientY;
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy)
+    );
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
+      document.documentElement.setAttribute('data-theme', nextTheme);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${cx}px ${cy}px)`,
+              `circle(${endRadius}px at ${cx}px ${cy}px)`
+            ]
+          },
+          {
+            duration: 520,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      })
+      .catch(() => {});
+  }, [theme]);
+
   const handleCloseCv = useCallback(() => {
     setCvOpen(false);
   }, []);
 
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <RemotionScrollBar />
+      <ContextualCursor />
 
       <a className="skip-link" href="#main-content">
         Skip to content
@@ -221,7 +281,7 @@ export default function App() {
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'id' : 'en'))}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        onToggleTheme={handleToggleTheme}
         onOpenCv={() => setCvOpen(true)}
         onNavigateSection={handleNavigateSection}
         activeView={activeView}

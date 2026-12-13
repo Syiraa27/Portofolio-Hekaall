@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem, ParallaxImg } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem, ParallaxImg, RollingLabel } from './KineticText.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D Spatial', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -11,7 +11,7 @@ const SUITE_META = [
   { id: 'reels', sticker: 'Live Reels', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
 ];
 
-function TiltWorkCard({ children, className, onClick, index, stagger, immediate }) {
+function TiltWorkCard({ children, className, onClick, index, stagger, immediate, cursorLabel }) {
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const springRx = useSpring(rx, { stiffness: 260, damping: 24, mass: 0.55 });
@@ -44,6 +44,7 @@ function TiltWorkCard({ children, className, onClick, index, stagger, immediate 
     >
       <motion.article
         className={className}
+        data-cursor={cursorLabel}
         style={{ rotateX: springRx, rotateY: springRy, transformStyle: 'preserve-3d' }}
         whileTap={{ scale: 0.985 }}
         onPointerMove={updateTilt}
@@ -161,6 +162,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                 index={idx}
                 stagger={0.09}
                 immediate={filter !== 'all'}
+                cursorLabel={lang === 'id' ? 'Buka ↗' : 'View ↗'}
                 className="juno-project-card"
                 onClick={() => onOpenProject(meta.id)}
               >
@@ -211,13 +213,13 @@ export default function WorkShowcase({ lang, onOpenProject }) {
 
                   <button
                     type="button"
-                    className="juno-view-btn"
+                    className="juno-view-btn has-roll"
                     onClick={(e) => {
                       e.stopPropagation();
                       onOpenProject(meta.id);
                     }}
                   >
-                    <span>{lang === 'id' ? 'Buka Proyek' : 'View Project'}</span>
+                    <RollingLabel>{lang === 'id' ? 'Buka Proyek' : 'View Project'}</RollingLabel>
                     <span aria-hidden="true">↗</span>
                   </button>
                 </div>

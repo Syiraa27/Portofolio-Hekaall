@@ -5,7 +5,10 @@ import {
   KineticWordStream,
   KineticSequenceItem,
   KineticCounter,
-  KineticTypewriter
+  KineticTypewriter,
+  RollingLabel,
+  MagneticWrap,
+  BlueprintBackdrop
 } from './KineticText.jsx';
 
 export default function HeroSection({ lang, onOpenCv }) {
@@ -35,7 +38,10 @@ export default function HeroSection({ lang, onOpenCv }) {
       : 'Designing 3D event spaces, working as part of event organizer teams across multi-city festivals, and shipping mobile utility apps used by buyers in Indonesia and abroad.';
 
   return (
-    <section id="top" className="hero-cover">
+    <section id="top" className="hero-cover has-blueprint">
+      <BlueprintBackdrop
+        label={lang === 'id' ? 'SKALA 1:100 · TATA RUANG & DIGITAL' : 'SCALE 1:100 · SPATIAL & DIGITAL'}
+      />
       <div className="wrap hero-grid-wrap">
         <div className="hero-meta-strip">
           <KineticTypewriter
@@ -76,13 +82,17 @@ export default function HeroSection({ lang, onOpenCv }) {
             />
 
             <KineticSequenceItem immediate index={2} baseDelay={0.42} className="hero-cta-row">
-              <a href="#work" className="btn-editorial btn-cobalt">
-                <span>{lang === 'id' ? 'Lihat Karya' : 'Explore Work'}</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <button type="button" className="btn-editorial btn-ink-outline" onClick={onOpenCv}>
-                <span>{lang === 'id' ? 'Buka CV ATS' : 'Open ATS CV'}</span>
-              </button>
+              <MagneticWrap>
+                <a href="#work" className="btn-editorial btn-cobalt has-roll">
+                  <RollingLabel>{lang === 'id' ? 'Lihat Karya' : 'Explore Work'}</RollingLabel>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </MagneticWrap>
+              <MagneticWrap>
+                <button type="button" className="btn-editorial btn-ink-outline has-roll" onClick={onOpenCv}>
+                  <RollingLabel>{lang === 'id' ? 'Buka CV ATS' : 'Open ATS CV'}</RollingLabel>
+                </button>
+              </MagneticWrap>
             </KineticSequenceItem>
           </div>
 

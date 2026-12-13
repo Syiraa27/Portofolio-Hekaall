@@ -1,6 +1,40 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { KineticChars, KineticWordStream, KineticSequenceItem } from './KineticText.jsx';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import {
+  KineticChars,
+  KineticWordStream,
+  KineticSequenceItem,
+  RollingLabel,
+  MagneticWrap
+} from './KineticText.jsx';
+
+const FOOTER_CHARS = 'hekaall'.split('');
+
+function FooterWordmarkWave() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end end']
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.72, 1], [0.28, 0.92, 1]);
+
+  return (
+    <motion.div ref={ref} className="footer-wordmark footer-wordmark-wave" style={{ y, opacity }} aria-label="hekaall">
+      {FOOTER_CHARS.map((ch, idx) => (
+        <motion.span
+          key={`${ch}-${idx}`}
+          className="footer-wm-char"
+          whileHover={{ y: -9, rotate: idx % 2 === 0 ? -2.5 : 2.5 }}
+          whileTap={{ y: -5, scale: 0.96 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 20, mass: 0.45 }}
+        >
+          {ch}
+        </motion.span>
+      ))}
+    </motion.div>
+  );
+}
 
 export default function ContactSection({ lang }) {
   const [name, setName] = useState('');
@@ -181,12 +215,17 @@ export default function ContactSection({ lang }) {
               </div>
 
               <div className="form-btn-row">
-                <button type="submit" className="btn-editorial btn-cobalt">
-                  {lang === 'id' ? 'Kirim via WhatsApp ↗' : 'Send via WhatsApp ↗'}
-                </button>
-                <button type="button" className="btn-editorial btn-ink-outline" onClick={handleEmailDraft}>
-                  {lang === 'id' ? 'Draft Email' : 'Email Draft'}
-                </button>
+                <MagneticWrap className="magnetic-block">
+                  <button type="submit" className="btn-editorial btn-cobalt has-roll">
+                    <RollingLabel>{lang === 'id' ? 'Kirim via WhatsApp' : 'Send via WhatsApp'}</RollingLabel>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                </MagneticWrap>
+                <MagneticWrap className="magnetic-block">
+                  <button type="button" className="btn-editorial btn-ink-outline has-roll" onClick={handleEmailDraft}>
+                    <RollingLabel>{lang === 'id' ? 'Draft Email' : 'Email Draft'}</RollingLabel>
+                  </button>
+                </MagneticWrap>
               </div>
               {feedback && <p className="status-note" role="status">{feedback}</p>}
             </form>
@@ -196,7 +235,7 @@ export default function ContactSection({ lang }) {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <KineticChars as="div" className="footer-wordmark" text="hekaall" stagger={0.055} triggerKey="footer-wm" />
+          <FooterWordmarkWave />
           <div className="footer-bottom">
             <span>© 2026 M. Haeqal Haesyi · hekaall.my.id · Mojokerto, ID</span>
             <a href="#top" className="footer-top-btn">

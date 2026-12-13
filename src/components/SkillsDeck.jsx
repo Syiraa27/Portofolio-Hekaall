@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CARDS } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticSequenceItem, SmoothImg } from './KineticText.jsx';
@@ -85,8 +85,40 @@ function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef 
 
 export default function SkillsDeck({ lang, onOpenProject }) {
   const cardRefs = useRef(SKILL_CARDS.map(() => React.createRef()));
+  const [activeNum, setActiveNum] = useState(SKILL_CARDS[0]?.num || '01');
+
+  useEffect(() => {
+    let raf = 0;
+    const updateActive = () => {
+      raf = 0;
+      let current = SKILL_CARDS[0]?.num || '01';
+      for (let i = 0; i < SKILL_CARDS.length; i += 1) {
+        const el = cardRefs.current[i]?.current;
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 190) {
+          current = SKILL_CARDS[i].num;
+        }
+      }
+      setActiveNum((prev) => (prev === current ? prev : current));
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   const scrollToFolder = (num) => {
+    setActiveNum(num);
     const el = document.getElementById(`skill-folder-${num}`);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -109,20 +141,34 @@ export default function SkillsDeck({ lang, onOpenProject }) {
           </div>
         </div>
 
-        {/* Clean static pill index above the deck */}
+        {/* Scroll-synced active pill index above the deck */}
         <div className="skills-jump-pills" role="tablist" aria-label="Jump to skill card">
-          {SKILL_CARDS.map((card) => (
-            <button
-              key={card.num}
-              type="button"
-              className="skill-jump-pill"
-              onClick={() => scrollToFolder(card.num)}
-              aria-label={`Jump to skill ${card.num}: ${card.titleMain[lang]}`}
-            >
-              <span>{card.num}</span>
-              <span>{card.titleMain[lang]}</span>
-            </button>
-          ))}
+          {SKILL_CARDS.map((card) => {
+            const isActive = activeNum === card.num;
+            return (
+              <button
+                key={card.num}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`skill-jump-pill${isActive ? ' is-active' : ''}`}
+                onClick={() => scrollToFolder(card.num)}
+                aria-label={`Jump to skill ${card.num}: ${card.titleMain[lang]}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeSkillJumpBg"
+                    className="skill-jump-active-bg"
+                    transition={{ type: 'spring', stiffness: 390, damping: 32 }}
+                  />
+                )}
+                <span className="skill-jump-pill-content">
+                  <span>{card.num}</span>
+                  <span>{card.titleMain[lang]}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* GPU-Optimized Stepped Stack with Static Frosted Blur Veil */}

@@ -4438,13 +4438,7 @@ html[data-theme="dark"] .nav-active-pill {
 .brand-ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerScroll 40s linear infinite;
   will-change: transform;
-}
-
-.brand-ticker-band:hover .brand-ticker-track,
-.brand-ticker-band:active .brand-ticker-track {
-  animation-play-state: paused;
 }
 
 .brand-ticker-group {
@@ -5948,6 +5942,373 @@ html[data-theme="dark"] .pastel-toast-check {
   pointer-events: none;
   z-index: 6;
   transition: opacity 240ms ease;
+}
+
+/* ==========================================================================
+   EDITORIAL MOTION & UI CRAFT SUITE (v2.1)
+   1. Circular Ripple View Transition Theme Switch
+   2. Architectural Blueprint Grid + Corner Crosshairs (+)
+   3. Rolling Editorial Button Label + Magnetic Wrap
+   4. Scroll-Synced Active Skills Jump Pill
+   5. Scroll-Linked Career Timeline Progress Rail
+   6. Interactive Footer Wordmark Parallax Wave
+   7. Desktop Contextual Editorial Cursor Pill
+   ========================================================================== */
+
+/* 1. Native Circular Ripple View Transition for Light <-> Dark Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 2. Architectural Blueprint Grid & Corner Crosshairs (+) */
+.has-blueprint {
+  position: relative;
+  overflow: clip;
+}
+
+.has-blueprint > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.blueprint-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --bp-x: 50%;
+  --bp-y: 35%;
+  --bp-spot: 0;
+}
+
+.blueprint-grid-base,
+.blueprint-grid-spot {
+  position: absolute;
+  inset: 0;
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(27, 32, 52, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 32, 52, 0.045) 1px, transparent 1px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+}
+
+.blueprint-grid-spot {
+  opacity: var(--bp-spot, 0);
+  transition: opacity 260ms ease;
+  background-image:
+    linear-gradient(to right, rgba(85, 102, 156, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(85, 102, 156, 0.14) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(circle 220px at var(--bp-x) var(--bp-y), #000 0%, transparent 72%);
+  mask-image: radial-gradient(circle 220px at var(--bp-x) var(--bp-y), #000 0%, transparent 72%);
+}
+
+html[data-theme="dark"] .blueprint-grid-base {
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 235, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 235, 0.048) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .blueprint-grid-spot {
+  background-image:
+    linear-gradient(to right, rgba(216, 231, 188, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 231, 188, 0.16) 1px, transparent 1px);
+}
+
+.blueprint-cross {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  opacity: 0.34;
+  user-select: none;
+}
+
+.blueprint-cross.is-tl { top: 14px; left: 16px; }
+.blueprint-cross.is-tr { top: 14px; right: 16px; }
+.blueprint-cross.is-bl { bottom: 14px; left: 16px; }
+.blueprint-cross.is-br { bottom: 14px; right: 16px; }
+
+.blueprint-spec-tag {
+  position: absolute;
+  bottom: 14px;
+  right: 38px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  opacity: 0.42;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .blueprint-grid-base,
+  .blueprint-grid-spot {
+    background-size: 36px 36px;
+  }
+  .blueprint-spec-tag {
+    display: none;
+  }
+}
+
+/* 3. Rolling Editorial Button Label & Magnetic Wrapper */
+.magnetic-wrap {
+  display: inline-flex;
+}
+
+.magnetic-wrap.magnetic-block {
+  display: flex;
+  width: 100%;
+}
+
+.magnetic-wrap.magnetic-block > .btn-editorial {
+  width: 100%;
+}
+
+.roll-lbl {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.roll-lbl-track {
+  display: grid;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.roll-lbl-main,
+.roll-lbl-clone {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+.roll-lbl-clone {
+  transform: translate3d(0, 118%, 0);
+}
+
+.has-roll:hover .roll-lbl-track,
+.has-roll:focus-visible .roll-lbl-track {
+  transform: translate3d(0, -118%, 0);
+}
+
+/* 4. Scroll-Synced Active Highlight on SkillsDeck Jump Pills */
+.skill-jump-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.skill-jump-pill-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skill-jump-active-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: #1B2034;
+}
+
+.skill-jump-pill.is-active {
+  color: #F7F4EE;
+  border-color: #1B2034;
+}
+
+.skill-jump-pill.is-active:hover {
+  background: transparent;
+  border-color: #1B2034;
+}
+
+html[data-theme="dark"] .skill-jump-active-bg {
+  background: #D8E7BC;
+}
+
+html[data-theme="dark"] .skill-jump-pill.is-active {
+  color: #1B2034;
+  border-color: #D8E7BC;
+}
+
+/* 5. Scroll-Linked Career Timeline Progress Rail */
+.timeline-rail-wrap {
+  position: relative;
+  padding-left: 1.45rem;
+}
+
+.timeline-rail-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  background: linear-gradient(180deg, var(--cobalt) 0%, #8FA96D 100%);
+  border-radius: inherit;
+}
+
+html[data-theme="dark"] .timeline-rail-fill {
+  background: linear-gradient(180deg, #D8E7BC 0%, #F3D0C0 100%);
+}
+
+.timeline-rail-wrap .timeline-item {
+  position: relative;
+  padding-inline: 0.75rem;
+  border-radius: var(--r-md);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.timeline-rail-wrap .timeline-item:hover {
+  background: rgba(27, 32, 52, 0.03);
+}
+
+html[data-theme="dark"] .timeline-rail-wrap .timeline-item:hover {
+  background: rgba(245, 242, 235, 0.035);
+}
+
+.timeline-node-dot {
+  position: absolute;
+  left: calc(-1.45rem + 2px);
+  top: 1.72rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 2px solid var(--cobalt);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.timeline-rail-wrap .timeline-item:hover .timeline-node-dot {
+  transform: scale(1.35);
+  background: var(--cobalt);
+}
+
+html[data-theme="dark"] .timeline-node-dot {
+  border-color: #D8E7BC;
+}
+
+html[data-theme="dark"] .timeline-rail-wrap .timeline-item:hover .timeline-node-dot {
+  background: #D8E7BC;
+}
+
+@media (max-width: 640px) {
+  .timeline-rail-wrap {
+    padding-left: 1.15rem;
+  }
+  .timeline-rail-wrap .timeline-item {
+    padding-inline: 0.4rem;
+  }
+  .timeline-node-dot {
+    left: calc(-1.15rem + 2px);
+    top: 1.55rem;
+  }
+}
+
+/* 6. Interactive Footer Wordmark Parallax & Letter Wave */
+.footer-wordmark-wave {
+  display: inline-flex;
+  align-items: baseline;
+  cursor: default;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.footer-wm-char {
+  display: inline-block;
+  transform-origin: bottom center;
+  transition: color 180ms ease;
+}
+
+.footer-wm-char:hover {
+  color: var(--cobalt);
+}
+
+html[data-theme="dark"] .footer-wm-char:hover {
+  color: #D8E7BC;
+}
+
+/* 7. Contextual Desktop Editorial Cursor Pill (pointer: fine only) */
+.ctx-cursor-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 450;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ctx-cursor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: #1B2034;
+  color: #F7F4EE;
+  border: 1px solid rgba(216, 231, 188, 0.45);
+  box-shadow: 0 12px 28px rgba(14, 18, 34, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .ctx-cursor-pill {
+  background: #D8E7BC;
+  color: #1B2034;
+  border-color: rgba(27, 32, 52, 0.22);
+}
+
+.ctx-cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #D8E7BC;
+}
+
+html[data-theme="dark"] .ctx-cursor-dot {
+  background: #1B2034;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-lbl-track,
+  .timeline-node-dot,
+  .blueprint-grid-spot {
+    transition: none;
+  }
+  .has-roll:hover .roll-lbl-track,
+  .has-roll:focus-visible .roll-lbl-track {
+    transform: none;
+  }
 }
 
 

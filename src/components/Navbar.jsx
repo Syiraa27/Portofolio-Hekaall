@@ -83,7 +83,7 @@ export default function Navbar({
               <button
                 type="button"
                 className="pill-mini-btn"
-                onClick={onToggleTheme}
+                onClick={(e) => onToggleTheme(e)}
                 aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               >
                 {theme === 'light' ? (
