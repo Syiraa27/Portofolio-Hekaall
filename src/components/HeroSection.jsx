@@ -1,5 +1,6 @@
 import React from 'react';
 import BackstagePass from './BackstagePass.jsx';
+import { AmbientHorizonSheen } from './AmbientMotion.jsx';
 import {
   KineticChars,
   KineticWordStream,
@@ -39,6 +40,7 @@ export default function HeroSection({ lang, onOpenCv }) {
 
   return (
     <section id="top" className="hero-cover has-blueprint">
+      <AmbientHorizonSheen />
       <BlueprintBackdrop
         label={lang === 'id' ? 'SKALA 1:100 · TATA RUANG & DIGITAL' : 'SCALE 1:100 · SPATIAL & DIGITAL'}
       />

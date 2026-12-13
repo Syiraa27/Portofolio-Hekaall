@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CARDS } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticSequenceItem, SmoothImg } from './KineticText.jsx';
+import { AmbientScrollPath } from './AmbientMotion.jsx';
 
 function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef }) {
   const hasNext = Boolean(nextCardRef);
@@ -84,6 +85,7 @@ function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef 
 }
 
 export default function SkillsDeck({ lang, onOpenProject }) {
+  const sectionRef = useRef(null);
   const cardRefs = useRef(SKILL_CARDS.map(() => React.createRef()));
   const [activeNum, setActiveNum] = useState(SKILL_CARDS[0]?.num || '01');
 
@@ -124,7 +126,8 @@ export default function SkillsDeck({ lang, onOpenProject }) {
   };
 
   return (
-    <section id="services" className="skills-cobalt-band">
+    <section ref={sectionRef} id="services" className="skills-cobalt-band">
+      <AmbientScrollPath hostRef={sectionRef} />
       <div className="wrap skills-stack-wrap">
         <div className="skills-cobalt-head">
           <div>

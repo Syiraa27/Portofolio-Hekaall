@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { SHOWCASES } from '../data/portfolioData.js';
 import { KineticChars, KineticWordStream, KineticMediaReveal, KineticSequenceItem, ParallaxImg, RollingLabel } from './KineticText.jsx';
+import { AmbientSpatialCubeStage } from './AmbientMotion.jsx';
 
 const SUITE_META = [
   { id: 'spatial', sticker: '3D Spatial', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
@@ -70,6 +71,7 @@ function TiltWorkCard({ children, className, onClick, index, stagger, immediate,
 
 export default function WorkShowcase({ lang, onOpenProject }) {
   const [filter, setFilter] = useState('all');
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
 
   const filters = [
@@ -107,7 +109,8 @@ export default function WorkShowcase({ lang, onOpenProject }) {
   }, [filter]);
 
   return (
-    <section id="work" className="work-midnight-band">
+    <section ref={sectionRef} id="work" className="work-midnight-band">
+      <AmbientSpatialCubeStage hostRef={sectionRef} />
       <div className="wrap">
         <div className="work-band-head">
           <div>
