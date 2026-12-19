@@ -37,8 +37,8 @@ export const SHOWCASES = {
       ]
     },
     cardDesc: {
-      en: 'Dancow Indonesia Cerdas (6 cities) gate design, indoor arena stages, booth zoning, merch mockups, and detailed POSM elevation specs.',
-      id: 'Desain gate Dancow Indonesia Cerdas (6 kota), panggung arena indoor, zoning booth, mockup merch, serta gambar kerja detail POSM.'
+      en: 'Dancow Indonesia Cerdas across 6 cities — gate design, indoor arena stages, booth zoning, merch mockups, and detailed POSM elevation specs.',
+      id: 'Desain gate Dancow Indonesia Cerdas di 6 kota, panggung arena indoor, zoning booth, mockup merch, serta gambar kerja detail POSM.'
     },
     modalDesc: {
       en: 'All 12 spatial renders and SketchUp dimension sheets from my 3D design portfolio, paired with the official 6-city Dancow roadshow schedule.',
@@ -84,7 +84,7 @@ export const SHOWCASES = {
       id: { prefix: 'Aplikasi utilitas game komersial untuk sistem sewa bulanan, dipasarkan hingga', italic: 'mancanegara.' }
     },
     meta: {
-      client: 'Independent Commercial Product (ID & Global Buyers)',
+      client: 'Independent Commercial Product · ID & Global Buyers',
       role: { en: 'Product Builder, UI/UX & Bilingual Support', id: 'Product Builder, UI/UX & Support ID/EN' },
       deliverables: { en: 'Mobile App UI, 57+ Modules, Customer Invoice, Server Logic', id: 'UI Aplikasi Mobile, 57+ Modul, Customer Invoice, Logic Server' },
       year: '2025 – 2026'
@@ -138,15 +138,15 @@ export const SHOWCASES = {
       id: ['Pevita', 'Hub']
     },
     title: {
-      en: 'Pevita Hub (Explicator Hub)',
-      id: 'Pevita Hub (Explicator Hub)'
+      en: 'Pevita Hub · Explicator',
+      id: 'Pevita Hub · Explicator'
     },
     tagline: {
       en: { prefix: 'Dedicated admin access to register buyer licenses, push broadcasts, and monitor latency on the', italic: 'server.' },
       id: { prefix: 'Akses admin untuk mengatur lisensi pembeli, kirim broadcast, dan pantau latensi di', italic: 'server.' }
     },
     meta: {
-      client: 'Pevita Operations (Internal Admin Suite)',
+      client: 'Pevita Operations · Internal Admin Suite',
       role: { en: 'Product Builder & Server Operations', id: 'Product Builder & Operasional Server' },
       deliverables: { en: 'License Manager, Raw Editor, Live Telemetry, Alerts', id: 'Manajer Lisensi, Editor Raw, Telemetri Live, Alert' },
       year: '2025 – 2026'
@@ -201,15 +201,15 @@ export const SHOWCASES = {
       id: ['Pevita', 'Store']
     },
     title: {
-      en: 'Pevita Store (Web Top-Up & Rental)',
-      id: 'Pevita Store (Web Top-Up & Sewa)'
+      en: 'Pevita Store · Web Top-Up & Rental',
+      id: 'Pevita Store · Web Top-Up & Sewa'
     },
     tagline: {
       en: { prefix: 'A bilingual web storefront with 2,567+ catalog assets, bundle cart, and automatic QRIS', italic: 'invoices.' },
       id: { prefix: 'Web toko dwibahasa dengan 2.567+ aset katalog, keranjang bundle, dan invoice QRIS', italic: 'otomatis.' }
     },
     meta: {
-      client: 'Pevita Workspace Official Store (store.pevitaworkspace.my.id)',
+      client: 'Pevita Workspace Official Store · store.pevitaworkspace.my.id',
       role: { en: 'Web Storefront Builder & Payment Flow', id: 'Builder Web Storefront & Alur Pembayaran' },
       deliverables: { en: 'React Web App, 24 Categories, Auto QRIS, ID/EN', id: 'Web App React, 24 Kategori, QRIS Otomatis, ID/EN' },
       year: '2026'
@@ -217,18 +217,18 @@ export const SHOWCASES = {
     story: {
       en: [
         { num: '01', label: 'The Brief', text: 'Buyers needed a fast self-serve web storefront to rent Pevita Workspace or Script GG and order Township top-up items without waiting for manual price checks.' },
-        { num: '02', label: 'The Execution', text: 'Built a mobile-first bilingual (ID/EN) web store at store.pevitaworkspace.my.id with 2,567+ visual assets across 24 categories, category bundles, cart checkout, and dynamic QRIS auto-verification.' },
+        { num: '02', label: 'The Execution', text: 'Built a mobile-first bilingual ID/EN web store at store.pevitaworkspace.my.id with 2,567+ visual assets across 24 categories, category bundles, cart checkout, and dynamic QRIS auto-verification.' },
         { num: '03', label: 'The Result', text: 'Live store supporting 3-digit unique QRIS invoice matching, local order history, international PayPal/Wise fallback, and one-tap WhatsApp order handoff.' }
       ],
       id: [
         { num: '01', label: 'Brief Proyek', text: 'Pelanggan membutuhkan web toko mandiri yang cepat untuk menyewa Pevita Workspace atau Script GG serta memesan layanan top-up item Township tanpa cek harga manual.' },
-        { num: '02', label: 'Eksekusi', text: 'Membangun toko web dwibahasa (ID/EN) di store.pevitaworkspace.my.id dengan 2.567+ aset visual dalam 24 kategori, paket bundling, keranjang checkout, dan verifikasi QRIS dinamis otomatis.' },
+        { num: '02', label: 'Eksekusi', text: 'Membangun toko web dwibahasa ID/EN di store.pevitaworkspace.my.id dengan 2.567+ aset visual dalam 24 kategori, paket bundling, keranjang checkout, dan verifikasi QRIS dinamis otomatis.' },
         { num: '03', label: 'Hasil', text: 'Toko web live dengan kode unik QRIS 3-digit otomatis, riwayat invoice lokal, opsi pembayaran internasional PayPal/Wise, serta kirim pesanan langsung ke WhatsApp.' }
       ]
     },
     cardDesc: {
-      en: 'Commercial top-up & app rental web store (store.pevitaworkspace.my.id): 2,567+ assets, 24 categories, bundle cart, and auto-verified dynamic QRIS.',
-      id: 'Web toko top-up & sewa aplikasi (store.pevitaworkspace.my.id): 2.567+ aset, 24 kategori, keranjang bundle, dan invoice QRIS dinamis otomatis.'
+      en: 'Commercial top-up & app rental web store at store.pevitaworkspace.my.id featuring 2,567+ assets, 24 categories, bundle cart, and auto-verified dynamic QRIS.',
+      id: 'Web toko top-up & sewa aplikasi di store.pevitaworkspace.my.id dengan 2.567+ aset, 24 kategori, keranjang bundle, dan invoice QRIS dinamis otomatis.'
     },
     modalDesc: {
       en: 'Self-serve commercial web store for Pevita Workspace rentals, Script GG VIP, and Township top-up items with dynamic QRIS checkout.',
@@ -261,15 +261,15 @@ export const SHOWCASES = {
       id: ['Explicator', 'Web']
     },
     title: {
-      en: 'Explicator Web (Team Project)',
-      id: 'Explicator Web (Proyek Tim)'
+      en: 'Explicator Web · Team Project',
+      id: 'Explicator Web · Proyek Tim'
     },
     tagline: {
       en: { prefix: 'A team-built browser workspace and admin portal bringing game-utility tools straight to the', italic: 'web.' },
       id: { prefix: 'Platform web kolaborasi tim yang membawa tool utilitas game dan panel akun langsung ke', italic: 'browser.' }
     },
     meta: {
-      client: 'Explicator Team (ex-tools.web.id)',
+      client: 'Explicator Team · ex-tools.web.id',
       role: { en: 'Team Product Contributor, Web Flows & Operations', id: 'Kontributor Tim Produk, Alur Web & Operasional' },
       deliverables: { en: 'Member Gateway, Web Dashboard, Changelog, Admin Panel', id: 'Gateway Login, Dashboard Web, Changelog, Panel Admin' },
       year: '2025 – 2026'
@@ -277,22 +277,22 @@ export const SHOWCASES = {
     story: {
       en: [
         { num: '01', label: 'The Brief', text: 'Alongside the mobile app, our team provided a browser-based platform so users can access game utilities from any device without installing an APK.' },
-        { num: '02', label: 'The Execution', text: 'Collaborated with the team to ship web services under explicator.web.id: ex-tools (member access gateway, modular game-utility dashboard, and release updates) and ex-panel for managing user license keys.' },
+        { num: '02', label: 'The Execution', text: 'Collaborated with the team to ship web services under explicator.web.id: ex-tools with member access gateway, modular game-utility dashboard, and release updates, alongside ex-panel for managing user license keys.' },
         { num: '03', label: 'The Result', text: 'A unified team web suite running v0.27.5 with active member utilities, structured changelogs, and an admin account provisioning panel that speeds up daily operations.' }
       ],
       id: [
         { num: '01', label: 'Brief Proyek', text: 'Selain versi aplikasi mobile, tim kami menghadirkan platform berbasis web agar pengguna bisa mengakses utilitas game dari perangkat apa saja tanpa perlu instalasi APK.' },
-        { num: '02', label: 'Eksekusi', text: 'Berkolaborasi bersama tim menghadirkan layanan web di bawah explicator.web.id: ex-tools (gateway akses member, dashboard utilitas modular, dan catatan update) serta ex-panel untuk mengatur License Key user.' },
+        { num: '02', label: 'Eksekusi', text: 'Berkolaborasi bersama tim menghadirkan layanan web di bawah explicator.web.id: ex-tools dengan gateway akses member, dashboard utilitas modular, dan catatan update, serta ex-panel untuk mengatur License Key user.' },
         { num: '03', label: 'Hasil', text: 'Suite web tim versi v0.27.5 yang rapi dengan utilitas aktif, timeline pembaruan terstruktur, serta panel provisioning akun admin yang mempercepat operasional harian.' }
       ]
     },
     cardDesc: {
-      en: 'Collaborative team web platform (ex-tools) featuring member access, a modular game-utility dashboard, release changelog, and admin account panel.',
-      id: 'Platform web kolaborasi tim (ex-tools) berisi akses member, dashboard utilitas game modular, changelog rilis, dan panel akun admin.'
+      en: 'Collaborative team web platform ex-tools featuring member access, a modular game-utility dashboard, release changelog, and admin account panel.',
+      id: 'Platform web kolaborasi tim ex-tools berisi akses member, dashboard utilitas game modular, changelog rilis, dan panel akun admin.'
     },
     modalDesc: {
-      en: 'Team-built web version of our game-utility ecosystem split across a member workspace (ex-tools) and an admin provisioning console (ex-panel).',
-      id: 'Versi web kolaborasi tim dari ekosistem utilitas game kami yang terbagi menjadi workspace member (ex-tools) dan panel admin (ex-panel).'
+      en: 'Team-built web version of our game-utility ecosystem split across the ex-tools member workspace and ex-panel admin provisioning console.',
+      id: 'Versi web kolaborasi tim dari ekosistem utilitas game kami yang terbagi menjadi workspace member ex-tools dan panel admin ex-panel.'
     },
     portrait: true,
     accent: 'lime',
@@ -325,7 +325,7 @@ export const SHOWCASES = {
       id: { prefix: 'Logistik lapangan, support tim FOH, dan momen konser yang dilaksanakan secara roadshow di', italic: 'enam kota berbeda.' }
     },
     meta: {
-      client: 'Djarum 76, Nestle Dancow, Samsung (#GalaxyS25), Himbara',
+      client: 'Djarum 76, Nestle Dancow, Samsung #GalaxyS25, Himbara',
       role: { en: 'PIC Logistic, Manpower & FOH Stage Support', id: 'PIC Logistik, Manpower & Support FOH' },
       deliverables: { en: '6-City Ops, Stage Load-In, 9 Mobile-Encoded Reels', id: 'Ops 6 Kota, Load-In Panggung, 9 Reel Lapangan' },
       year: '2024 – 2025'
@@ -343,8 +343,8 @@ export const SHOWCASES = {
       ]
     },
     cardDesc: {
-      en: 'FOH support & field logistics across Djarum 76 Festival IAK (6 cities), Dancow Indonesia Cerdas (6 cities), Samsung Quest (#GalaxyS25), and Himbara Gala.',
-      id: 'Support FOH & PIC logistik lapangan di Djarum 76 Festival IAK (6 kota), Dancow Indonesia Cerdas (6 kota), Samsung Quest (#GalaxyS25), dan Himbara Gala.'
+      en: 'FOH support & field logistics across 6 cities of Djarum 76 Festival IAK, 6 cities of Dancow Indonesia Cerdas, Samsung Quest #GalaxyS25, and Himbara Gala.',
+      id: 'Support FOH & PIC logistik lapangan di 6 kota Djarum 76 Festival IAK, 6 kota Dancow Indonesia Cerdas, Samsung Quest #GalaxyS25, dan Himbara Gala.'
     },
     modalDesc: {
       en: 'All 9 event clips encoded in mobile-compatible Baseline H.264 30fps alongside field photography from multi-city activations.',
@@ -375,8 +375,8 @@ export const CERTIFICATES = [
     num: '01',
     shortLabel: { en: 'BNN PPM', id: 'BNN PPM' },
     title: {
-      en: 'BNN Kab. Trenggalek (PPM)',
-      id: 'Piagam BNN Kab. Trenggalek (PPM)'
+      en: 'BNN Kab. Trenggalek · PPM',
+      id: 'Piagam BNN Kab. Trenggalek · PPM'
     },
     subtitle: {
       en: 'Student Professional Practice · BNNK Trenggalek',
@@ -386,8 +386,8 @@ export const CERTIFICATES = [
     date: { en: 'Oct 2022', id: 'Okt 2022' },
     badge: { en: 'PPM · BNNK', id: 'PPM · BNNK' },
     desc: {
-      en: 'Awarded for completing Praktik Profesi Mahasiswa (PPM) at BNN Kabupaten Trenggalek (5 Sep – 14 Oct 2022), No. PG/45/X/KA/PC.00/2022/BNNK.',
-      id: 'Piagam penghargaan atas pelaksanaan Praktik Profesi Mahasiswa (PPM) di Satker BNN Kabupaten Trenggalek (5 Sep – 14 Okt 2022), No. PG/45/X/KA/PC.00/2022/BNNK.'
+      en: 'Awarded for completing Praktik Profesi Mahasiswa at BNN Kabupaten Trenggalek, 5 Sep – 14 Oct 2022, No. PG/45/X/KA/PC.00/2022/BNNK.',
+      id: 'Piagam penghargaan atas pelaksanaan Praktik Profesi Mahasiswa di Satker BNN Kabupaten Trenggalek, 5 Sep – 14 Okt 2022, No. PG/45/X/KA/PC.00/2022/BNNK.'
     },
     src: 'assets/images/certificates/01-bnn-trenggalek.jpg',
     alt: 'Piagam Penghargaan Praktik Profesi Mahasiswa BNN Kabupaten Trenggalek atas nama M. Haeqal Haesyi',
@@ -432,8 +432,8 @@ export const CERTIFICATES = [
     date: { en: 'Sep 2022', id: 'Sep 2022' },
     badge: { en: 'Grade A', id: 'Nilai A' },
     desc: {
-      en: 'Completed Kuliah Kerja Nyata (KKN) Wave 2 Academic Year 2022/2023 (July – August 2022) with Grade A, issued by LP2M UIN Sayyid Ali Rahmatullah Tulungagung.',
-      id: 'Menyelesaikan Kuliah Kerja Nyata (KKN) Gelombang 2 Tahun Akademik 2022/2023 (Juli – Agustus 2022) dengan predikat Nilai A dari LP2M UIN Sayyid Ali Rahmatullah Tulungagung.'
+      en: 'Completed Kuliah Kerja Nyata Wave 2 Academic Year 2022/2023, July – August 2022, with Grade A, issued by LP2M UIN Sayyid Ali Rahmatullah Tulungagung.',
+      id: 'Menyelesaikan Kuliah Kerja Nyata Gelombang 2 Tahun Akademik 2022/2023, Juli – Agustus 2022, dengan predikat Nilai A dari LP2M UIN Sayyid Ali Rahmatullah Tulungagung.'
     },
     src: 'assets/images/certificates/03-kkn-uin-satu.jpg',
     alt: 'Sertifikat KKN Gelombang 2 Nilai A LP2M UIN SATU Tulungagung atas nama Mohammad Haeqal Haesyi',
@@ -444,8 +444,8 @@ export const CERTIFICATES = [
     num: '04',
     shortLabel: { en: 'SK HMJ BKI', id: 'SK HMJ BKI' },
     title: {
-      en: 'HMJ BKI Committee Decree (Infokom)',
-      id: 'SK Pengurus HMJ BKI (Infokom)'
+      en: 'HMJ BKI Committee Decree · Infokom',
+      id: 'SK Pengurus HMJ BKI · Infokom'
     },
     subtitle: {
       en: 'Information & Communication · Decree No. 79/2021',
@@ -455,16 +455,16 @@ export const CERTIFICATES = [
     date: { en: 'Feb 2021', id: 'Feb 2021' },
     badge: { en: '5-Page PDF', id: 'PDF 5 Hal' },
     desc: {
-      en: 'Dean Decree No. 79 of 2021 appointing M. Haeqal Haesyi as Member of the Information & Communication Division (Infokom), HMJ BKI Period 2021 (listed on Page 4 of the full decree).',
-      id: 'Keputusan Dekan FUAD No. 79 Tahun 2021 yang menetapkan M. Haeqal Haesyi sebagai Anggota Bidang Informasi dan Komunikasi (Infokom) HMJ BKI Periode 2021 (tercantum di Halaman 4 dokumen lengkap).'
+      en: 'Dean Decree No. 79 of 2021 appointing M. Haeqal Haesyi as Member of the Information & Communication Division, HMJ BKI Period 2021, listed on Page 4 of the full decree.',
+      id: 'Keputusan Dekan FUAD No. 79 Tahun 2021 yang menetapkan M. Haeqal Haesyi sebagai Anggota Bidang Informasi dan Komunikasi HMJ BKI Periode 2021, tercantum di Halaman 4 dokumen lengkap.'
     },
     src: 'assets/images/certificates/04-sk-hmj-bki-2021-p1.jpg',
     alt: 'Halaman 1 SK Dekan FUAD IAIN Tulungagung Nomor 79 Tahun 2021 tentang Pengurus HMJ BKI Periode 2021',
     portrait: true,
     fullPdf: 'assets/docs/SK-Kepengurusan-HMJ-BKI-2021.pdf',
     fullPdfLabel: {
-      en: 'Open Full SK (5-Page PDF) ↗',
-      id: 'Buka SK Lengkap (PDF 5 Hal.) ↗'
+      en: 'Open Full SK · 5-Page PDF ↗',
+      id: 'Buka SK Lengkap · PDF 5 Hal. ↗'
     }
   },
   {
@@ -479,7 +479,7 @@ export const CERTIFICATES = [
       en: 'S1 Bimbingan Konseling Islam · UIN SATU',
       id: 'S1 Bimbingan Konseling Islam · UIN SATU'
     },
-    issuer: 'BAN-PT (SK No. 4165/SK/BAN-PT/Ak.KP/S/V/2024)',
+    issuer: 'BAN-PT · SK No. 4165/SK/BAN-PT/Ak.KP/S/V/2024',
     date: { en: 'May 2024', id: 'Mei 2024' },
     badge: { en: 'Baik Sekali', id: 'Baik Sekali' },
     desc: {
@@ -514,7 +514,7 @@ export const SKILL_CARDS = [
     projectKey: 'spatial',
     kicker: { en: 'Fabrication Ready', id: 'Siap Produksi' },
     titleMain: { en: 'POSM &', id: 'POSM &' },
-    titleItalic: { en: 'Specs (cm)', id: 'Gambar Kerja' },
+    titleItalic: { en: 'CM Specs', id: 'Gambar Kerja' },
     desc: {
       en: '3-tier retail display stands, orthographic shop drawings, and branded merchandise 3D mockups.',
       id: 'Display stand 3 tingkat, gambar kerja ortografik, dan mockup 3D merchandise resmi untuk kebutuhan branding.'
@@ -561,8 +561,8 @@ export const SKILL_CARDS = [
     titleMain: { en: 'Field', id: 'Logistik' },
     titleItalic: { en: 'Logistics', id: 'Lapangan' },
     desc: {
-      en: 'General Affair, PIC Logistic, and FOH stage support across Djarum 76 Festival IAK (6 cities), Dancow (6 cities), Samsung Quest, and Himbara Gala Dinner.',
-      id: 'General Affair, PIC Logistik, dan dukungan tim panggung FOH di Djarum 76 Festival IAK (6 kota), Dancow (6 kota), Samsung Quest, serta Gala Dinner Himbara.'
+      en: 'General Affair, PIC Logistic, and FOH stage support across 6 cities of Djarum 76 Festival IAK, 6 cities of Dancow, Samsung Quest, and Himbara Gala Dinner.',
+      id: 'General Affair, PIC Logistik, dan dukungan tim panggung FOH di 6 kota Djarum 76 Festival IAK, 6 kota Dancow, Samsung Quest, serta Gala Dinner Himbara.'
     },
     tags: '6 Cities · FOH Stage · Manpower PIC',
     image: 'assets/images/field/djarum76-loadin.jpg',
@@ -576,8 +576,8 @@ export const SKILL_CARDS = [
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },
     titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
     desc: {
-      en: 'Commercial web store (Pevita Store) with auto QRIS & 2,567+ assets alongside the collaborative Explicator Web platform for domestic and international buyers.',
-      id: 'Web toko komersial (Pevita Store) dengan QRIS otomatis & 2.567+ aset bersama platform kolaborasi Explicator Web untuk pelanggan Indonesia maupun luar negeri.'
+      en: 'Commercial web store Pevita Store with auto QRIS & 2,567+ assets alongside the collaborative Explicator Web platform for domestic and international buyers.',
+      id: 'Web toko komersial Pevita Store dengan QRIS otomatis & 2.567+ aset bersama platform kolaborasi Explicator Web untuk pelanggan Indonesia maupun luar negeri.'
     },
     tags: 'Pevita Store · Explicator Web · React',
     image: 'assets/images/pevita-store/01-storefront.jpg',
@@ -591,8 +591,8 @@ export const TIMELINE = [
     role: 'Digital Product Builder & Team Ops',
     org: 'Pevita Suite, Store & Explicator Web',
     desc: {
-      en: 'Built and sold Pevita Workspace to Indonesian and international buyers, launched Pevita Store (store.pevitaworkspace.my.id) with 2,567+ catalog assets and auto QRIS checkout, collaborated on Explicator Web, and maintained server databases.',
-      id: 'Membangun dan memasarkan Pevita Workspace ke klien Indonesia dan luar negeri, merilis web Pevita Store (store.pevitaworkspace.my.id) dengan 2.567+ aset katalog dan checkout QRIS otomatis, berkolaborasi di Explicator Web, serta merawat database server.'
+      en: 'Built and sold Pevita Workspace to Indonesian and international buyers, launched Pevita Store at store.pevitaworkspace.my.id with 2,567+ catalog assets and auto QRIS checkout, collaborated on Explicator Web, and maintained server databases.',
+      id: 'Membangun dan memasarkan Pevita Workspace ke klien Indonesia dan luar negeri, merilis web Pevita Store di store.pevitaworkspace.my.id dengan 2.567+ aset katalog dan checkout QRIS otomatis, berkolaborasi di Explicator Web, serta merawat database server.'
     }
   },
   {
@@ -607,7 +607,7 @@ export const TIMELINE = [
   {
     year: '2024 - 2025',
     role: 'PIC Logistic · Festival 76 IAK',
-    org: 'Hartaka Indonesia (6 Cities)',
+    org: 'Hartaka Indonesia · 6 Cities',
     desc: {
       en: 'Coordinated field logistics and crew manpower supporting main stage rigs, FOH team support, and live festival operations across 6 Indonesian cities.',
       id: 'Mengoordinasikan logistik lapangan dan manpower kru panggung utama, support FOH, dan operasional festival live di 6 kota Indonesia.'
@@ -618,8 +618,8 @@ export const TIMELINE = [
     role: 'PIC Logistic · Dancow & Samsung',
     org: 'Hartaka Indonesia',
     desc: {
-      en: 'Directed venue logistics and manpower across 6 cities for Dancow Indonesia Cerdas and 2 cities for Samsung Quest (#GalaxyS25) commercial shoots.',
-      id: 'Mengelola logistik venue dan manpower di 6 kota untuk Dancow Indonesia Cerdas dan 2 kota untuk syuting komersial Samsung Quest (#GalaxyS25).'
+      en: 'Directed venue logistics and manpower across 6 cities for Dancow Indonesia Cerdas and 2 cities for Samsung Quest #GalaxyS25 commercial shoots.',
+      id: 'Mengelola logistik venue dan manpower di 6 kota untuk Dancow Indonesia Cerdas dan 2 kota untuk syuting komersial Samsung Quest #GalaxyS25.'
     }
   },
   {
@@ -636,8 +636,8 @@ export const TIMELINE = [
     role: 'S1 Bimbingan Konseling Islam',
     org: 'UIN SATU Tulungagung',
     desc: {
-      en: 'Prior education at MAN 1 Jombang (2016 - 2019) and MTsN Tambakberas (2013 - 2016). References: @Hartaka_Indonesia & @jalanjalanheppiii76.',
-      id: 'Pendidikan sebelumnya di MAN 1 Jombang (2016 - 2019) & MTsN Tambakberas (2013 - 2016). Referensi: @Hartaka_Indonesia & @jalanjalanheppiii76.'
+      en: 'Prior education at MAN 1 Jombang, 2016 - 2019, and MTsN Tambakberas, 2013 - 2016. References: @Hartaka_Indonesia & @jalanjalanheppiii76.',
+      id: 'Pendidikan sebelumnya di MAN 1 Jombang 2016 - 2019 & MTsN Tambakberas 2013 - 2016. Referensi: @Hartaka_Indonesia & @jalanjalanheppiii76.'
     }
   }
 ];

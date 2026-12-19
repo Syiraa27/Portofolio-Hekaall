@@ -76,9 +76,9 @@ export default function WorkShowcase({ lang, onOpenProject }) {
   const videoRef = useRef(null);
 
   const filters = [
-    { id: 'all', label: lang === 'id' ? 'Semua (6)' : 'All (6)' },
+    { id: 'all', label: lang === 'id' ? 'Semua · 6' : 'All · 6' },
     { id: 'spatial', label: '3D Spatial' },
-    { id: 'apps', label: lang === 'id' ? 'App & Web (4)' : 'Apps & Web (4)' },
+    { id: 'apps', label: lang === 'id' ? 'App & Web · 4' : 'Apps & Web · 4' },
     { id: 'reels', label: 'Reels' }
   ];
 

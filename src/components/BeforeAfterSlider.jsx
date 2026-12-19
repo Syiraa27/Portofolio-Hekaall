@@ -23,7 +23,7 @@ export default function BeforeAfterSlider({
       <div className="ba-compare-head">
         <div>
           <h3 className="ba-compare-title">
-            {lang === 'id' ? 'Gambar Kerja (cm) vs 3D Render' : 'Shop Drawing (cm) vs 3D Render'}
+            {lang === 'id' ? 'Gambar Kerja CM vs 3D Render' : 'Shop Drawing CM vs 3D Render'}
           </h3>
         </div>
         <span className="ba-compare-pct" aria-hidden="true">
@@ -74,7 +74,7 @@ export default function BeforeAfterSlider({
 
         {/* Corner Badges */}
         <span className="ba-pill ba-pill-left">
-          {lang === 'id' ? 'Gambar Kerja (cm)' : 'Shop Drawing (cm)'}
+          {lang === 'id' ? 'Gambar Kerja CM' : 'Shop Drawing CM'}
         </span>
         <span className="ba-pill ba-pill-right">
           {lang === 'id' ? '3D Render' : '3D Render'}

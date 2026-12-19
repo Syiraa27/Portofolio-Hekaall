@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { SKILL_CARDS } from '../data/portfolioData.js';
-import { KineticChars, KineticWordStream, KineticSequenceItem, SmoothImg } from './KineticText.jsx';
+import { KineticChars, KineticWordStream, SmoothImg } from './KineticText.jsx';
 import { AmbientScrollPath } from './AmbientMotion.jsx';
 
 function StackFolderCard({ card, idx, lang, onOpenProject, cardRef, nextCardRef }) {

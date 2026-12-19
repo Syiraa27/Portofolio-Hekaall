@@ -173,7 +173,6 @@ a {
 
 .site-header.is-scrolled {
   background: var(--header-bg);
-  backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
 }
 
@@ -2083,8 +2082,7 @@ html[data-theme="dark"] .field-err {
   gap: 0.75rem;
   padding: 0.42rem 0.5rem 0.42rem 1.2rem;
   border-radius: var(--r-pill);
-  background: rgba(12, 14, 43, 0.94);
-  backdrop-filter: blur(12px);
+  background: rgba(12, 14, 43, 0.96);
   border: 1.5px solid rgba(246, 240, 228, 0.14);
   box-shadow: 0 12px 32px rgba(12, 14, 43, 0.24);
   color: #F6F0E4;
@@ -3929,12 +3927,10 @@ html[data-theme="dark"] .remotion-scroll-bar {
 
 .kw-word-inner {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 .ks-word {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 .cs-chapter-sweep {
@@ -5249,7 +5245,11 @@ html[data-theme="dark"] .remotion-scroll-bar {
    CLEAN BOTTOM SWITCHER & TACTILE BUTTON SHEEN
    ========================================================= */
 
-/* 1. 60fps GPU-Composited Frosted Blur Veil on Stacked Skill Cards */
+.stack-folder-unit {
+  top: calc(16px + (var(--stack-index, 1) - 1) * 5px) !important;
+  scroll-margin-top: 24px;
+}
+
 .stack-folder-depth {
   transform-origin: center top;
   will-change: transform;
@@ -5258,8 +5258,19 @@ html[data-theme="dark"] .remotion-scroll-bar {
 
 .stack-folder-body {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 454px;
   overflow: hidden;
-  contain: layout style paint;
+  isolation: isolate;
+}
+
+.stack-folder-body .folder-copy {
+  flex: 1 1 auto;
+}
+
+.stack-folder-body .folder-card-foot {
+  margin-top: auto;
 }
 
 .stack-blur-veil {
@@ -5268,15 +5279,13 @@ html[data-theme="dark"] .remotion-scroll-bar {
   z-index: 8;
   pointer-events: none;
   border-radius: inherit;
-  background: rgba(223, 229, 242, 0.34);
-  backdrop-filter: blur(3.5px);
-  -webkit-backdrop-filter: blur(3.5px);
+  background: rgba(223, 229, 242, 0.44);
   will-change: opacity;
 }
 
 .stack-folder-body.is-midnight .stack-blur-veil,
 html[data-theme="dark"] .stack-blur-veil {
-  background: rgba(27, 32, 52, 0.44);
+  background: rgba(21, 25, 43, 0.56);
 }
 
 /* 2. Gentle Idle Lanyard Pendulum Sway */
@@ -5285,16 +5294,14 @@ html[data-theme="dark"] .stack-blur-veil {
   will-change: transform;
 }
 
-/* 3. Progressive Soft Blur-Up Image Reveal */
+/* 3. Progressive Opacity-Only Image Reveal (zero per-image blur rasterization) */
 .img-progressive {
   opacity: 0.01;
-  filter: blur(6px);
-  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .img-progressive.is-loaded {
   opacity: 1;
-  filter: blur(0px);
 }
 
 /* 4. Clean Single-Row Bottom Case-Study Switcher + Pastel Next Arrow */
@@ -6814,6 +6821,291 @@ html[data-theme="dark"] .footer-wave-runner {
   .footer-wave-runner {
     animation: none;
   }
+}
+
+/* ==========================================================================
+   MOBILE-LOCKED VIEWPORT SHELL & GPU REFINEMENT (Consistent on Mobile + Laptop)
+   ========================================================================== */
+
+#root {
+  width: min(460px, 100%);
+  min-height: 100dvh;
+  margin-inline: auto;
+  position: relative;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: min(460px, 100%);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.remotion-scroll-bar {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+body::after {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+@media (min-width: 500px) {
+  body {
+    background: #EAE5DB;
+  }
+  html[data-theme="dark"] body {
+    background: #121626;
+  }
+  #root {
+    border-inline: 1px solid var(--border);
+    box-shadow: 0 24px 72px rgba(27, 32, 52, 0.12);
+  }
+  html[data-theme="dark"] #root {
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Lock all grids, nav, cards, modals, and ambient framing to the mobile layout at all screen widths */
+.desktop-nav,
+.desktop-only,
+.pill-desktop-links,
+.pill-lime-cta {
+  display: none !important;
+}
+
+.mobile-only,
+.pill-lime-burger {
+  display: inline-flex !important;
+}
+
+.floating-nav-wrap {
+  padding-block: 0.5rem 0.1rem;
+}
+
+.hero-cover {
+  padding-top: 0.35rem;
+}
+
+.hero-meta-strip {
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.hero-stage-grid,
+.receipts-grid,
+.work-cards-grid,
+.contact-panel,
+.showcase-modal-grid,
+.juno-work-grid,
+.project-page-grid,
+.cert-gallery-grid {
+  grid-template-columns: 1fr;
+}
+
+.hero-stage-grid {
+  gap: 1.85rem;
+}
+
+.hero-right-col {
+  order: -1;
+  min-height: calc(100svh - 118px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+.hero-left-col {
+  padding-top: 0.75rem;
+}
+
+.pass-rig {
+  padding-top: 42px;
+}
+
+.pass-card-3d {
+  min-height: 444px;
+}
+
+.pass-portrait-wrap {
+  height: 234px;
+  min-height: 218px;
+  padding: 0.68rem 0.45rem 0;
+}
+
+.pass-face {
+  padding: 0.98rem;
+}
+
+.pass-slot {
+  margin-bottom: 0.68rem;
+}
+
+.hero-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-cta-row .btn-editorial {
+  width: 100%;
+  padding-inline: 0.7rem;
+  font-size: 0.86rem;
+}
+
+.hero-metrics-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.hero-metric-cell {
+  padding: 0.75rem 0.85rem;
+}
+
+.work-filter-bar {
+  gap: 0.18rem;
+  padding: 0.22rem;
+  max-width: 100%;
+}
+
+.work-filter-pill {
+  font-size: 0.75rem;
+  padding: 0 0.62rem;
+  min-height: 36px;
+}
+
+.juno-project-card {
+  transform: rotate(calc(var(--card-tilt, 0deg) * 0.65));
+}
+
+.cert-row-btn {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0.35rem 0.5rem;
+}
+
+.cert-row-badge {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 0.2rem;
+}
+
+.timeline-item {
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+}
+
+.tl-desc {
+  grid-column: 1;
+  margin-top: 0.2rem;
+}
+
+.timeline-rail-wrap {
+  padding-left: 1.15rem;
+}
+
+.timeline-rail-wrap .timeline-item {
+  padding-inline: 0.4rem;
+}
+
+.timeline-node-dot {
+  left: calc(-1.15rem + 2px);
+  top: 1.55rem;
+}
+
+.contact-form-col {
+  border-left: 0;
+  padding-left: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 1.35rem;
+}
+
+.form-grid-2,
+.form-btn-row {
+  grid-template-columns: 1fr;
+}
+
+.cs-meta-row {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+}
+
+.cs-gallery-grid {
+  grid-template-columns: 1fr;
+}
+
+.cs-gallery-grid.is-portrait-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cs-reel-thumbs {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.juno-menu-card {
+  max-width: min(432px, 100%);
+}
+
+.modal-backdrop {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.modal-panel {
+  width: min(460px, 100%);
+  max-height: 92dvh;
+  border-radius: 20px 20px 0 0;
+  border-bottom: 0;
+  padding: 0 1rem max(1.35rem, env(safe-area-inset-bottom));
+}
+
+.blueprint-grid-base,
+.blueprint-grid-spot {
+  background-size: 36px 36px;
+}
+
+.blueprint-spec-tag {
+  display: none;
+}
+
+.ambient-cube-slot.is-top-right {
+  top: 1.6rem;
+  right: -1.4rem;
+  --cube-size: 114px;
+  --cube-half: 57px;
+}
+
+.ambient-cube-slot.is-mid-left {
+  top: 48%;
+  left: -1.6rem;
+  --cube-size: 96px;
+  --cube-half: 48px;
+}
+
+.ambient-cube-slot.is-bottom-right {
+  bottom: 1.4rem;
+  right: -1.1rem;
+  --cube-size: 88px;
+  --cube-half: 44px;
+}
+
+.ambient-cert-rings {
+  justify-content: center;
+  padding-right: 0;
+}
+
+.cert-rings-svg {
+  width: 340px;
+  height: 340px;
+  opacity: 0.32;
 }
 
 
