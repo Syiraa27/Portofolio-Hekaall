@@ -31,7 +31,7 @@ export default function HeroSection({ lang, onOpenCv }) {
   const metrics = [
     { target: 10, suffix: '+', pad: 0, label: lang === 'id' ? 'Kota Roadshow' : 'Roadshow Cities' },
     { target: 57, suffix: '+', pad: 0, label: lang === 'id' ? 'Modul App' : 'App Modules' },
-    { target: 5, suffix: '', pad: 2, label: lang === 'id' ? 'Studi Kasus' : 'Case Studies' },
+    { target: 6, suffix: '', pad: 2, label: lang === 'id' ? 'Studi Kasus' : 'Case Studies' },
     { target: 5, suffix: '', pad: 2, label: lang === 'id' ? 'Sertifikat Resmi' : 'Verified Certs' }
   ];
   const heroDesc =

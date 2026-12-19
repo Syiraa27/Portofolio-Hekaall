@@ -141,6 +141,7 @@ export default function CvModal({ open, lang, onClose }) {
                   <ul className="ats-list">
                     <li>Built, packaged, and sold <em>Pevita Workspace</em> (commercial monthly-rental game utility &amp; boost app with 57+ modules, server logic &amp; bridging, UI customization, app rebuilds, bug fixes, and customer invoicing) to buyers in Indonesia and abroad.</li>
                     <li>Built <em>Pevita Hub (Explicator Hub)</em> mobile admin access app to manage VIP/trial buyer license keys &amp; EXIDs, sync server logic configs, push maintenance broadcasts, and monitor server traffic.</li>
+                    <li>Built <em>Pevita Store</em> (<code>store.pevitaworkspace.my.id</code>), a bilingual (ID/EN) commercial web storefront featuring 2,567+ catalog assets across 24 categories, bundle cart checkout, and auto-verified dynamic QRIS invoices.</li>
                     <li>Collaborated with the team on <em>Explicator Web</em> (<code>ex-tools.explicator.web.id</code> &amp; <code>ex-panel.explicator.web.id</code>), a browser-based game utility workspace, release changelog, and admin account provisioning portal.</li>
                     <li>Handled server-side logic setup, custom domain deployment (including <code>hekaall.my.id</code> with HTTPS), routine updates, and bilingual (ID/EN) troubleshooting.</li>
                   </ul>

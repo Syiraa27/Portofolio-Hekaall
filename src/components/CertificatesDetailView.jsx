@@ -12,7 +12,7 @@ import {
 } from './KineticText.jsx';
 import EditorialLightbox from './EditorialLightbox.jsx';
 
-const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
+const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'store', 'explicator', 'reels'];
 
 export default function CertificatesDetailView({
   lang,
@@ -428,9 +428,11 @@ export default function CertificatesDetailView({
                         ? 'Workspace'
                         : key === 'hub'
                           ? 'Hub'
-                          : key === 'explicator'
-                            ? 'Web'
-                            : 'Reels'}
+                          : key === 'store'
+                            ? 'Store'
+                            : key === 'explicator'
+                              ? 'Web'
+                              : 'Reels'}
                   </span>
                 </button>
               ))}

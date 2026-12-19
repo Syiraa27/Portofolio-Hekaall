@@ -16,6 +16,7 @@ const TICKER_ITEMS = [
   'Samsung Quest #GalaxyS25',
   'Himbara Gala Dinner',
   'Sukun Indonesia',
+  'Pevita Store',
   'Pevita Workspace',
   'Pevita Hub',
   'Explicator Web',

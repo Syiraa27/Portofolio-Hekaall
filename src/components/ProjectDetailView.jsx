@@ -14,7 +14,7 @@ import {
 import BeforeAfterSlider from './BeforeAfterSlider.jsx';
 import EditorialLightbox from './EditorialLightbox.jsx';
 
-const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'explicator', 'reels'];
+const SUITE_KEYS = ['spatial', 'workspace', 'hub', 'store', 'explicator', 'reels'];
 
 export default function ProjectDetailView({ projectKey, lang, onSelectProject, onBack }) {
   const suite = SHOWCASES[projectKey];
@@ -143,7 +143,24 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
               { dt: lang === 'id' ? 'Klien' : 'Client', dd: suite.meta.client },
               { dt: lang === 'id' ? 'Peran' : 'Role', dd: suite.meta.role[lang] },
               { dt: lang === 'id' ? 'Cakupan' : 'Deliverables', dd: suite.meta.deliverables[lang] },
-              { dt: lang === 'id' ? 'Tahun' : 'Year', dd: suite.meta.year }
+              { dt: lang === 'id' ? 'Tahun' : 'Year', dd: suite.meta.year },
+              ...(suite.liveUrl
+                ? [
+                    {
+                      dt: lang === 'id' ? 'Tautan Live' : 'Live URL',
+                      dd: (
+                        <a
+                          href={suite.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cs-live-link"
+                        >
+                          {suite.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗
+                        </a>
+                      )
+                    }
+                  ]
+                : [])
             ].map((row, rIdx) => (
               <KineticSequenceItem
                 key={`${suite.id}-meta-${rIdx}`}
@@ -405,9 +422,11 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
                         ? 'Workspace'
                         : key === 'hub'
                           ? 'Hub'
-                          : key === 'explicator'
-                            ? 'Web'
-                            : 'Reels'}
+                          : key === 'store'
+                            ? 'Store'
+                            : key === 'explicator'
+                              ? 'Web'
+                              : 'Reels'}
                   </span>
                 </button>
               ))}

@@ -182,13 +182,78 @@ export const SHOWCASES = {
       { type: 'image', label: '05 Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Device notification and login monitor feed' }
     ]
   },
+  store: {
+    id: 'store',
+    caseNumber: '04',
+    category: 'E-Commerce Web App',
+    categoryId: 'Web Store & Top-Up',
+    filterGroup: 'apps',
+    kicker: '04 · Commercial Web Store',
+    liveUrl: 'https://store.pevitaworkspace.my.id/',
+    liveLabel: {
+      en: 'Visit Live Store ↗',
+      id: 'Buka Toko Live ↗'
+    },
+    titleLines: {
+      en: ['Pevita', 'Store'],
+      id: ['Pevita', 'Store']
+    },
+    title: {
+      en: 'Pevita Store (Web Top-Up & Rental)',
+      id: 'Pevita Store (Web Top-Up & Sewa)'
+    },
+    tagline: {
+      en: { prefix: 'A bilingual web storefront with 2,567+ catalog assets, bundle cart, and automatic QRIS', italic: 'invoices.' },
+      id: { prefix: 'Web toko dwibahasa dengan 2.567+ aset katalog, keranjang bundle, dan invoice QRIS', italic: 'otomatis.' }
+    },
+    meta: {
+      client: 'Pevita Workspace Official Store (store.pevitaworkspace.my.id)',
+      role: { en: 'Web Storefront Builder & Payment Flow', id: 'Builder Web Storefront & Alur Pembayaran' },
+      deliverables: { en: 'React Web App, 24 Categories, Auto QRIS, ID/EN', id: 'Web App React, 24 Kategori, QRIS Otomatis, ID/EN' },
+      year: '2026'
+    },
+    story: {
+      en: [
+        { num: '01', label: 'The Brief', text: 'Buyers needed a fast self-serve web storefront to rent Pevita Workspace or Script GG and order Township top-up items without waiting for manual price checks.' },
+        { num: '02', label: 'The Execution', text: 'Built a mobile-first bilingual (ID/EN) web store at store.pevitaworkspace.my.id with 2,567+ visual assets across 24 categories, category bundles, cart checkout, and dynamic QRIS auto-verification.' },
+        { num: '03', label: 'The Result', text: 'Live store supporting 3-digit unique QRIS invoice matching, local order history, international PayPal/Wise fallback, and one-tap WhatsApp order handoff.' }
+      ],
+      id: [
+        { num: '01', label: 'Brief Proyek', text: 'Pelanggan membutuhkan web toko mandiri yang cepat untuk menyewa Pevita Workspace atau Script GG serta memesan layanan top-up item Township tanpa cek harga manual.' },
+        { num: '02', label: 'Eksekusi', text: 'Membangun toko web dwibahasa (ID/EN) di store.pevitaworkspace.my.id dengan 2.567+ aset visual dalam 24 kategori, paket bundling, keranjang checkout, dan verifikasi QRIS dinamis otomatis.' },
+        { num: '03', label: 'Hasil', text: 'Toko web live dengan kode unik QRIS 3-digit otomatis, riwayat invoice lokal, opsi pembayaran internasional PayPal/Wise, serta kirim pesanan langsung ke WhatsApp.' }
+      ]
+    },
+    cardDesc: {
+      en: 'Commercial top-up & app rental web store (store.pevitaworkspace.my.id): 2,567+ assets, 24 categories, bundle cart, and auto-verified dynamic QRIS.',
+      id: 'Web toko top-up & sewa aplikasi (store.pevitaworkspace.my.id): 2.567+ aset, 24 kategori, keranjang bundle, dan invoice QRIS dinamis otomatis.'
+    },
+    modalDesc: {
+      en: 'Self-serve commercial web store for Pevita Workspace rentals, Script GG VIP, and Township top-up items with dynamic QRIS checkout.',
+      id: 'Web toko komersial mandiri untuk sewa Pevita Workspace, Script GG VIP, dan layanan top-up Township dengan checkout QRIS dinamis.'
+    },
+    portrait: true,
+    accent: 'coral',
+    countLabel: { en: '8 Web Screens', id: '8 Layar Web' },
+    defaultIndex: 0,
+    items: [
+      { type: 'image', label: '01 Storefront', src: 'assets/images/pevita-store/01-storefront.jpg', alt: 'Pevita Store home screen showing rental plans, search, and Township asset metrics' },
+      { type: 'image', label: '02 24 Categories', src: 'assets/images/pevita-store/02-catalog-categories.jpg', alt: 'Pevita Store 24-category Township services and visual assets catalog grid' },
+      { type: 'image', label: '03 Pro Rental', src: 'assets/images/pevita-store/03-pro-rental.jpg', alt: 'Pevita Workspace Pro Rental product page with 16 preview screens and plan selector' },
+      { type: 'image', label: '04 Script GG VIP', src: 'assets/images/pevita-store/04-script-gg-vip.jpg', alt: 'Script GG All-in-One VIP product detail page with setup guide and 14 preview screens' },
+      { type: 'image', label: '05 Item Catalog', src: 'assets/images/pevita-store/05-coupons-grid.jpg', alt: 'Coupons category grid with custom item additions and Rp 50.000 category bundle' },
+      { type: 'image', label: '06 Cart Bundle', src: 'assets/images/pevita-store/06-cart-bundle.jpg', alt: 'Pevita Store cart view showing bundled coupon selection and estimated total' },
+      { type: 'image', label: '07 Checkout Flow', src: 'assets/images/pevita-store/07-checkout-qris.jpg', alt: 'Checkout form with Township invite code, WhatsApp number, Auto QRIS, and international payment options' },
+      { type: 'image', label: '08 Auto QRIS Invoice', src: 'assets/images/pevita-store/08-invoice-dynamic-qris.jpg', alt: 'Dynamic QRIS payment invoice with 3-digit unique amount, timer, and WhatsApp confirmation' }
+    ]
+  },
   explicator: {
     id: 'explicator',
-    caseNumber: '04',
+    caseNumber: '05',
     category: 'Team Web Platform',
     categoryId: 'Platform Web Tim',
     filterGroup: 'apps',
-    kicker: '04 · Team Web Platform',
+    kicker: '05 · Team Web Platform',
     titleLines: {
       en: ['Explicator', 'Web'],
       id: ['Explicator', 'Web']
@@ -240,11 +305,11 @@ export const SHOWCASES = {
   },
   reels: {
     id: 'reels',
-    caseNumber: '05',
+    caseNumber: '06',
     category: 'Field Production',
     categoryId: 'Produksi Lapangan',
     filterGroup: 'reels',
-    kicker: '05 · Live Field Reels',
+    kicker: '06 · Live Field Reels',
     titleLines: {
       en: ['Field', 'Production'],
       id: ['Produksi', 'Lapangan']
@@ -504,16 +569,16 @@ export const SKILL_CARDS = [
   {
     num: '06',
     theme: 'sky',
-    projectKey: 'explicator',
-    kicker: { en: 'Team Web & Bilingual Care', id: 'Web Tim & Layanan ID/EN' },
+    projectKey: 'store',
+    kicker: { en: 'Web Store & Team Platform', id: 'Web Store & Platform Tim' },
     titleMain: { en: 'Web Builds &', id: 'Web UI &' },
     titleItalic: { en: 'Client Care', id: 'Layanan Klien' },
     desc: {
-      en: 'Collaborative team web utility platform (Explicator Web) built as a game-utility suite focused on reaching international customers.',
-      id: 'Platform utilitas web kolaborasi tim (Explicator Web) sebagai penunjang utilitas game yang berfokus menjangkau customer luar negeri.'
+      en: 'Commercial web store (Pevita Store) with auto QRIS & 2,567+ assets alongside the collaborative Explicator Web platform for domestic and international buyers.',
+      id: 'Web toko komersial (Pevita Store) dengan QRIS otomatis & 2.567+ aset bersama platform kolaborasi Explicator Web untuk pelanggan Indonesia maupun luar negeri.'
     },
-    tags: 'Explicator Web · React · ID/EN',
-    image: 'assets/images/explicator-web/02-dashboard.jpg',
+    tags: 'Pevita Store · Explicator Web · React',
+    image: 'assets/images/pevita-store/01-storefront.jpg',
     portrait: true
   }
 ];
@@ -522,10 +587,10 @@ export const TIMELINE = [
   {
     year: '2025 - 2026',
     role: 'Digital Product Builder & Team Ops',
-    org: 'Pevita Suite & Explicator Web (Team)',
+    org: 'Pevita Suite, Store & Explicator Web',
     desc: {
-      en: 'Built and sold Pevita Workspace to Indonesian and international buyers, collaborated with the team on Explicator Web (ex-tools & ex-panel.explicator.web.id) for browser-based game utilities and account panels, and maintained server databases.',
-      id: 'Membangun dan memasarkan Pevita Workspace ke klien Indonesia dan luar negeri, serta berkolaborasi tim membangun Explicator Web (ex-tools & ex-panel.explicator.web.id) untuk utilitas game berbasis web, panel akun, serta merawat database server.'
+      en: 'Built and sold Pevita Workspace to Indonesian and international buyers, launched Pevita Store (store.pevitaworkspace.my.id) with 2,567+ catalog assets and auto QRIS checkout, collaborated on Explicator Web, and maintained server databases.',
+      id: 'Membangun dan memasarkan Pevita Workspace ke klien Indonesia dan luar negeri, merilis web Pevita Store (store.pevitaworkspace.my.id) dengan 2.567+ aset katalog dan checkout QRIS otomatis, berkolaborasi di Explicator Web, serta merawat database server.'
     }
   },
   {

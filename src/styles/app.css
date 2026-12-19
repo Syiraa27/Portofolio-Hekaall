@@ -2412,6 +2412,51 @@ html[data-theme="dark"] .field-err {
   transform: translateY(-1px);
 }
 
+.juno-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.juno-card-actions .juno-view-btn {
+  margin-top: 0;
+}
+
+.juno-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 1.05rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid rgba(27, 32, 52, 0.22);
+  background: transparent;
+  color: #1B2034;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 150ms ease;
+}
+
+.juno-live-btn:hover {
+  border-color: #1B2034;
+  background: rgba(27, 32, 52, 0.06);
+  transform: translateY(-1px);
+}
+
+.cs-live-link {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="dark"] .cs-live-link {
+  color: var(--lime);
+}
+
 /* =========================================================
    Cobalt Slideable File-Folder Skills Deck
    ========================================================= */

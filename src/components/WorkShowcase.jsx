@@ -8,8 +8,9 @@ const SUITE_META = [
   { id: 'spatial', sticker: '3D Spatial', stickerTone: 'lime', year: '2024 – 2025', tilt: -1.4 },
   { id: 'workspace', sticker: 'Mobile App', stickerTone: 'coral', year: '2025 – 2026', tilt: 1.4 },
   { id: 'hub', sticker: 'Admin Hub', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
-  { id: 'explicator', sticker: 'Team Web', stickerTone: 'lime', year: '2025 – 2026', tilt: 1.2 },
-  { id: 'reels', sticker: 'Live Reels', stickerTone: 'coral', year: '2024 – 2025', tilt: -1.2 }
+  { id: 'store', sticker: 'Web Store', stickerTone: 'coral', year: '2026', tilt: 1.2 },
+  { id: 'explicator', sticker: 'Team Web', stickerTone: 'lime', year: '2025 – 2026', tilt: -1.2 },
+  { id: 'reels', sticker: 'Live Reels', stickerTone: 'coral', year: '2024 – 2025', tilt: 1.2 }
 ];
 
 function TiltWorkCard({ children, className, onClick, index, stagger, immediate, cursorLabel }) {
@@ -75,9 +76,9 @@ export default function WorkShowcase({ lang, onOpenProject }) {
   const videoRef = useRef(null);
 
   const filters = [
-    { id: 'all', label: lang === 'id' ? 'Semua (5)' : 'All (5)' },
+    { id: 'all', label: lang === 'id' ? 'Semua (6)' : 'All (6)' },
     { id: 'spatial', label: '3D Spatial' },
-    { id: 'apps', label: lang === 'id' ? 'App & Web (3)' : 'Apps & Web (3)' },
+    { id: 'apps', label: lang === 'id' ? 'App & Web (4)' : 'Apps & Web (4)' },
     { id: 'reels', label: 'Reels' }
   ];
 
@@ -115,7 +116,7 @@ export default function WorkShowcase({ lang, onOpenProject }) {
         <div className="work-band-head">
           <div>
             <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-              {lang === 'id' ? '2024 – 2026 · 05 Proyek Terpisah' : '2024 – 2026 · 05 Separated Projects'}
+              {lang === 'id' ? '2024 – 2026 · 06 Proyek Terpisah' : '2024 – 2026 · 06 Separated Projects'}
             </KineticSequenceItem>
             <KineticChars
               as="h2"
@@ -214,17 +215,31 @@ export default function WorkShowcase({ lang, onOpenProject }) {
                     triggerKey={`card-d-${meta.id}-${filter}-${lang}`}
                   />
 
-                  <button
-                    type="button"
-                    className="juno-view-btn has-roll"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenProject(meta.id);
-                    }}
-                  >
-                    <RollingLabel>{lang === 'id' ? 'Buka Proyek' : 'View Project'}</RollingLabel>
-                    <span aria-hidden="true">↗</span>
-                  </button>
+                  <div className="juno-card-actions">
+                    <button
+                      type="button"
+                      className="juno-view-btn has-roll"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenProject(meta.id);
+                      }}
+                    >
+                      <RollingLabel>{lang === 'id' ? 'Buka Proyek' : 'View Project'}</RollingLabel>
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                    {suite.liveUrl && (
+                      <a
+                        className="juno-live-btn"
+                        href={suite.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <span>{lang === 'id' ? 'Web Live' : 'Live Site'}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </TiltWorkCard>
             );
