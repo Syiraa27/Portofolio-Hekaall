@@ -173,6 +173,8 @@ a {
 
 .site-header.is-scrolled {
   background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
 }
 
@@ -2082,7 +2084,9 @@ html[data-theme="dark"] .field-err {
   gap: 0.75rem;
   padding: 0.42rem 0.5rem 0.42rem 1.2rem;
   border-radius: var(--r-pill);
-  background: rgba(12, 14, 43, 0.96);
+  background: rgba(12, 14, 43, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(246, 240, 228, 0.14);
   box-shadow: 0 12px 32px rgba(12, 14, 43, 0.24);
   color: #F6F0E4;
@@ -5279,13 +5283,15 @@ html[data-theme="dark"] .remotion-scroll-bar {
   z-index: 8;
   pointer-events: none;
   border-radius: inherit;
-  background: rgba(223, 229, 242, 0.44);
+  background: rgba(223, 229, 242, 0.34);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(3.5px);
   will-change: opacity;
 }
 
 .stack-folder-body.is-midnight .stack-blur-veil,
 html[data-theme="dark"] .stack-blur-veil {
-  background: rgba(21, 25, 43, 0.56);
+  background: rgba(21, 25, 43, 0.46);
 }
 
 /* 2. Gentle Idle Lanyard Pendulum Sway */
@@ -5294,14 +5300,16 @@ html[data-theme="dark"] .stack-blur-veil {
   will-change: transform;
 }
 
-/* 3. Progressive Opacity-Only Image Reveal (zero per-image blur rasterization) */
+/* 3. Progressive Soft Blur-Up Image Reveal */
 .img-progressive {
   opacity: 0.01;
-  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(6px);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .img-progressive.is-loaded {
   opacity: 1;
+  filter: blur(0px);
 }
 
 /* 4. Clean Single-Row Bottom Case-Study Switcher + Pastel Next Arrow */
