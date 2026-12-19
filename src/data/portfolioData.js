@@ -111,7 +111,7 @@ export const SHOWCASES = {
     },
     portrait: true,
     accent: 'lime',
-    countLabel: { en: '9 Screens', id: '9 Layar' },
+    countLabel: { en: '10 Screens', id: '10 Layar' },
     defaultIndex: 1,
     items: [
       { type: 'image', label: '01 Broadcast', src: 'assets/images/pevita-workspace/01-broadcast.jpg', alt: 'Official broadcast and changelog popup inside Pevita Workspace' },
@@ -122,7 +122,8 @@ export const SHOWCASES = {
       { type: 'image', label: '06 Customers', src: 'assets/images/pevita-workspace/06-customers.jpg', alt: 'Customer accounts manager screen' },
       { type: 'image', label: '07 Server Stack', src: 'assets/images/pevita-workspace/07-multi-cloud.jpg', alt: 'Server logic and hosting infrastructure overview inside Pevita Workspace' },
       { type: 'image', label: '08 Credentials', src: 'assets/images/pevita-workspace/08-credentials.jpg', alt: 'Account credentials and digital QR card view' },
-      { type: 'image', label: '09 Perks Buffs', src: 'assets/images/pevita-workspace/09-perks-buffs.jpg', alt: 'Perks, buffs, and event token preset controls' }
+      { type: 'image', label: '09 Perks Buffs', src: 'assets/images/pevita-workspace/09-perks-buffs.jpg', alt: 'Perks, buffs, and event token preset controls' },
+      { type: 'image', label: '10 Invoice Studio', src: 'assets/images/pevita-workspace/10-invoice-studio.jpg', alt: 'Custom Invoice Studio inside Pevita Workspace for store branding, itemized pricing, HTML export, and shareable invoice links' }
     ]
   },
   hub: {
@@ -172,14 +173,15 @@ export const SHOWCASES = {
     },
     portrait: true,
     accent: 'coral',
-    countLabel: { en: '5 Screens', id: '5 Layar' },
+    countLabel: { en: '6 Screens', id: '6 Layar' },
     defaultIndex: 0,
     items: [
       { type: 'image', label: '01 Licenses', src: 'assets/images/pevita-hub/01-licenses.jpg', alt: 'Explicator Hub license counters and registration form' },
       { type: 'image', label: '02 Raw Editor', src: 'assets/images/pevita-hub/02-editor.jpg', alt: 'Direct logic script and license key raw editor' },
       { type: 'image', label: '03 Controls', src: 'assets/images/pevita-hub/03-controls.jpg', alt: 'Remote maintenance mode toggle and broadcast editor' },
       { type: 'image', label: '04 Live Traffic', src: 'assets/images/pevita-hub/04-traffic.jpg', alt: 'Server latency monitor and live traffic telemetry panel' },
-      { type: 'image', label: '05 Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Device notification and login monitor feed' }
+      { type: 'image', label: '05 Login Alerts', src: 'assets/images/pevita-hub/05-alerts.jpg', alt: 'Device notification and login monitor feed' },
+      { type: 'image', label: '06 Diagnostic Pipeline', src: 'assets/images/pevita-hub/06-diagnostic-pipeline.jpg', alt: 'Explicator Hub 6-stage real-time authorization and diagnostic pipeline verification' }
     ]
   },
   store: {
