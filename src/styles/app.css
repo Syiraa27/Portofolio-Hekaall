@@ -4483,7 +4483,19 @@ html[data-theme="dark"] .nav-active-pill {
 .brand-ticker-track {
   display: flex;
   width: max-content;
+  animation: tickerScroll 42s linear infinite;
   will-change: transform;
+}
+
+.brand-ticker-band:hover .brand-ticker-track,
+.brand-ticker-band:active .brand-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-ticker-track {
+    animation: none;
+  }
 }
 
 .brand-ticker-group {
@@ -4885,13 +4897,31 @@ html[data-theme="dark"] .lanyard-attached-clasp {
 }
 
 .pass-back {
-  background: #232942;
-  color: #F5F2EB;
-  border: 1.5px solid rgba(245, 242, 235, 0.18);
+  background: #FFFDF9;
+  color: #1B2034;
+  border: 1.5px solid rgba(27, 32, 52, 0.16);
+}
+
+.pass-back .pass-slot {
+  background: #EFEAE0;
+  border: 1px solid rgba(27, 32, 52, 0.18);
+}
+
+.pass-back .pass-rules-head p {
+  color: #1B2034;
+}
+
+.pass-back .pass-rules-list li {
+  color: #343A52;
+  border-bottom: 1px solid rgba(27, 32, 52, 0.12);
 }
 
 .pass-back .rule-num {
-  color: #D8E7BC;
+  color: #55669C;
+}
+
+.pass-back .pass-back-foot {
+  color: #5F6680;
 }
 
 html[data-theme="dark"] .pass-front {
@@ -4904,7 +4934,31 @@ html[data-theme="dark"] .pass-front .pass-foot {
 }
 
 html[data-theme="dark"] .pass-back {
-  background: #2D3554;
+  background: #252C47;
+  color: #F5F2EB;
+  border: 1.5px solid rgba(245, 242, 235, 0.2);
+}
+
+html[data-theme="dark"] .pass-back .pass-slot {
+  background: #1B2034;
+  border: 1px solid rgba(245, 242, 235, 0.22);
+}
+
+html[data-theme="dark"] .pass-back .pass-rules-head p,
+html[data-theme="dark"] .pass-back .pass-rules-list li {
+  color: #F5F2EB;
+}
+
+html[data-theme="dark"] .pass-back .pass-rules-list li {
+  border-bottom-color: rgba(245, 242, 235, 0.16);
+}
+
+html[data-theme="dark"] .pass-back .rule-num {
+  color: #D8E7BC;
+}
+
+html[data-theme="dark"] .pass-back .pass-back-foot {
+  color: #A4AAC6;
 }
 
 /* 3. Soft Periwinkle Mist Skills Band + Clean Stepped Card Stack */

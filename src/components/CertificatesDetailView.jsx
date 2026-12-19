@@ -130,7 +130,7 @@ export default function CertificatesDetailView({
       <section className="cs-hero-band">
         <div className="wrap cs-narrow">
           <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cert-top-${lang}`} className="cs-top-row">
-            <span className="cs-case-code">( Certificates · 05 Docs )</span>
+            <span className="cs-case-code">Certificates · 05 Docs</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
               <span>{lang === 'id' ? 'Kembali' : 'Back to Home'}</span>
@@ -295,9 +295,6 @@ export default function CertificatesDetailView({
       {/* BAND 2: Deep Midnight Credential Highlights */}
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
-          <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-            {lang === 'id' ? '( Ringkasan Kredensial )' : '( Credential Highlights )'}
-          </KineticSequenceItem>
           <KineticChars
             as="h2"
             className="cs-story-h2"
@@ -345,11 +342,6 @@ export default function CertificatesDetailView({
         <div className="wrap">
           <div className="cs-gallery-head">
             <div>
-              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-                {lang === 'id'
-                  ? `( Galeri Sertifikat · ${CERTIFICATES.length} Dokumen )`
-                  : `( Complete Archive · ${CERTIFICATES.length} Documents )`}
-              </KineticSequenceItem>
               <KineticChars
                 as="h2"
                 className="editorial-h2"

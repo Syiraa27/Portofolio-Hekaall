@@ -104,7 +104,7 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
         )}
         <div className="wrap cs-narrow">
           <KineticSequenceItem immediate index={0} baseDelay={0.03} y={10} triggerKey={`cs-top-${suite.id}`} className="cs-top-row">
-            <span className="cs-case-code">( Case Study {suite.caseNumber} )</span>
+            <span className="cs-case-code">Case Study {suite.caseNumber}</span>
             <button type="button" className="cs-all-work-btn" onClick={onBack}>
               <span>←</span>
               <span>{lang === 'id' ? 'Semua Karya' : 'All Work'}</span>
@@ -220,9 +220,6 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
       {/* BAND 2: Deep Midnight Editorial Story Band (01 THE BRIEF / 02 THE EXECUTION / 03 THE RESULT) */}
       <section className="cs-story-band">
         <div className="wrap cs-narrow">
-          <KineticSequenceItem as="span" index={0} y={10} className="midnight-mono">
-            {lang === 'id' ? '( Cerita Proyek )' : '( The Story )'}
-          </KineticSequenceItem>
           <KineticChars
             as="h2"
             className="cs-story-h2"
@@ -270,11 +267,6 @@ export default function ProjectDetailView({ projectKey, lang, onSelectProject, o
         <div className="wrap">
           <div className="cs-gallery-head">
             <div>
-              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-                {lang === 'id'
-                  ? `( Galeri Lengkap · ${suite.items.length} Aset )`
-                  : `( Complete Archive · ${suite.items.length} Assets )`}
-              </KineticSequenceItem>
               <KineticChars
                 as="h2"
                 className="editorial-h2"

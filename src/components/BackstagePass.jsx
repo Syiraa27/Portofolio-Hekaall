@@ -200,16 +200,6 @@ export default function BackstagePass({ lang }) {
           </motion.div>
         </motion.div>
       </motion.div>
-
-      <p className="pass-cue">
-        {lang === 'id'
-          ? flipped
-            ? '( tutup kartu · tekan untuk kembali )'
-            : '( tarik kartu · tekan untuk balik )'
-          : flipped
-            ? '( close card · tap to flip back )'
-            : '( pull me · tap to flip )'}
-      </p>
     </div>
   );
 }

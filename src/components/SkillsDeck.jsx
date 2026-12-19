@@ -131,9 +131,6 @@ export default function SkillsDeck({ lang, onOpenProject }) {
       <div className="wrap skills-stack-wrap">
         <div className="skills-cobalt-head">
           <div>
-            <KineticSequenceItem as="span" index={0} y={10} className="cobalt-mono-label">
-              {lang === 'id' ? '( Keahlian · Scroll ke Bawah Menutup Kartu )' : '( Capabilities · Scroll to Stack Cards )'}
-            </KineticSequenceItem>
             <KineticChars
               as="h2"
               className="cobalt-h2"

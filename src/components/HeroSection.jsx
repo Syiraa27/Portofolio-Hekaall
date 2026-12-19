@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import BackstagePass from './BackstagePass.jsx';
-import { AmbientHorizonSheen, AmbientPlexus } from './AmbientMotion.jsx';
 import {
   KineticChars,
   KineticWordStream,
@@ -13,7 +12,6 @@ import {
 } from './KineticText.jsx';
 
 export default function HeroSection({ lang, onOpenCv }) {
-  const heroRef = useRef(null);
   const typewriterPhrases =
     lang === 'id'
       ? [
@@ -40,9 +38,7 @@ export default function HeroSection({ lang, onOpenCv }) {
       : 'Designing 3D event spaces, working as part of event organizer teams across multi-city festivals, and shipping mobile utility apps used by buyers in Indonesia and abroad.';
 
   return (
-    <section ref={heroRef} id="top" className="hero-cover has-blueprint">
-      <AmbientHorizonSheen hostRef={heroRef} />
-      <AmbientPlexus hostRef={heroRef} variant="hero" />
+    <section id="top" className="hero-cover has-blueprint">
       <BlueprintBackdrop
         label={lang === 'id' ? 'SKALA 1:100 · TATA RUANG & DIGITAL' : 'SCALE 1:100 · SPATIAL & DIGITAL'}
       />

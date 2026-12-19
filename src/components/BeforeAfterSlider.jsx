@@ -22,9 +22,6 @@ export default function BeforeAfterSlider({
     <KineticSequenceItem index={0} baseDelay={0.04} className="ba-compare-block">
       <div className="ba-compare-head">
         <div>
-          <span className="mono-label">
-            {lang === 'id' ? '( Perbandingan Interaktif · Geser Kiri / Kanan )' : '( Interactive Compare · Drag Left / Right )'}
-          </span>
           <h3 className="ba-compare-title">
             {lang === 'id' ? 'Gambar Kerja (cm) vs 3D Render' : 'Shop Drawing (cm) vs 3D Render'}
           </h3>

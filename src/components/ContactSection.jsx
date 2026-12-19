@@ -118,9 +118,6 @@ export default function ContactSection({ lang }) {
         <div className="wrap">
           <div className="contact-panel">
             <div className="contact-left">
-              <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-                {lang === 'id' ? '( Mulai Proyek Bersama )' : '( Let’s Work Together )'}
-              </KineticSequenceItem>
               <KineticChars
                 as="h2"
                 className="editorial-h2"

@@ -11,9 +11,6 @@ export default function CertificatesSection({ lang, onOpenCertificates, onOpenCv
       <AmbientCertRings hostRef={sectionRef} />
       <div className="wrap receipts-grid">
         <div className="receipts-copy">
-          <KineticSequenceItem as="span" index={0} y={10} className="mono-label">
-            {lang === 'id' ? '( Sertifikat & Kredensial )' : '( Certificates & Credentials )'}
-          </KineticSequenceItem>
           <KineticChars
             as="h2"
             className="editorial-h2"
